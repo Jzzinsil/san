@@ -2116,7 +2116,7 @@ gtag('config', 'G-L7QPQ5GGL7', {page_location: window.sanPageLoc ? window.sanPag
         <span data-en="Your personal details are never sent to a server. They are saved in this browser only if you turn on “Remember”, and you can delete them any time." data-ja="ご入力の個人情報がサーバーに送られることは一切ありません。「記憶する」をオンにされた場合だけこのブラウザに保存され、いつでも消していただけます。">입력하신 개인 정보는 서버로 보내지 않습니다. 「기억하기」를 켜신 경우에만 이 브라우저에 저장되며, 언제든 지우실 수 있습니다.</span><br>
         <span data-en="This reading is for fun. What you choose always matters more than what the sky says." data-ja="このリーディングは楽しみのためのものです。空の流れよりも、あなたご自身の選択のほうが、いつも大きな力を持っています。">이 리딩은 재미로 보시는 것입니다. 하늘의 흐름보다 스스로 내리시는 선택이 언제나 더 큰 힘을 가집니다.</span><br>
         <span data-en="We use Google Analytics to count visits and which tabs and cards are used (no names, birth data or question words are sent)." data-ja="訪問者の数と、どのタブやカードが使われているかを数えるために、Google Analyticsを使っています(お名前・生年月日・ご質問の文章は送りません)。">방문 수와 어느 탭 · 카드가 쓰이는지를 세기 위해 Google Analytics를 사용합니다(이름 · 생년월일 · 질문 글은 보내지 않습니다).</span><br>
-        <span style="letter-spacing:.2em">SAN v3.42.1</span><br>
+        <span style="letter-spacing:.2em">SAN v3.42.2</span><br>
         <span id="drHowRow"><a id="drHow" href="https://jzzinsil.github.io/san/how/" target="_blank" rel="noopener" style="display:inline-block;padding:9px 6px;font-size:calc(14px * var(--stB, 1));color:var(--dim);text-decoration:underline" data-en="How SAN calculates" data-ja="SANの計算のしかた">SAN은 어떻게 계산하나요</a><br></span>
         <a href="#privacy" id="pvFoot" style="display:inline-block;padding:9px 6px;font-size:calc(14px * var(--stB, 1));font-weight:700;color:var(--muted);text-decoration:underline" data-en="Privacy" data-ja="プライバシーと外部送信">개인정보 처리방침</a><br>
         contact · <a href="mailto:jinsilee1617@gmail.com" style="color:var(--dim);text-decoration:underline">jinsilee1617@gmail.com</a>
@@ -3836,6 +3836,8 @@ const CATS = {
             themes:[2,6], houses:[5,7], nums:[2,6], tg:['정관','편관','정재','편재'], grant:'좋은 인연을 받아들이는 힘', micro:'마음에 둔 분이 있다면 오늘 가벼운 안부 인사를 한 번 보내는 것부터'},
   work:    {label:'일 · 커리어', keys:['취업','직장','이직','사업','창업','커리어','승진','면접','퇴사','회사','일자리','프로젝트','계약','발령'],
             themes:[6,8,1], houses:[10,6], nums:[1,4,8], tg:['정관','편관','식신','상관'], grant:'일에서 인정받는 힘', micro:'가고 싶은 일자리가 있다면 오늘 채용 공고 하나를 저장하거나 이력서 첫 줄을 고치는 것부터'},
+  house:   {label:'집 · 터전', keys:[],   /* ==HOUSE== askHouseQ()로만 고른다 */
+             themes:[4,6], houses:[4,2], nums:[4,6], tg:['정인','편인','정재','편재'], grant:'삶의 터를 다지는 힘', micro:'살 집에서 꼭 지키고 싶은 조건 세 가지를 오늘 종이에 적어 보는 것부터'},
   money:   {label:'돈 · 재물', keys:['돈','재물','투자','주식','코인','부동산','재테크','대출','월급','매매','수익','연봉','살까','팔까'],
             themes:[8,4], houses:[2,8], nums:[8,4], tg:['정재','편재'], grant:'돈을 모으는 힘', micro:'금액과 기한을 오늘 종이에 적어 눈으로 확인하는 것부터'},
   study:   {label:'공부 · 시험', keys:['시험','공부','합격','자격증','수능','학교','유학','논문','성적','붙을'],
@@ -4018,8 +4020,27 @@ function infoWhyBlock(weak, R) {
     L(`동양의 오래된 생각에서는 <b>모자란 기운을 채워 균형을 맞추는 것</b>을 좋게 봐요. 그래서 넘치는 기운이 아니라 모자란 ${wel.k} 기운과 짝이 되는 색(${EL_COLOR[weak]}) · 방향(${EL_DIR[weak]}) · 숫자(${EL_NUM[weak]}) · 맛(${EL_TASTE[weak]})이 좋은 값이 돼요.`,
       `In old Eastern thinking, it is good to <b>fill in the energy you lack and bring things back into balance</b>. So the lucky choices for you are not those of the energy you have a lot of. They are the color (${EL_COLOR_EN[weak]}) · direction (${EL_DIR_EN[weak]}) · number (${EL_NUM[weak]}) · taste (${EL_TASTE_EN[weak]}) that go with ${welK}, the energy you lack.`, `東洋の古い考え方では、<b>足りない気を補ってバランスを整えること</b>をよいこととします。ですから、多すぎる気ではなく、足りない${welK}の気に結びついた色(${EL_COLOR_JA[weak]})・方角(${EL_DIR_JA[weak]})・数(${EL_NUM[weak]})・味(${EL_TASTE_JA[weak]})が、あなたにとってよいものになります。`) + `</div>`;
 }
+/* ==HOUSE== 집을 사고팔거나 빌리는(계약하는) 질문 — 「집 · 터전」으로 읽는다(4 · 2번째 칸, 인성 · 재성). 사는 곳의 다른 이야기(이사 · 층간소음 · 집안일)는 그대로.
+   뒤를 보는 정규식(?<!)은 쓰지 않는다 — 오래된 사파리에서 스크립트 전체가 멈추지 않게. 낱말 앞 글자는 [^…]로 거른다(편집 · 모집 · 시집 · 専門家 …). */
+function askHouseQ(q) {
+  try {
+    const s = String(q || ''), lg = typeof LANG !== 'undefined' ? LANG : 'ko';
+    if (/소송|고소|고발|재판|법원|변호사|내용\s?증명|법적|訴訟|裁判|訴え|弁護士|告訴|調停/.test(s) || /\b(?:sue|suing|sued|lawsuit|court|lawyer|attorney|legal action|small claims)\b/i.test(s)) return false;   // 법적 다툼(집주인 고소 · 보증금 소송)은 집 질문으로 바꾸지 않는다 — v3.42.1처럼 읽는다
+    if (lg === 'en') {
+      const t = s.toLowerCase();
+      if (/\b(?:car|vehicle|truck)\b/.test(t) && !/\b(?:house|home|flat|apartment|condo|rent|landlord|tenant|mortgage)\b/.test(t)) return false;   // 차 계약금 · 리스는 집 질문이 아니다
+      return /\b(?:buy|buying|bought|purchase|purchasing|sell|selling|rent|renting|lease|leasing|build|building|afford)\b(?:\s+[a-z']+){0,3}?\s+(?:a|an|the|my|our|this|that|first|new|own|dream|family|starter|bigger|smaller)\s+(?:[a-z']+\s+)?(?:house|home|flat|apartment|condo|townhouse|place to live)\b|\b(?:first|own)\s+home\b|\bhomeowner|\bdown\s?payment\b|\bmortgage\b|\b(?:sign|signing|renew|renewing|break|breaking)\s+(?:the|my|a|our)\s+lease\b|\blandlord\b|\btenan(?:cy|t)\b|\b(?:my|the|our)\s+rent\b|\boffer\s+on\s+(?:a|an|the|this|that)\s+(?:house|home|flat|apartment|condo|place)\b|\b(?:house|apartment|flat)[- ]hunting\b/.test(t);
+    }
+    if (lg === 'ja') {
+      return /(?:(?:^|[^門作画楽治業資築語論術芸法書])家|自宅|マイホーム|マンション|一戸建て|戸建て?|住宅|新居|部屋|アパート|物件)(?:を|は|が|も)?(?:いつ|今|今年|来年)?(?:買|購入|売|借|契約|建て|探|決め)|マイホーム|住宅ローン|頭金|賃貸|家賃|物件|内見|入居|敷金|礼金|更新料|大家さん/.test(s);
+    }
+    if (/공모|주식|코인|ipo|상장/i.test(s) && !/집|아파트|주택|빌라|오피스텔|전세|월세/.test(s)) return false;   // 공모주 청약은 돈 질문
+    return /(?:(?:^|[^편모수시채밀군결소전특문낙폐])집|아파트|빌라|주택|오피스텔|원룸|투룸|자취방|(?:^|[^가-힣])방)(?:을|를|은|는|이|가|도)?\s?(?:언제\s?|지금\s?|올해\s?|내년\s?|먼저\s?|빨리\s?|새로\s?)?(?:사(?!람|진|장|정|이|건|무|업|랑|회|과|용|실|항|연|원|위|돈|촌)|살(?!림|아|았|고\s?있|면서|던|이)|구매|구입|장만|마련|계약|매수|매도|매매|팔(?!자|짱|꿈치|목)|분양|청약|구하|구할|구해|얻|짓|지을|지어|알아보|알아볼)|내\s?집\s?(?:마련|장만)|주택\s?청약|청약\s?(?:통장|당첨|넣|신청|점수|가점)|분양권|전세(?!기|계|버스)|월세|집값|주택\s?담보|주담대/.test(s);
+  } catch (e) { return false; }
+}
 function detectCat(q) {
   let best = 'general', bestN = 0;
+  if (askHouseQ(q)) return 'house';   /* ==HOUSE== 집을 사고팔거나 빌리는 질문 — 낱말 세기보다 먼저 */
   if (LANG === 'ja') {
     for (const [k, c] of Object.entries(CAT_JA)) {
       const n = c.keys.filter(w => q.includes(w)).length;
@@ -4342,6 +4363,7 @@ function gatherEvidence(q, R) {
   /* ==ASK9== 끊고 싶은 버릇이면 「건강 · 회복」과 그 버릇의 첫걸음 · 세부 의도가 대분류와 어긋나면(「수술이 잘 될까요」→ 이 인연) 그 대분류 안에서 다시 찾는다 */
   const askHb0 = askHabit(q), askSf = askReadOf(q).cls;
   if (askHb0) { catKey = 'health'; slots.sub = askHabitSub(askHb0); }
+  else if (catKey === 'house' && slots.sub && slots.sub.cat === 'money') { /* ==HOUSE== 집 질문에 잡힌 돈 쪽 세부 의도(집 문제 · 대출 · 매매)는 그대로 — 되비추기 · 오늘의 첫걸음이 사라지지 않게 */ }
   else if (slots.sub && catKey !== 'general' && slots.sub.cat !== catKey) slots.sub = askSubIn(q, catKey);
   const cat = CATS[catKey];
   const catEN = CAT_EN[catKey];
@@ -4652,6 +4674,9 @@ const CAT_EN = {
   work:    {label:'Work · Career', grant:'the ability to do well at work and earn respect',
             micro:'if there’s a job you want, start by saving one job ad or fixing the first line of your resume',
             keys:['job','career','work','quit','resign','resignation','promotion','promote','interview','company','business','startup','start-up','project','contract','employ','hire','hiring','position','office','coworker','transfer','freelance','workplace']},
+  house:   {label:'Home · Property', grant:'the strength to build a solid home base',
+             micro:'start by writing down the three things your next home must have',
+             keys:[]},
   money:   {label:'Money · Wealth', grant:'the ability to earn and keep money',
             micro:'start by writing the amount and the due date on paper and putting it where you can see it',
             keys:['money','wealth','invest','investment','stock','stocks','crypto','coin','bitcoin','real estate','property','loan','salary','income','profit','finance','financial','fund','debt','budget','afford','payment','buy','sell','purchase']},
@@ -4678,6 +4703,9 @@ const CAT_JA = {
   work:    {label:'仕事 · キャリア', grant:'仕事で成果を出し、みとめられる力',
             micro:'やってみたい仕事があるなら、まず求人をひとつ保存するか、履歴書の最初の一行を直すことから始めてみてください',
             keys:['職','キャリア','仕事','退職','辞職','離職','昇進','昇格','面接','会社','ビジネス','起業','スタートアップ','プロジェクト','契約','雇用','採用','求人','ポジション','職場','同僚','異動','フリーランス','勤務先']},
+  house:   {label:'住まい · 不動産', grant:'暮らしの土台を固める力',
+             micro:'まず、住まいにどうしてもゆずれない条件を三つ、紙に書き出すことから始めてみてください',
+             keys:[]},
   money:   {label:'お金 · 財産', grant:'お金をかせいで、ためる力',
             micro:'まず、金額としめきりを紙に書いて、目に入る場所にはることから始めてみてください',
             keys:['お金','富','投資','投資する','株','株式','暗号資産','コイン','ビットコイン','不動産','資産','ローン','給料','収入','利益','金融','財務','資金','借金','予算','余裕','支払い','買う','売る','購入']},
@@ -28233,11 +28261,11 @@ var AU_TOPIC_RULES = [
   ['savings', 'keep', '적금|예금|저축|모아\\s?(둔|놓은)\\s?돈|비상금|청약\\s?통장|통장을?\\s?(깨|해지)|돈을?\\s?(좀\\s?)?(모을|모으|모일)|돈이\\s?모일', '\\bsavings\\b|savings account|break (my )?(savings|deposit)|cash out (my )?(savings|deposit)|emergency fund|\\bdeposit\\b|save (more )?money|saving (more )?money', '積立|貯金|預金|定期(預金)?|へそくり|お金を(貯|た)め|お金が(貯|た)ま|お金.{0,5}(貯|た)ま'],
   ['repay', 'keep', '빚을?\\s?(먼저\\s?)?갚|상환|카드\\s?값|빚을?\\s?(다\\s?|먼저\\s?)?갚', 'pay off (my|the|a|our) (debt|loan|card|credit|mortgage)|repay|paying back (the|my) (debt|loan)|clear (my|the) debt', '返済|借金を返|ローンを返|借金を\\S{0,4}返'],
   ['house_buy', 'stake', '집을?\\s?(사|살|구매|장만|마련|계약|매수)|집(은|을)?\\s?(언제\\s?)?(사는|살까|사도)|내\\s?집\\s?마련|아파트를?\\s?(사|살|계약|매수)|아파트\\s?매수|청약|분양', 'buy (a|the|my first|our)? ?(house|home|flat|apartment|condo)|first home|own home|homeowner|offer on (the|a|an|this) (house|home|apartment|flat|condo|place)|buying (a|the|my first)? ?(house|home|flat|apartment|condo)', '家を(買|購入)|家は(いつ)?(買|購入)|マイホーム|マンションを(買|購入)|マンションを買う|住宅を(買|購入)|今マンション'],
-  ['loan', 'stake', '대출|융자|빚을?\\s?내|마이너스\\s?통장|사채|돈을?\\s?(좀\\s?)?빌려도|빌릴까|빌려야\\s?할|마통', '\\bloans?\\b|\\bmortgage\\b|remortgage|refinanc|borrow money|take out a', 'ローン|借り入れ|融資|借金|担保|資金を借|お金を借り|借りても'],
+  ['loan', 'stake', '대출|융자|빚을?\\s?내|마이너스\\s?통장|사채|돈을?\\s?(좀\\s?)?빌려도|빌릴까|빌려야\\s?할|마통', '\\bloans?\\b|\\bmortgage\\b|remortgage|refinanc|borrow money|take out a', 'ローン|借り入れ|融資|借金|担保|資金を借|お金を借り|^(?![\\s\\S]*(?:部屋|家|物件|アパート|マンション|自宅|住まい|一戸建て)を借り)[\\s\\S]*借りても'],
   ['crypto', 'stake', '코인(?!\\s?(노래방|세탁|빨래))|비트코인|가상\\s?(화폐|자산)|암호\\s?화폐|이더리움', 'crypto|bitcoin|\\bcoins?\\b|ethereum|\\bnft', '仮想通貨|暗号資産|ビットコイン|コイン'],
   ['stocks', 'stake', '주식(?!회사)|종목|매수|매도|손절|익절|(?<!사)주가', '(?<!take )\\bstocks?\\b|\\bshares\\b|equities|stock market|buy the dip|\\bthe dip\\b', '株(?!式会社)|銘柄'],
   ['invest', 'stake', '투자|펀드|재테크|ETF|etf', 'invest(?!\\w* (more )?(time|energy|effort|myself|in (myself|this relationship|us)))|\\bfunds?\\b|\\betf', '投資|ファンド|NISA|投信|資産運用'],
-  ['real_estate', 'stake', '부동산|아파트|전세|월세|매물|건물을?\\s?(사|살)|땅을?\\s?(사|살)|오피스텔', 'real estate|property|properties|\\blease\\b|\\brent\\b|landlord|sell (my|the|our) (apartment|house|home|flat|condo|property)', '不動産|物件|マンション|賃貸|土地を'],
+  ['real_estate', 'stake', '부동산|아파트|전세|월세|매물|건물을?\\s?(사|살)|땅을?\\s?(사|살)|오피스텔', 'real estate|property|properties|\\blease\\b|\\brent\\b|landlord|sell (my|the|our) (apartment|house|home|flat|condo|property)', '不動産|物件|マンション|賃貸|土地を|部屋を(借|探|契約|決め)|アパートを(借|探|契約)|家を(借|探)'],
   ['car', 'stake', '(?:^|[^가-힣])(차|자동차|새\\s?차|중고차|전기차)(를|을)?\\s?(사|살|바꾸|바꿀|바꿔|구매|뽑|계약)|자동차|중고차', 'buy (a|the|new|used|an electric)? ?car|new car|used car|car loan|trade in my car|my car\\b', '車(を|、)?\\s?(買|購入|乗り換え)|新車|中古車|新しい車'],
   ['income', 'keep', '월급|연봉|수입|벌이|돈을?\\s?(더\\s?)?(벌|모을)|급여|인상|돈\\s?(문제|걱정|복)|재물운|금전운|돈\\s?들어올|돈이\\s?들어|보너스|성과급', '\\bincome\\b|\\bsalary\\b|pay rise|\\braise\\b|earn more|make more money|money luck|financial luck|extra money|money (come|coming) my way|finances|financial|\\bbonus', '収入|給料|年収|月収|昇給|稼|金運|お金の運|臨時収入|お金が入|ボーナス|賞与'],
   ['spend', 'keep', '(사도|살까|사야|구매|지출|질러|장만)|(노트북|휴대폰|핸드폰|폰|컴퓨터|아이폰|갤럭시|태블릿|가방|시계|명품)\\S*\\s?(바꿔|바꿀|살|사)', '\\bbuy\\b|\\bbuying\\b|\\bpurchase\\b|\\bspend\\b|splurge', '買って(も|いい)|買う(べき|か)|購入|買い物|買い替え|お金を使|使いすぎ|推し活'],
@@ -28308,7 +28336,7 @@ function auTopicOf(q) {
     'money.loan': 'loan', 'money.income': 'income', 'study.exam': 'exam', 'study.pass': 'pass', 'study.cert': 'cert', 'study.abroad': 'abroad', 'move.relocate': 'relocate', 'move.travel': 'travel',
     'move.immigrate': 'emigrate', 'health.surgery': 'surgery', 'health.diet': 'diet', 'health.recover': 'recover', 'health.checkup': 'health', 'relation.reconcile': 'reconcile', 'relation.conflict': 'conflict',
     'relation.family': 'family', 'relation.boss': 'boss'};
-  const CAT2T = {work: 'f_work', money: 'f_money', study: 'f_study', move: 'f_move', health: 'f_health', relation: 'f_people', love: 'f_love'};
+  const CAT2T = {house: 'real_estate', work: 'f_work', money: 'f_money', study: 'f_study', move: 'f_move', health: 'f_health', relation: 'f_people', love: 'f_love'};
   /* 분야(그 카드의 기운이 이 질문에서 하는 일을 고르는 데 쓴다) */
   const DOM = {work: 'job_change transfer quit_job stay_company keep_work startup side_job project promotion review interview job_hunt f_work',
     study: 'exam pass cert learn abroad school_move f_study major club run_for', love: 'love_start blind_date confess love_status marry live_together reunite breakup divorce f_love',
