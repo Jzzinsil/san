@@ -2114,7 +2114,7 @@ gtag('config', 'G-L7QPQ5GGL7', {page_location: window.sanPageLoc ? window.sanPag
         <span data-en="Your personal details are never sent to a server. They are saved in this browser only if you turn on “Remember”, and you can delete them any time." data-ja="ご入力の個人情報がサーバーに送られることは一切ありません。「記憶する」をオンにされた場合だけこのブラウザに保存され、いつでも消していただけます。" data-ko="입력하신 개인 정보는 서버로 보내지 않습니다. 「기억하기」를 켜신 경우에만 이 브라우저에 저장되며, 언제든 지우실 수 있습니다.">Your personal details are never sent to a server. They are saved in this browser only if you turn on “Remember”, and you can delete them any time.</span><br>
         <span data-en="This reading is for fun. What you choose always matters more than what the sky says." data-ja="このリーディングは楽しみのためのものです。空の流れよりも、あなたご自身の選択のほうが、いつも大きな力を持っています。" data-ko="이 리딩은 재미로 보시는 것입니다. 하늘의 흐름보다 스스로 내리시는 선택이 언제나 더 큰 힘을 가집니다.">This reading is for fun. What you choose always matters more than what the sky says.</span><br>
         <span data-en="We use Google Analytics to count visits and which tabs and cards are used (no names, birth data or question words are sent)." data-ja="訪問者の数と、どのタブやカードが使われているかを数えるために、Google Analyticsを使っています(お名前・生年月日・ご質問の文章は送りません)。" data-ko="방문 수와 어느 탭 · 카드가 쓰이는지를 세기 위해 Google Analytics를 사용합니다(이름 · 생년월일 · 질문 글은 보내지 않습니다).">We use Google Analytics to count visits and which tabs and cards are used (no names, birth data or question words are sent).</span><br>
-        <span style="letter-spacing:.2em">SAN v3.42.0</span><br>
+        <span style="letter-spacing:.2em">SAN v3.42.1</span><br>
         <span id="drHowRow"><a id="drHow" href="https://jzzinsil.github.io/san/en/how/" target="_blank" rel="noopener" style="display:inline-block;padding:9px 6px;font-size:calc(14px * var(--stB, 1));color:var(--dim);text-decoration:underline" data-en="How SAN calculates" data-ja="SANの計算のしかた" data-ko="SAN은 어떻게 계산하나요">How SAN calculates</a><br></span>
         <a href="#privacy" id="pvFoot" style="display:inline-block;padding:9px 6px;font-size:calc(14px * var(--stB, 1));font-weight:700;color:var(--muted);text-decoration:underline" data-en="Privacy" data-ja="プライバシーと外部送信" data-ko="개인정보 처리방침">Privacy</a><br>
         contact · <a href="mailto:jinsilee1617@gmail.com" style="color:var(--dim);text-decoration:underline">jinsilee1617@gmail.com</a>
@@ -3757,11 +3757,31 @@ const ASK_PRO = {
     pre: 'これは、専門家と決めることです。ここでは、心の準備のほうだけを見ます。下のカードも、心の準備の話として読んでほしいです。'
   }
 };
+/* v3.42.1 — 낱말은 건강 · 법 · 세금인데 묻는 일은 그게 아닌 말. 전문가 갈래를 고르는 곳(askHealthKo · rvReadOne · clsEn · clsJa · auProQ)이 이 말을 걷어 내고 읽는다:
+   시험 · 장래 이름(변호사 시험) · 사는 곳(병원 근처로 이사) · 일터(병원에 취직 · 병원 원무과) · 아픈 사람을 꾸미는 말 + 내가 하는 연락(치료 중인 친구에게 연락) · 사람을 대하는 태도(treatment of new staff).
+   그 사람의 몸 · 결과를 물으면(치료 중인 친구가 나을까요) 걷어 내지 않는다. 질문 문장은 어디에도 두지 않는다 */
+const AQ_NP = [
+  [/(?:변호사|법무사|세무사|회계사|노무사|변리사|[가-힣]{0,2}치료사|법원\s?(?:공무원|행정직|사무직|직)|법원직)\s?((?:국가\s?|자격\s?)?(?:시험|고시|국시|자격증|면허))/g, '$1'],
+  [/(?:변호사|[가-힣]{0,2}치료사)((?:가|로|이)?\s?(?:되|될|돼|일하|일해|일할|개업))/g, '그 직업$1'],
+  [/(?:병원|법원|세무서|의원|한의원|약국|보건소)(?:이|가|과|와|에서|에)?\s?(근처|옆|앞|주변|가까이|가까운|맞은편|건너편|부근|인근)(?=[^?？.!]{0,16}(?:이사|이전|집|아파트|원룸|오피스텔|빌라|자취|전세|월세|매매|가게|매장|사무실|살아|살까|살면|사는|살기))/g, '$1'],
+  [/(?:대학\s?|종합\s?|동네\s?)?(?:병원|법원|세무서|로펌|법률\s?사무소|법무\s?법인|세무\s?사무소|회계\s?사무소|약국|의원|한의원|치과)((?:에서|에|으로|로|의)?\s?(?:일하|일해|일할|일을|일\s|근무|취업|취직|입사|지원|채용|이직|전근|면접|아르바이트|알바|인턴|원무과|간호사|직원|사무직|행정직|공무원|정규직|계약직|발령|스카우트|합격|일자리))/g, '회사$1'],
+  [/(?:(?:치료|투병|입원|수술|항암|재활|요양)\s?(?:중인|중이신|중|하는|하신|한|했던|받는|받으시는|받고\s?있는|받은|하고\s?있는)?|아픈|아프신|편찮으신|다친|다치신)\s?((?:\S+\s)?(?:친구|엄마|아빠|어머니|아버지|어머님|아버님|부모님|할머니|할아버지|동생|언니|오빠|형|누나|선배|후배|동료|지인|친척|이모|삼촌|고모|사촌|애인|남자친구|여자친구|남친|여친|그\s?사람|그분|사람)(?:님)?(?:에게|한테|께|를|을|와|과|랑|하고|의)?\s?(?:\S+\s)?(?:연락|전화|문자|카톡|메시지|편지|선물|꽃|안부|병문안|문병|면회|찾아가|찾아뵈|보러|만나|위로|응원|들러))/g, (m, a) => a.replace(/병문안|문병|면회/, '만나러')],
+  [/\btreatment\s+of\s+(?:the\s+|our\s+|my\s+|their\s+|new\s+|junior\s+|female\s+|older\s+|younger\s+|other\s+)*(?:staff|employees?|workers?|interns?|hires|recruits|newcomers|juniors|colleagues|co-?workers|team(?:mates)?|people|women|men|customers|clients|students|members|volunteers|tenants|me|us|them|him|her)\b|\b(?:fair|unfair|equal|unequal|preferential|harsh|rude|cold|silent)\s+treatment\b|\btreatment\s+(?:at|from|by)\s+(?:work|my\s+(?:boss|manager|company|team|co-?workers?|colleagues?|in-laws|family|friends?|partner))\b/gi, m => m.replace(/treatment/i, 'handling')],
+  [/\b(?:move|moving|live|living|rent|renting|an?\s+apartment|a\s+flat|a\s+house|a\s+place|an?\s+office)\b[^.?!]{0,30}?\b(?:near|close\s+to|closer\s+to|next\s+to|across\s+from)\s+(?:the|a|our|my|this|that)\s+(?:hospital|court(?:house)?|clinic|tax\s+office)\b/gi, m => m.replace(/(?:hospital|court(?:house)?|clinic|tax\s+office)$/i, 'station')],
+  [/\b(?:hospital|clinic|court|law\s+firm|tax\s+(?:office|firm)|accounting\s+firm|pharmacy)(?:'s)?\s+(?:offered|hired|is\s+hiring|billing|department|reception|front\s+desk|staff|job|position|role|internship)\b|\b(?:hired|internship|intern|clerk|nursing|receptionist|billing)\b[^.?!]{0,25}?\b(?:at|in|for|with)\s+(?:the|a|an|our|my|this|that)\s+(?:hospital|clinic|court|law\s+firm|tax\s+(?:office|firm)|accounting\s+firm|pharmacy)\b/gi, m => m.replace(/hospital|clinic|court|law\s+firm|tax\s+(?:office|firm)|accounting\s+firm|pharmacy/i, 'company')],
+  [/\b(?:text|call|phone|visit|see|message|email|write\s+to|reach\s+out\s+to|contact|check\s+(?:in\s+)?on)\s+(?:my|our|a|the|this)\s+(?:sick\s+|ill\s+)?(?:best\s+)?(?:friend|mom|mum|mother|dad|father|parents?|grandma|grandpa|grandmother|grandfather|brother|sister|cousin|aunt|uncle|colleague|co-?worker|boss|ex|partner|boyfriend|girlfriend|neighbou?r|classmate)s?\b(?:\s+(?:who\s+is|who's|who\s+was|that\s+is)\s+(?:still\s+|now\s+|currently\s+)?(?:in\s+(?:treatment|the\s+hospital|hospital|rehab)|undergoing\s+(?:treatment|chemo(?:therapy)?|surgery)|having\s+(?:treatment|chemo(?:therapy)?|surgery)|recovering\s+from\s+surgery|sick|ill)|\s+in\s+(?:the\s+)?hospital)?/gi, m => m.replace(/\s+(?:who\s+is|who's|who\s+was|that\s+is)\s+.*$|\s+in\s+(?:the\s+)?hospital$/i, '').replace(/(?:sick|ill)\s+/i, '')],
+  [/(?:治療|入院|手術|闘病|療養|通院|リハビリ|病気|がん|癌|けが|ケガ|怪我)(?:中|をした|した|している|してる|を終えた|を受けた|を受けている|を控えた)?の?((?:友だち|友達|友人|母|父|母親|父親|両親|親|祖母|祖父|おばあちゃん|おじいちゃん|兄|弟|姉|妹|先輩|後輩|同僚|知人|親戚|彼氏|彼女|彼|恋人|あの人|[ぁ-んァ-ヶー一-龠々]{1,6}(?:さん|くん|ちゃん))(?:に|へ|を|と|の)?[^、。?？]{0,6}?(?:連絡|電話|メール|メッセージ|LINE|ライン|手紙|お見舞い|見舞い|面会|会いに|会って|会う|訪ね|励ま|声をかけ|差し入れ|花を))/g, (m, a) => a.replace(/お見舞い|見舞い|面会/, '会いに')],
+  [/(?:病院|裁判所|税務署|クリニック|薬局)の?(近く|そば|隣|となり|前|向かい|周辺|近所)(?=[^、。?？]{0,12}(?:引っ越|住|移|部屋|家|マンション|アパート|事務所|お店|店|物件))/g, '$1'],
+  [/(?:病院|クリニック|医院|歯科医院|裁判所|法律事務所|税務署|税理士事務所|会計事務所|調剤薬局|薬局|薬剤師|製薬会社)((?:から|で|に|の|へ)?(?:採用|求人|応募|就職|転職|入社|内定|面接|働|勤務|勤め|仕事|職場|事務|医事課|受付|異動|配属|インターン|アルバイト|バイト|パート|目指|になりたい|試験))/g, '会社$1']
+];
+const aqNotPro = s => AQ_NP.reduce((x, [re]) => x.replace(re, ' '), String(s || ''));
+/* 주제(말을 고르는 데만) — 같은 말을 건강 · 법 · 세금 낱말만 빼고 읽는다(치료 중인 친구에게 연락 → 친구에게 연락 · 병원에 취직 → 회사에 취직) */
+const aqTopicQ = s => AQ_NP.reduce((x, [re, to]) => x.replace(re, to), String(s || ''));
 /* 몸 · 다침 · 병 — 가족이나 아이의 일이어도 「그 사람의 마음」이 아니라 전문가 갈래로(마음이 아픈 것은 빼고) */
 const ASK_HEALTH_KO = new RegExp(['건강하게\\s?(?:자라|자랄|자란|자랐|크|클|커|지내|지낼|살|태어|낳|회복|나을|나아|버티|버틸)', '건강한\\s?(?:아이|아기|몸)', '(?:^|[^가-힣])(?:아파|아프|아픈|아팠)(?!트|리카)', '(?:^|[^가-힣])(?:다치|다쳐|다친|다쳤)',
   '열(?:이|도)\\s?(?:나|났|난|있|높|안\\s?내|떨어)', '고열', '미열', '(?:^|[^가-힣])병원', '응급실', '소아과', '진찰', '진단', '증상', '통증', '기침', '감기', '독감', '장염', '폐렴', '코로나', '구토', '토하', '설사', '몸살',
   '몸이\\s?(?:안\\s?좋|아프|아파|힘들|약)', '입원', '퇴원', '재활', '치매', '암\\s?(?:이|일까|인|검사|진단)'].join('|'));
-const askHealthKo = s => ASK_HEALTH_KO.test(String(s || '').replace(/(?:마음|가슴|속|맘)(?:이|은|도|을)?\s?(?:아프|아파|아픈|아팠|다치|다쳐|다친|다쳤)/g, ' '));
+const askHealthKo = s => ASK_HEALTH_KO.test(aqNotPro(s).replace(/(?:마음|가슴|속|맘)(?:이|은|도|을)?\s?(?:아프|아파|아픈|아팠|다치|다쳐|다친|다쳤)/g, ' '));
 /* 이 질문을 어떻게 읽었는지 — 한국어는 리더 B의 읽기(칩으로 고친 값 포함), 영어 · 일본어는 언어 연결의 읽기 */
 const askReadOf = q => { try {
   if (typeof LANG === 'undefined' || LANG === 'ko') return {cls: typeof rvClass === 'function' ? rvClass(q) : '', kind: typeof rvAskKind === 'function' ? rvAskKind(q) : 'do'};
@@ -6809,6 +6829,26 @@ const qxMoonL = (lg, Q) => { const m = qxSign(lg, Q.F.moon), noon = !Q.F.moonSur
 const qxSky = (lg, Q, w) => { const s = qxSign(lg, Q.F.sun), sun = lg === 'en' ? `your ${s} Sun` : lg === 'ja' ? `太陽の${s}` : `태양 ${s}`;
   if (w === 0) return qxMoonL(lg, Q); if (w === 1 || w === 2) return sun;
   return lg === 'en' ? `${sun} and ${qxMoonL(lg, Q)}` : lg === 'ja' ? `${sun}と${qxMoonL(lg, Q)}` : `${sun} · ${qxMoonL(lg, Q)}`; };
+/* v3.42.1(ASK2) — 「○○를 기준으로 세면 지금 목성이 N번째 칸」 줄에 이 사람의 사실 하나 더(칸 · 별 · 점수는 그대로):
+   태어날 때 그 칸에 있던 별(같은 기준 — 그 별자리로 센 칸) · 없으면 그 칸의 별자리 기운이 태어난 날의 글자에게 맡는 역할(사주 탭 · 점수표와 같은 짝) */
+const AQ_PL = {ko: {moon: '달', mercury: '수성', venus: '금성', mars: '화성', jupiter: '목성', saturn: '토성'}, en: {moon: 'Moon', mercury: 'Mercury', venus: 'Venus', mars: 'Mars', jupiter: 'Jupiter', saturn: 'Saturn'}, ja: {moon: '月', mercury: '水星', venus: '金星', mars: '火星', jupiter: '木星', saturn: '土星'}};
+const aqHouse2 = (lg, Q, hit) => { try {
+  const F = Q.F, a = (Q.R && Q.R.astro) || {}, base = hit.w === 0 ? F.moon : F.sun; if (typeof base !== 'number') return null;
+  const sg = (base + hit.h - 1) % 12, P = a.planets || {};
+  const pl = (F.moonSure && hit.w !== 0 && F.moon === sg ? ['moon'] : []).concat(['mercury', 'venus', 'mars', 'jupiter', 'saturn'].filter(k => P[k] && P[k].sign === sg));
+  const zg = mod(ZOD2EL[sg % 4] - Q.dEl, 5);
+  return {pl: pl.map(k => AQ_PL[lg][k]), sign: qxSign(lg, sg), E: {ko: ['불', '흙', '바람', '물'], en: ['Fire', 'Earth', 'Air', 'Water'], ja: ['火', '地', '風', '水']}[lg][sg % 4], role: lg === 'en' ? QX_ROLE_EN[zg] : qxRole(lg, zg), ds: qxStemL(lg, Q.ds)};
+} catch (e) { return null; } };
+/* 근거(세 가지 방법) 줄 · 「답이 서로 다를 때」 줄에 넣는 말 */
+const aqHouseSay = (lg, H, form) => { if (!H) return '';
+  const pl = H.pl.length ? (lg === 'en' ? qxAnd('en', H.pl) : H.pl.join(lg === 'ja' ? '・' : ' · ')) : '';
+  if (lg === 'en') return form === 'ev' ? (pl ? `it’s also where your natal ${pl} ${H.pl.length > 1 ? 'sit' : 'sits'}` : `that house’s sign, ${H.sign} (${H.E}), is “${H.role}” for a ${H.ds} day`)
+    : (pl ? `where your natal ${pl} ${H.pl.length > 1 ? 'sit' : 'sits'}` : `a ${H.sign} house, “${H.role}” for a ${H.ds} day`);
+  if (lg === 'ja') return form === 'ev' ? (pl ? `生まれたときの${pl}があるハウスでもあるので` : `そのハウスの${H.sign}(${H.E})は「${H.ds}」の日に生まれた人には「${H.role}」の星座なので`)
+    : (pl ? `生まれたときの${pl}もあるハウス` : `${H.sign}(${H.E})のハウスで、「${H.ds}」の日生まれには「${H.role}」`);
+  return form === 'ev' ? (pl ? `태어날 때 ${qxJ(pl, '이', '가')} 있던 칸이기도 해서` : `그 칸의 ${qxJ(`${H.sign}(${H.E})`, '은', '는')} ${H.ds}에게 ‘${H.role}’ 쪽이라`)
+    : (pl ? `태어날 때 ${pl}도 있던 칸` : `그 칸의 ${qxJ(`${H.sign}(${H.E})`, '은', '는')} ${H.ds}에게 ‘${H.role}’ 쪽`);
+};
 /* 생일 숫자(라이프패스)의 두 성향 — 숫자 대신 말로 */
 const qxLpTags = (lg, Q) => { const t = (typeof NUM_TAGS !== 'undefined' && NUM_TAGS[Q.F.lp]) || []; return t.map(x => qxTagName(lg, x)).join(lg === 'en' ? ' and ' : lg === 'ja' ? '・' : ' · '); };
 
@@ -6836,8 +6876,8 @@ function qxWhyLines(lg, Q, ev) {
       : pts.saju === 1 && G.natal ? (at ? `生まれた日が「${dGz}」の命式では、${at}に「${nk(G.natal)}」の気はありますが、今年の「${yGz}」の「${nk(G.yTG)}」は別のほうを助けています` : '')
       : pts.saju === 1 ? `${QX_SEASON.ja[Q.mb]}生まれの「${ds}」の${qxJaK(n8)}文字にははっきり見えませんが、${fPer}の「${fGz}」の「${nk(G.flow.tg)}」がおぎなっています`
       : `${QX_SEASON.ja[Q.mb]}生まれの「${ds}」の${qxJaK(n8)}文字にも、今年の「${yGz}」の「${nk(G.yTG)}」にも、このことを助ける力は見えません(じゃまもしません)`;
-    astro = (G.hit ? `${sky}を基準に数えると、いま${QX_WHO.ja[G.hit.w]}が、このご質問を受け持つ${G.hit.h}番目のハウスを通っています` : `${sky}を基準に数えると、このご質問を受け持つハウスを通っている星は、いまはありません(じゃまもしません)`)
-      + `。太陽の${qxSign('ja', Q.F.sun)}(${ZE})は、「${ds}」の日に生まれた人には「${zRole}」の星座です`;
+    astro = (G.hit ? `${sky}を基準に数えると、いま${QX_WHO.ja[G.hit.w]}が、このご質問を受け持つ${G.hit.h}番目のハウスを通っていて` : `${sky}を基準に数えると、このご質問を受け持つハウスを通っている星は、いまはなく(じゃまもしません)`)
+      + `、太陽の${qxSign('ja', Q.F.sun)}(${ZE})は、「${ds}」の日に生まれた人には「${zRole}」の星座です`;
     const base = at ? `命式の「${nk(G.natal)}」(${at})` : agreeNk ? `${fPer}の「${nk(agreeNk)}」` : '';
     num = (G.pyHit || G.pmHit) ? `${G.pyHit ? `今年の数字${G.PY}(${cyc(G.PY)})` : `今月の数字${G.PM}(${cyc(G.PM)})`}がこのことと同じテーマで${pts.saju && base ? `、${base}とも同じほうを指しています` : '、命式より先に数字が来ています'}`
       : `今年の数字${G.PY}(${cyc(G.PY)})は、このこととテーマがちがい${pts.saju && base ? `、${base}とは別のことを言っています` : 'ます'}(じゃまもしません)`;
@@ -6846,8 +6886,8 @@ function qxWhyLines(lg, Q, ev) {
       : pts.saju === 1 && G.natal ? (at ? `태어난 날이 ${dGz}인 사주표엔 ${at}에 ‘${nk(G.natal)}’ 기운은 있지만, 올해 ${yGz}의 ${qxJ(`‘${nk(G.yTG)}’`, '은', '는')} 다른 쪽을 받쳐요` : '')
       : pts.saju === 1 ? `${QX_SEASON.ko[Q.mb]}에 태어난 ${ds}의 ${qxKoN(n8)} 글자에는 뚜렷하지 않지만, ${fPer} ${fGz}의 ${qxJ(`‘${nk(G.flow.tg)}’`, '이', '가')} 그 힘을 채워 줘요`
       : `${QX_SEASON.ko[Q.mb]}에 태어난 ${ds}의 ${qxKoN(n8)} 글자에도, 올해 ${yGz}의 ‘${nk(G.yTG)}’에도 이 일을 돕는 힘이 보이지 않아요(막는 것은 아니에요)`;
-    astro = (G.hit ? `${qxJ(sky, '을', '를')} 기준으로 세면, 지금 ${qxJ(QX_WHO.ko[G.hit.w], '이', '가')} 이 질문을 맡은 ${G.hit.h}번째 칸을 지나요` : `${qxJ(sky, '을', '를')} 기준으로 세면, 이 질문을 맡은 칸을 지나는 별이 지금은 없어요(막는 것은 아니에요)`)
-      + `. 태양 ${qxSign('ko', Q.F.sun)}(${ZE})는 ${ds}에게 ‘${zRole}’ 쪽 별자리예요`;
+    astro = (G.hit ? `${qxJ(sky, '을', '를')} 기준으로 세면, 지금 ${qxJ(QX_WHO.ko[G.hit.w], '이', '가')} 이 질문을 맡은 ${G.hit.h}번째 칸을 지나고` : `${qxJ(sky, '을', '를')} 기준으로 세면, 이 질문을 맡은 칸을 지나는 별이 지금은 없고(막는 것은 아니에요)`)
+      + `, 태양 ${qxSign('ko', Q.F.sun)}(${ZE})는 ${ds}에게 ‘${zRole}’ 쪽 별자리예요`;
     const base = at ? `사주의 ‘${nk(G.natal)}’(${at})` : agreeNk ? `${fPer}의 ‘${nk(agreeNk)}’` : '';
     const nW = G.pyHit ? `올해 숫자 ${G.PY}(‘${cyc(G.PY)}’)` : G.pmHit ? `이번 달 숫자 ${G.PM}(‘${cyc(G.PM)}’)` : `올해 숫자 ${G.PY}(‘${cyc(G.PY)}’)`;
     num = (G.pyHit || G.pmHit) ? `${qxJ(nW, '이', '가')} 이 일과 같은 주제이고, ${pts.saju && base ? `${qxJ(base, '과', '와')}도 같은 쪽이에요` : '사주보다 숫자가 먼저 와 있어요'}`
@@ -6901,7 +6941,7 @@ function qxDiffLine(lg, Q, ev, total, kind, mode) {
   const askT = (k1, k2) => mode === 'fact' ? '' : (lg === 'ja' ? '' : ' ') + ({ko: {y: '그래서 되는 쪽이지만, 하던 준비는 그대로 이어 가는 게 좋아요.', n: '그래서 아직은 아닌 쪽이에요. 뭐가 모자라서가 아니라, 지금 흐름이 아직 받쳐 주지 않는다는 뜻이에요.'},
     en: {y: 'So it looks like a yes — just keep up the preparation you’re doing.', n: 'So it doesn’t look like a yes yet — nothing is missing in you; the flow just isn’t behind it yet.'},
     ja: {y: 'だから、うまくいくほうですが、今の準備はそのまま続けてほしいです。', n: 'だから、まだそこまで届いていません。何かが足りないからではなく、今の流れがまだ支えていない、という意味です。'}}[lg][total >= 1 ? 'y' : 'n']);
-  const G = qxGround(Q, ev), at = G.natalAt ? qxLoc(lg, G.natalAt) : '', sky = qxSky(lg, Q, G.hit ? G.hit.w : undefined), grant = lg === 'en' ? ev.catEN.grant : lg === 'ja' ? ev.catJA.grant : ev.cat.grant;
+  const G = qxGround(Q, ev), at = G.natalAt ? qxLoc(lg, G.natalAt) : '', sky = qxSky(lg, Q, G.hit ? G.hit.w : undefined), grant = lg === 'en' ? ev.catEN.grant : lg === 'ja' ? ev.catJA.grant : ev.cat.grant, aqD = G.hit ? aqHouseSay(lg, aqHouse2(lg, Q, G.hit), 'diff') : '';
   const yes = total >= 1;
   if (kind === 'sajuOnly') {
     if (lg === 'en') return `Your chart says you already have ${grant}${at ? ` (in ${at})` : ''}. But counted from ${sky}, nothing is crossing this question’s houses, and this year’s number (${qxCyc('en', G.PY)}) points elsewhere.${mode ? askT() : ` ${yes ? 'So go ahead, but start small.' : 'So don’t push for now — nothing is missing in you; the flow just isn’t behind it yet.'}`}`;
@@ -6909,14 +6949,14 @@ function qxDiffLine(lg, Q, ev, total, kind, mode) {
     return `사주표는 ${qxJ(grant, '이', '가')} 이미 있다고 말해요${at ? `(${at})` : ''}. 근데 ${qxJ(sky, '을', '를')} 기준으로 세면 이 질문을 맡은 칸을 지나는 별이 없고, 올해 숫자(‘${qxCyc('ko', G.PY)}’)도 다른 쪽을 가리켜요.${mode ? askT() : ` ${yes ? '그래서 해도 되지만, 서두르지 말고 작게 시작했으면 좋겠어요.' : '그래서 지금은 밀어붙이지 않는 편이 좋아요. 뭐가 모자라서가 아니라, 지금 흐름이 아직 받쳐 주지 않는다는 뜻이에요.'}`}`;
   }
   if (mode === 'fact') {   /* ==ASK9== 사실만 — 「좋은 때가 오고 있어요 · 준비가 먼저」 같은 권하는 말은 빼고, 어느 기둥이 무엇을 말하는지만 */
-    if (lg === 'en') return `Counted from ${sky}${G.hit ? `, ${QX_WHO.en[G.hit.w]} is in this question’s house` : ''}${G.pyHit || G.pmHit ? `, and your number (${qxCyc('en', G.pyHit ? G.PY : G.PM)}) agrees` : ''} — the stars and numbers are behind this. But your ${qxEnN(Q.n8)} ${QX_SEASON_ADJ[Q.mb]} birth letters hold little of ${grant}.`;
-    if (lg === 'ja') return `${sky}を基準にすると${G.hit ? `、${QX_WHO.ja[G.hit.w]}がこのご質問のハウスにあり` : ''}${G.pyHit || G.pmHit ? `、数字(${qxCyc('ja', G.pyHit ? G.PY : G.PM)})も合っていて` : ''}、星と数字はこのことを支えています。でも、${QX_SEASON.ja[Q.mb]}生まれの${qxJaK(Q.n8)}文字の命式には、この方向の${grant}が少なめです。`;
-    return `${qxJ(sky, '을', '를')} 기준으로 세면${G.hit ? ` ${qxJ(QX_WHO.ko[G.hit.w], '이', '가')} 이 질문을 맡은 칸에 있고` : ''}${G.pyHit || G.pmHit ? `${G.hit ? ',' : ''} 숫자(‘${qxCyc('ko', G.pyHit ? G.PY : G.PM)}’)도 맞아서` : ''} 별과 숫자는 이 일을 받쳐요. 근데 ${QX_SEASON.ko[Q.mb]}에 태어난 ${qxKoN(Q.n8)} 글자에는 이 방향의 ${qxJ(grant, '이', '가')} 약해요.`;
+    if (lg === 'en') return `Counted from ${sky}${G.hit ? `, ${QX_WHO.en[G.hit.w]} is in this question’s house${aqD ? ` (${aqD})` : ''}` : ''}${G.pyHit || G.pmHit ? `, and your number (${qxCyc('en', G.pyHit ? G.PY : G.PM)}) agrees` : ''} — the stars and numbers are behind this. But your ${qxEnN(Q.n8)} ${QX_SEASON_ADJ[Q.mb]} birth letters hold little of ${grant}.`;
+    if (lg === 'ja') return `${sky}を基準にすると${G.hit ? `、${QX_WHO.ja[G.hit.w]}がこのご質問のハウス${aqD ? `(${aqD})` : ''}にあり` : ''}${G.pyHit || G.pmHit ? `、数字(${qxCyc('ja', G.pyHit ? G.PY : G.PM)})も合っていて` : ''}、星と数字はこのことを支えています。でも、${QX_SEASON.ja[Q.mb]}生まれの${qxJaK(Q.n8)}文字の命式には、この方向の${grant}が少なめです。`;
+    return `${qxJ(sky, '을', '를')} 기준으로 세면${G.hit ? ` ${qxJ(QX_WHO.ko[G.hit.w], '이', '가')} 이 질문을 맡은 칸에 있고${aqD ? `(${aqD})` : ''}` : ''}${G.pyHit || G.pmHit ? `${G.hit ? ',' : ''} 숫자(‘${qxCyc('ko', G.pyHit ? G.PY : G.PM)}’)도 맞아서` : ''} 별과 숫자는 이 일을 받쳐요. 근데 ${QX_SEASON.ko[Q.mb]}에 태어난 ${qxKoN(Q.n8)} 글자에는 이 방향의 ${qxJ(grant, '이', '가')} 약해요.`;
   }
   const strong = ILGAN_SHORT && ILGAN_SHORT[STEMS[Q.ds].k];
-  if (lg === 'en') return `Counted from ${sky}${G.hit ? `, ${QX_WHO.en[G.hit.w]} is in this question’s house` : ''}${G.pyHit || G.pmHit ? `, and your number (${qxCyc('en', G.pyHit ? G.PY : G.PM)}) agrees` : ''} — a good time is opening. But your ${qxEnN(Q.n8)} ${QX_SEASON_ADJ[Q.mb]} birth letters hold little of ${grant}, so get ready before the chance comes, leaning on ${ILGAN_SHORT_EN[STEMS[Q.ds].k]}.`;
-  if (lg === 'ja') return `${sky}を基準にすると${G.hit ? `、${QX_WHO.ja[G.hit.w]}がこのご質問のハウスにあり` : ''}${G.pyHit || G.pmHit ? `、数字(${qxCyc('ja', G.pyHit ? G.PY : G.PM)})も合っていて` : ''}、よい時期が来つつあります。でも、${QX_SEASON.ja[Q.mb]}生まれの${qxJaK(Q.n8)}文字の命式には、この方向の${grant}が少なめです。だから、チャンスが来ても、つかむ準備が先にいります。生まれ持った強みは${ILGAN_SHORT_JA[STEMS[Q.ds].k]}です。この強みを生かして、その準備をしてみてほしいです。`;
-  return `${qxJ(sky, '을', '를')} 기준으로 세면${G.hit ? ` ${qxJ(QX_WHO.ko[G.hit.w], '이', '가')} 이 질문을 맡은 칸에 있고` : ''}${G.pyHit || G.pmHit ? `${G.hit ? ',' : ''} 숫자(‘${qxCyc('ko', G.pyHit ? G.PY : G.PM)}’)도 맞아서` : ''} 좋은 때가 오고 있어요. 근데 ${QX_SEASON.ko[Q.mb]}에 태어난 ${qxKoN(Q.n8)} 글자에는 이 방향의 ${qxJ(grant, '이', '가')} 약해요. 그래서 기회가 와도 잡을 준비가 먼저 되어 있어야 해요. 타고난 장점은 ${strong}이에요. 이 장점을 살려 그 준비를 해 봤으면 좋겠어요.`;
+  if (lg === 'en') return `Counted from ${sky}${G.hit ? `, ${QX_WHO.en[G.hit.w]} is in this question’s house${aqD ? ` (${aqD})` : ''}` : ''}${G.pyHit || G.pmHit ? `, and your number (${qxCyc('en', G.pyHit ? G.PY : G.PM)}) agrees` : ''} — a good time is opening. But your ${qxEnN(Q.n8)} ${QX_SEASON_ADJ[Q.mb]} birth letters hold little of ${grant}, so get ready before the chance comes, leaning on ${ILGAN_SHORT_EN[STEMS[Q.ds].k]}.`;
+  if (lg === 'ja') return `${sky}を基準にすると${G.hit ? `、${QX_WHO.ja[G.hit.w]}がこのご質問のハウス${aqD ? `(${aqD})` : ''}にあり` : ''}${G.pyHit || G.pmHit ? `、数字(${qxCyc('ja', G.pyHit ? G.PY : G.PM)})も合っていて` : ''}、よい時期が来つつあります。でも、${QX_SEASON.ja[Q.mb]}生まれの${qxJaK(Q.n8)}文字の命式には、この方向の${grant}が少なめです。だから、チャンスが来ても、つかむ準備が先にいります。生まれ持った強みは${ILGAN_SHORT_JA[STEMS[Q.ds].k]}です。この強みを生かして、その準備をしてみてほしいです。`;
+  return `${qxJ(sky, '을', '를')} 기준으로 세면${G.hit ? ` ${qxJ(QX_WHO.ko[G.hit.w], '이', '가')} 이 질문을 맡은 칸에 있고${aqD ? `(${aqD})` : ''}` : ''}${G.pyHit || G.pmHit ? `${G.hit ? ',' : ''} 숫자(‘${qxCyc('ko', G.pyHit ? G.PY : G.PM)}’)도 맞아서` : ''} 좋은 때가 오고 있어요. 근데 ${QX_SEASON.ko[Q.mb]}에 태어난 ${qxKoN(Q.n8)} 글자에는 이 방향의 ${qxJ(grant, '이', '가')} 약해요. 그래서 기회가 와도 잡을 준비가 먼저 되어 있어야 해요. 타고난 장점은 ${strong}이에요. 이 장점을 살려 그 준비를 해 봤으면 좋겠어요.`;
 }
 
 /* 「오늘의 첫걸음」 — 앱이 고른 첫걸음 + 이 사람이 다시 꺼내 보기 좋은 때(올해 남은 달 가운데 수월한 달).
@@ -6981,12 +7021,12 @@ function qxEvidence(lg, Q, E, X) {
     : pts.saju === 1 && G.flow ? `태어난 날이 ${dGz}인 ${qxKoN(Q.n8)} 글자에는 이 일에 필요한 힘(${grant})이 뚜렷하지 않지만, ${fPer} ${fGz}의 ${qxJ(`‘${nk(G.flow.tg)}’`, '이', '가')} 그 힘을 채워 줘${X.safe ? '요' : '서 지금은 운이 길을 열어 주는 때예요'}.`
     : `태어난 날이 ${dGz}인 ${qxKoN(Q.n8)} 글자에도, 올해 ${yGz}의 운(‘${nk(G.yTG)}’)에도 이 일을 돕는 힘이 약해요.${X.pro ? '' : ` 억지로 밀어붙이기보다, 이번 달의 큰 주제(<b>${mTheme}</b>)를 먼저 따라가는 편이 좋겠어요.`}`;
   /* 별 — 지나는 별이 없을 때: 목성(태양 별자리부터)과 오늘의 달(태어난 달의 별자리부터)이 각각 몇 번째 칸인지, 앱이 세는 기준 그대로 */
-  const tr = G.tr, jup = tr[2].h, moonH = tr[0].h, hs = lg === 'en' ? cat.houses.map(askOrd).join(' and ') : cat.houses.join(lg === 'ja' ? '・' : '·');
-  if (lg === 'en') o.astro = G.hit ? `Houses split the sky into 12 areas of life. Counted from ${sky}, <b>${QX_WHO.en[G.hit.w]}</b> is crossing your <b>${askOrd(G.hit.h)} house</b> (${HF[G.hit.h]}), the one for this question, so the sky helps too.`
-    : `Houses split the sky into 12 areas of life. Counted from ${sky}, Jupiter sits in your <b>${askOrd(jup)} house</b>; counted from ${qxMoonL('en', Q)}, today’s Moon is in your ${askOrd(moonH)} house. Nothing is crossing this question’s houses (${hs}) right now.`;
-  else if (lg === 'ja') o.astro = G.hit ? `ハウスは、空を人生の12の分野に分けたものです。${sky}を基準に数えると、いま<b>${QX_WHO.ja[G.hit.w]}</b>が、このご質問を受け持つ<b>${G.hit.h}番目のハウス</b>(${HF[G.hit.h]})を通っているので、空もこのことを助けています。`
+  const tr = G.tr, jup = tr[2].h, moonH = tr[0].h, hs = lg === 'en' ? cat.houses.map(askOrd).join(' and ') : cat.houses.join(lg === 'ja' ? '・' : '·'), aqH = G.hit ? aqHouseSay(lg, aqHouse2(lg, Q, G.hit), 'ev') : '';
+  if (lg === 'en') o.astro = G.hit ? `Houses split the sky into 12 areas of life. Counted from ${sky}, <b>${QX_WHO.en[G.hit.w]}</b> is crossing your <b>${askOrd(G.hit.h)} house</b> (${HF[G.hit.h]}), the one for this question${aqH ? `; ${aqH}` : ''}, so the sky helps too.`
+    : `Houses split the sky into 12 areas of life. Counted from ${sky}, Jupiter sits in your <b>${askOrd(jup)} house</b>; counted from ${qxMoonL('en', Q)}, today’s Moon is in your ${askOrd(moonH)} house, and nothing is crossing this question’s houses (${hs}) right now.`;
+  else if (lg === 'ja') o.astro = G.hit ? `ハウスは、空を人生の12の分野に分けたものです。${sky}を基準に数えると、いま<b>${QX_WHO.ja[G.hit.w]}</b>が、このご質問を受け持つ<b>${G.hit.h}番目のハウス</b>(${HF[G.hit.h]})を通っ${aqH ? `ていて、${aqH}` : 'ているので'}、空もこのことを助けています。`
     : `ハウスは、空を人生の12の分野に分けたものです。${sky}から数えると木星は<b>${jup}番目のハウス</b>に、${qxMoonL('ja', Q)}から数えると今日の月は${moonH}番目のハウスにあり、このご質問のハウス(${hs}番目)を通る星は、いまはありません。`;
-  else o.astro = G.hit ? `하우스는 하늘을 삶의 영역 열두 칸으로 나눈 거예요. ${qxJ(sky, '을', '를')} 기준으로 세면 지금 <b>${QX_WHO.ko[G.hit.w]}</b>${qxBat(QX_WHO.ko[G.hit.w]) === 'n' ? '가' : '이'} 이 질문을 맡은 <b>${G.hit.h}번째 칸</b>(${HF[G.hit.h]})을 지나서, 하늘도 이 일을 도와요.`
+  else o.astro = G.hit ? `하우스는 하늘을 삶의 영역 열두 칸으로 나눈 거예요. ${qxJ(sky, '을', '를')} 기준으로 세면 지금 <b>${QX_WHO.ko[G.hit.w]}</b>${qxBat(QX_WHO.ko[G.hit.w]) === 'n' ? '가' : '이'} 이 질문을 맡은 <b>${G.hit.h}번째 칸</b>(${HF[G.hit.h]})을 지나${aqH ? `는데, ${aqH} ` : '서, '}하늘도 이 일을 도와요.`
     : `하우스는 하늘을 삶의 영역 열두 칸으로 나눈 거예요. ${qxRo(sky)} 세면 목성은 <b>${jup}번째 칸</b>에, ${qxRo(qxMoonL('ko', Q))} 세면 오늘 달은 ${moonH}번째 칸에 있고, 이 질문을 맡은 칸(${hs}번째)을 지나는 별은 지금 없어요.`;
   /* 숫자 */
   const hitN = G.pyHit ? G.PY : G.pmHit ? G.PM : 0, base = at ? (lg === 'en' ? `the “${nk(G.natal)}” in ${at}` : lg === 'ja' ? `${at}の「${nk(G.natal)}」` : `${at}의 ‘${nk(G.natal)}’`) : G.flow ? (lg === 'en' ? `${fPer}’s “${nk(G.flow.tg)}”` : lg === 'ja' ? `${fPer}の「${nk(G.flow.tg)}」` : `${fPer}의 ‘${nk(G.flow.tg)}’`) : '';
@@ -8249,21 +8289,21 @@ function renderSynth(saju, astro, num) {
       + worldMapSVG(hi)
       + `<div class="maplegend"><span><i style="background:var(--earth)"></i>地域</span><span><i style="background:var(--accent)"></i>国</span><span><i style="background:var(--water)"></i>都市</span></div>`
       + `<div class="lucky"><span style="color:var(--earth);border-color:var(--earth)">地域 : ${pl.con}</span><span style="color:var(--accent);border-color:var(--accent)">国 : ${country} · ${country2}</span><span style="color:var(--water);border-color:var(--water)">都市 : ${city}${cityKo2 !== cityKo ? ' · ' + city2 : ''}</span></div>`
-      + `<p class="small" style="margin-top:12px">この地域から、生年月日と星座をもとに選んだ都市は<b>${city}</b>${cityKo2 !== cityKo ? `と<b>${city2}</b>` : ''}です(都市は国とは別に選ぶため、上の国の外にあることもあります)。遠くへ行けないときは、近くにある${pl.why}でもかまいません。<br>上のお相手は「足りない気」で選びましたが、場所は休むところなので「似ている気」で選んでいます。「今日の運勢」タブの旅先は、足りない気をおぎなう場所なので、こことちがうことがあります。どこにいらしても、「${LP_STAY_JA[num.lifePath]}」暮らし方が合います(誕生日の数字 ${num.lifePath}・${lpJA.t})。</p>`;
+      + `<p class="small" style="margin-top:12px">この地域から、生年月日と星座をもとに選んだ都市は<b>${city}</b>${cityKo2 !== cityKo ? `と<b>${city2}</b>` : ''}です(都市は国とは別に選ぶため、上の国の外にあることもあります)。遠くへ行けないときは、近くにある${pl.why}でもかまいません。<br>上のお相手は「足りない気」で選びましたが、場所は休むところなので「似ている気」で選んでいます。「今日の運勢」タブの旅先は、足りない気をおぎなう場所なので、こことちがうことがあります。どこにいらしても、「${LP_STAY_JA[num.lifePath]}」暮らし方が合い(誕生日の数字 ${num.lifePath}・${lpJA.t})、${(h => `${h.m ? '月' : '太陽'}星座の${SIGNS_JA[h.s]}は、${NQ_TX.ja.home[h.s]}でいちばんくつろげます`)(nqHome(astro))}。</p>`;
   } else if (LANG === 'en') {
     $('#synthPlace').innerHTML = `<h3>Places that suit you — Region · Country · City</h3>`
       + `<p class="small">Your birth chart has ${tieEl ? `the most <b>${elK(domEl)}</b> and <b>${elK(secondEl)}</b> (${domC} letters each, across your ${XE.pos([domEl, secondEl])})` : `the most <b>${elK(domEl)}</b> (${domC} letters, across your ${XE.pos([domEl])}), then <b>${elK(secondEl)}</b>`}. Together they point to a land ${pl.why}. It’s close to the energy you already have, so it’s a place where you can feel at ease.</p>`
       + worldMapSVG(hi)
       + `<div class="maplegend"><span><i style="background:var(--earth)"></i>Region</span><span><i style="background:var(--accent)"></i>Country</span><span><i style="background:var(--water)"></i>City</span></div>`
       + `<div class="lucky"><span style="color:var(--earth);border-color:var(--earth)">Region: ${pl.con}</span><span style="color:var(--accent);border-color:var(--accent)">Country: ${country} · ${country2}</span><span style="color:var(--water);border-color:var(--water)">City: ${city}${cityKo2 !== cityKo ? ' · ' + city2 : ''}</span></div>`
-      + `<p class="small" style="margin-top:12px">From this region, the cities picked by your ${XE.dayGz} day, your Life Path and your ${XE.moonOk ? `${SIGNS_EN[astro.moon.sign]} Moon` : 'Moon sign'} are <b>${city}</b>${cityKo2 !== cityKo ? ` and <b>${city2}</b>` : ''} (cities are picked apart from countries, so one may lie outside the countries shown). If you can’t travel far, a place near you ${pl.why} is enough.<br>The partner above was picked by the ${elK(saju.counts.indexOf(Math.min(...saju.counts)))} you lack. Places are for resting, so they are picked by the ${elK(domEl)} you already have. The trips in the Today’s Fortune tab fill in what you lack, so they may differ from these. Wherever you live, the way of living that fits you is ${LP_STAY_EN[num.lifePath]} (Life Path ${num.lifePath}, the ${lpEN.t}).</p>`;
+      + `<p class="small" style="margin-top:12px">From this region, the cities picked by your ${XE.dayGz} day, your Life Path and your ${XE.moonOk ? `${SIGNS_EN[astro.moon.sign]} Moon` : 'Moon sign'} are <b>${city}</b>${cityKo2 !== cityKo ? ` and <b>${city2}</b>` : ''} (cities are picked apart from countries, so one may lie outside the countries shown). If you can’t travel far, a place near you ${pl.why} is enough.<br>The partner above was picked by the ${elK(saju.counts.indexOf(Math.min(...saju.counts)))} you lack. Places are for resting, so they are picked by the ${elK(domEl)} you already have. The trips in the Today’s Fortune tab fill in what you lack, so they may differ from these. Wherever you live, the way of living that fits you is ${LP_STAY_EN[num.lifePath]} (Life Path ${num.lifePath}, the ${lpEN.t}), and ${(h => `your ${SIGNS_EN[h.s]} ${h.m ? 'Moon' : 'Sun'} rests best in ${NQ_TX.en.home[h.s]}`)(nqHome(astro))}.</p>`;
   } else {
     $('#synthPlace').innerHTML = `<h3>잘 맞는 곳 — 지역 · 나라 · 도시</h3>`
       + `<p class="small">사주표에는 ${tieEl ? `<b>${EL_PL[domEl]}</b>${jWa(EL_PL[domEl])} <b>${EL_PL[secondEl]}</b> 기운이 가장 많아요(둘 다 ${domC}개)` : `<b>${EL_PL[domEl]}</b> 기운이 가장 많고(${domC}개), 그다음은 <b>${EL_PL[secondEl]}</b> 기운이에요`}. 이 두 기운을 함께 보면, ${pl.why} 땅이 잘 맞아요. 이미 가진 기운과 닮아서 마음이 편안한 곳이에요.</p>`
       + worldMapSVG(hi)
       + `<div class="maplegend"><span><i style="background:var(--earth)"></i>지역</span><span><i style="background:var(--accent)"></i>나라</span><span><i style="background:var(--water)"></i>도시</span></div>`
       + `<div class="lucky"><span style="color:var(--earth);border-color:var(--earth)">지역 : ${pl.con}</span><span style="color:var(--accent);border-color:var(--accent)">나라 : ${country} · ${country2}</span><span style="color:var(--water);border-color:var(--water)">도시 : ${city}${city2 !== city ? ' · ' + city2 : ''}</span></div>`
-      + `<p class="small" style="margin-top:12px">생년월일과 별자리로 이 지역에서 고르면 <b>${city}</b>${city2 !== city ? `${jWa(city)} <b>${city2}</b>` : ''} 쪽이에요(도시는 나라와 따로 골라서 위 나라 밖에 있을 수도 있어요). 멀리 가기 어려우면 가까운 데서 ${pl.why} 곳을 찾아도 괜찮아요.<br>위의 상대는 모자란 기운으로 골랐지만, 장소는 쉬는 곳이라 이미 가진 기운과 닮은 곳으로 골랐어요. 「오늘의 운세」 탭의 여행지는 모자란 기운을 채우러 가는 곳이라 여기와 다를 수 있어요. 생활 방식은 어디에 있든 「${LP_STAY[num.lifePath]}」 쪽이 잘 맞아요(생일 숫자 ${num.lifePath} · ${lp.t}).</p>`;
+      + `<p class="small" style="margin-top:12px">생년월일과 별자리로 이 지역에서 고르면 <b>${city}</b>${city2 !== city ? `${jWa(city)} <b>${city2}</b>` : ''} 쪽이에요(도시는 나라와 따로 골라서 위 나라 밖에 있을 수도 있어요). 멀리 가기 어려우면 가까운 데서 ${pl.why} 곳을 찾아도 괜찮아요.<br>위의 상대는 모자란 기운으로 골랐지만, 장소는 쉬는 곳이라 이미 가진 기운과 닮은 곳으로 골랐어요. 「오늘의 운세」 탭의 여행지는 모자란 기운을 채우러 가는 곳이라 여기와 다를 수 있어요. 생활 방식은 어디에 있든 「${LP_STAY[num.lifePath]}」 쪽이 잘 맞고(생일 숫자 ${num.lifePath} · ${lp.t}), ${(h => `${h.m ? '달' : '해'} 별자리 ${SIGNS[h.s].k}는 ${NQ_TX.ko.home[h.s]}에서 가장 편히 쉬어요`)(nqHome(astro))}.</p>`;
   }
 
   /* 어울리는 연인 — 약한 오행 × 둘째 약한 오행 × 태양 보색원소 × 라이프패스 궁합 + 속마음 숫자 */
@@ -9696,10 +9736,10 @@ const U3B = (() => {
         return ` ${jo(sN, '과', '와')} ${jo(mN, '은', '는')} 이쪽이 아니라서, 이 힘은 다른 별들이 모아 준 거예요.`;
       },
       /* ── 수비학 탭 ── */
-      lpEcho(F) {
-        const tags = NUM_TAGS[F.lp] || [], other = F.votes.filter(v => ['stem', 'el', 'sun', 'moon', 'rising'].includes(v.type));
+      lpEcho(F, skip) {
+        const tags = NUM_TAGS[F.lp] || [], other = F.votes.filter(v => ['stem', 'el', 'sun', 'moon', 'rising'].includes(v.type) && ![].concat(skip || []).includes(v.type));
         for (const t of tags) { const src = other.filter(v => v.t === t); if (src.length) return ` 이 길의 ${q(t)} 쪽은 ${src.map(tagSrc).join(' · ')}에서도 나와서, 숫자 혼자 하는 말이 아니에요.`; }
-        const sv = F.votes.find(v => v.type === 'stem'), uv = F.votes.find(v => v.type === 'sun'); if (!tags.length || !sv || !uv) return '';
+        const sv = F.votes.find(v => v.type === 'stem'), uv = F.votes.find(v => v.type === ([].concat(skip || []).includes('sun') ? 'el' : 'sun')); if (!tags.length || !sv || !uv) return '';
         return ` ${jo(tagSrc(sv), '은', '는')} ${q(sv.t)}, ${jo(tagSrc(uv), '은', '는')} ${q(uv.t)} 쪽이라, 숫자 ${F.lp}의 ${jo(q(tags[0]), '은', '는')} 그 바탕 위에서 일부러 꺼내 쓰는 길이에요.`;
       },
       bdCross(F, same) {
@@ -9716,11 +9756,11 @@ const U3B = (() => {
           : ` ${L0}의 ${jo(EL[eL], '과', '와')}는 결이 다른 기운이라, 그 길과 따로 꺼내 쓸 때 빛나는 재주예요.`;
         return ` ${c}${t}`;
       },
-      pyCross(F) {                                    // 올해 — 십성 별명 · 올해의 띠가 태어난 기둥과 맺는 사이(시간 기둥은 따로 한 번 더)
+      pyCross(F, pre) {                               // 올해 — 십성 별명 · 올해의 띠가 태어난 기둥과 맺는 사이(시간 기둥은 따로 한 번 더)
         const y = F.yrs.cur, r = rels(F, y.br, null, 'year')[0], rh = F.s.hour ? rels(F, y.br, 'hour')[0] : null, two = !!(rh && r && r.k !== 'hour');
         const subj = `올해의 ${ani(y.br)}(${STEMS[y.st].h}${BRANCHES[y.br].h})`;
-        if (two) return ` 사주로는 ${q(nick(F, y.tg))}의 해예요. ${jo(subj, '은', '는')} ${jo(pil(r.k, r.p), '과', '와')} ${RG[r.type]}, ${jo(pil('hour', F.s.hour), '과', '와')}는 ${RV[rh.type]}.`;
-        return ` 사주로는 ${q(nick(F, y.tg))}의 해이고, ${r ? relS(subj, r) : `올해의 ${jo(`${STEMS[y.st].h}(${EL[y.yEl]})`, '은', '는')} ${cntPred(F, y.yEl, true)}`}.`;
+        if (two) return ` ${pre ? `${pre}, ` : `사주로는 ${q(nick(F, y.tg))}의 해예요. `} ${jo(subj, '은', '는')} ${jo(pil(r.k, r.p), '과', '와')} ${RG[r.type]}, ${jo(pil('hour', F.s.hour), '과', '와')}는 ${RV[rh.type]}.`;
+        return ` ${pre ? `${pre}, ` : `사주로는 ${q(nick(F, y.tg))}의 해이고, `}${r ? relS(subj, r) : `올해의 ${jo(`${STEMS[y.st].h}(${EL[y.yEl]})`, '은', '는')} ${cntPred(F, y.yEl, true)}`}.`;
       },
       /* ── 리포트 ── */
       repFirst(F, hp) {
@@ -10152,10 +10192,10 @@ const U3B = (() => {
       e2NameMirror(F, s, p) {   // the same closeness check the one-page summary uses for "Outside & Inside" (a gap of 2 or less)
         return Math.abs(p - s) <= 2 ? ` It sits close to your inner-wish number (${s}), so what you want inside tends to show.` : ` It sits far from your inner-wish number (${s}), so people may not see what you want inside unless you say it.`;
       },
-      lpEcho(F) {
-        const tags = NUM_TAGS[F.lp] || [], other = F.votes.filter(v => ['stem', 'el', 'sun', 'moon', 'rising'].includes(v.type));
+      lpEcho(F, skip) {
+        const tags = NUM_TAGS[F.lp] || [], other = F.votes.filter(v => ['stem', 'el', 'sun', 'moon', 'rising'].includes(v.type) && ![].concat(skip || []).includes(v.type));
         for (const t of tags) { const src = other.filter(v => v.t === t); if (src.length) return ` The “${TAGN(t)}” side of this path also comes from ${andL(src.map(tagSrc))}, so it isn’t the number’s voice alone.`; }
-        const sv = F.votes.find(v => v.type === 'stem'), uv = F.votes.find(v => v.type === 'sun'); if (!tags.length || !sv || !uv) return '';
+        const sv = F.votes.find(v => v.type === 'stem'), uv = F.votes.find(v => v.type === ([].concat(skip || []).includes('sun') ? 'el' : 'sun')); if (!tags.length || !sv || !uv) return '';
         return ` ${cap(tagSrc(sv))} leans toward “${TAGN(sv.t)}” and ${tagSrc(uv)} toward “${TAGN(uv.t)}”, so the “${TAGN(tags[0])}” of ${F.lp} is a road you bring out on purpose, on top of that base.`;
       },
       bdCross(F, same) {
@@ -10172,11 +10212,11 @@ const U3B = (() => {
           : ` It works differently from the ${EL[eL]} of ${L0}, so it shines when you bring it out on its own.`;
         return ` ${c}${t}`;
       },
-      pyCross(F) {
+      pyCross(F, pre) {
         const y = F.yrs.cur, r = rels(F, y.br, null, 'year')[0], rh = F.s.hour ? rels(F, y.br, 'hour')[0] : null;
         const both = !!(rh && r && r.k !== 'hour' && rh.type === r.type && h2(rh.p) === h2(r.p));
         const hx = !both && rh && (!r || r.k !== 'hour') ? `, and it ${RV[rh.type]} ${pil('hour', F.s.hour)}${tri(rh)}` : '';
-        return ` In saju, it’s a year of “${nick(F, y.tg)}”, and ${r ? (both ? `this year’s ${ani(y.br)} (${STEMS[y.st].h}${BRANCHES[y.br].h}) ${RV[r.type]} the ${ani(r.p.branch)} (${h2(r.p)}) in both the ${r.k} and the hour of your birth${tri(r)}` : relS(`this year’s ${ani(y.br)} (${STEMS[y.st].h}${BRANCHES[y.br].h})`, r)) : `this year’s ${STEMS[y.st].h} brings ${EL[y.yEl]}, which ${cntPred(F, y.yEl, true)}`}${hx}.`;
+        return ` ${pre ? `${pre}, and ` : `In saju, it’s a year of “${nick(F, y.tg)}”, and `}${r ? (both ? `this year’s ${ani(y.br)} (${STEMS[y.st].h}${BRANCHES[y.br].h}) ${RV[r.type]} the ${ani(r.p.branch)} (${h2(r.p)}) in both the ${r.k} and the hour of your birth${tri(r)}` : relS(`this year’s ${ani(y.br)} (${STEMS[y.st].h}${BRANCHES[y.br].h})`, r)) : `this year’s ${STEMS[y.st].h} brings ${EL[y.yEl]}, which ${cntPred(F, y.yEl, true)}`}${hx}.`;
       },
       /* ── report ── */
       repFirst(F, hp) {
@@ -10469,10 +10509,10 @@ const U3B = (() => {
         return `太陽の${SIGNS_JA[F.sun]}は${ZOD_MOD_JA[F.sun % 3]}、月の${SIGNS_JA[F.moon]}は${ZOD_MOD_JA[F.moon % 3]}なので、${so ? 'この力は、まず外に表れます' : mo ? 'この力は、まず心の中で動きます' : 'この力は、ほかの星たちが集めたものです'}。`;
       },
       /* ── 数秘術タブ ── */
-      lpEcho(F) {
-        const tags = NUM_TAGS[F.lp] || [], other = F.votes.filter(v => ['stem', 'el', 'sun', 'moon', 'rising'].includes(v.type));
+      lpEcho(F, skip) {
+        const tags = NUM_TAGS[F.lp] || [], other = F.votes.filter(v => ['stem', 'el', 'sun', 'moon', 'rising'].includes(v.type) && ![].concat(skip || []).includes(v.type));
         for (const t of tags) { const src = other.filter(v => v.t === t); if (src.length) return `この道の「${TAGN(t)}」の面は${src.map(tagSrc).join('・')}からも出ているので、数字だけが言っていることではありません。`; }
-        const sv = F.votes.find(v => v.type === 'stem'), uv = F.votes.find(v => v.type === 'sun'); if (!tags.length || !sv || !uv) return '';
+        const sv = F.votes.find(v => v.type === 'stem'), uv = F.votes.find(v => v.type === ([].concat(skip || []).includes('sun') ? 'el' : 'sun')); if (!tags.length || !sv || !uv) return '';
         return `${tagSrc(sv)}は「${TAGN(sv.t)}」、${tagSrc(uv)}は「${TAGN(uv.t)}」を表すので、${F.lp}の「${TAGN(tags[0])}」は、その土台の上で、意識して取り出して使う道です。`;
       },
       bdCross(F, same) {
@@ -10489,10 +10529,13 @@ const U3B = (() => {
           : `${L0}の${EL[eL]}の気とは性質がちがうので、その道とは別に取り出して使うと光る才能です。`;
         return `${c}${t}`;
       },
-      pyCross(F) {
+      pyCross(F, pre) {   // 올해 — 숫자 쪽 한 마디(pre)와 사주의 해를 한 문장으로, 시간 기둥과의 사이도 같은 문장 안에서(NUM2)
         const y = F.yrs.cur, r = rels(F, y.br, null, 'year')[0], rh = F.s.hour ? rels(F, y.br, 'hour')[0] : null;
-        const hx = rh && (!r || r.k !== 'hour') ? `。${pil('hour', F.s.hour)}とも${RV[rh.type].replace(/^と/, '')}` : '';
-        return `四柱推命では「${nick(F, y.tg)}」の年で、${r ? relS(`今年の${STEMS[y.st].h}${BRANCHES[y.br].h}(${kana(y.br)})`, r) : `今年の「${STEMS[y.st].h}」(${EL[y.yEl]}の気)は、${cntPred(F, y.yEl, true)}`}${hx}。`;
+        const RVc = {clash: 'とぶつかり(冲)', hap: 'と組になり(合)', same: 'と同じ文字で', sam: 'と同じチームになり(三合)'};
+        const hx = rh && (!r || r.k !== 'hour') ? `、${pil('hour', F.s.hour)}とも${RV[rh.type].replace(/^と/, '')}` : '';
+        const subj = `今年の${STEMS[y.st].h}${BRANCHES[y.br].h}(${kana(y.br)})`, cp = cntPred(F, y.yEl, true);
+        const body = r ? (hx ? `${subj}は、${pil(r.k, r.p)}${RVc[r.type]}` : relS(subj, r)) : `今年の「${STEMS[y.st].h}」(${EL[y.yEl]}の気)は、${hx ? cp.replace(/ありません$/, 'なく').replace(/あります$/, 'あり') : cp}`;
+        return `${pre ? `${pre}、` : `四柱推命では「${nick(F, y.tg)}」の年で、`}${body}${hx}。`;
       },
       /* ── レポート ── */
       repFirst(F, hp) {
@@ -18364,20 +18407,18 @@ function asSkyHTML(C, inp, lg, now, age, bi, T, NM, hLbl, area) {
   const pyS = reduceNum(reduceNum(inp.m, false) + reduceNum(inp.d, false) + reduceNum(digitSum(Y), false), false), pyW = NM_TX[lg].pyn[pyS];
   const houseSay = k => {
     const runs = asHouseRuns(D, k, houseOf), S = asRunSummary(D, runs), Ls = asRunList(D, runs), jup = k === 'jupiter';
-    const yr = bi === 2 ? 'the child’s' : 'your', ka = h => `${h}하우스(${area(h)})`, ea = h => `${yr} ${asOrd(h)} house (${area(h)})`, ja = h => `第${h}ハウス(${area(h)})`;
+    const yr = bi === 2 ? 'the child’s' : 'your', ka = h => `${h}하우스(${hsW(h)})`, ea = h => `${yr} ${asOrd(h)} house (${hsW(h)})`, ja = h => `第${h}ハウス(${hsW(h)})`;   /* v3.42.1: 하우스 뜻은 아래 각의 줄과 같은 짧은 말(hsW) — houseSay는 hsW가 생긴 뒤(맨 끝의 return)에 부른다 */
     const who = T(jup ? `‘${pyW}’의 해(그해의 ${bi === 2 ? '아이' : '내'} 숫자 ${pyS})인 ${Y}년, 목성은` : '토성은', jup ? `In ${Y}, a year of ${pyW} in ${bi === 2 ? 'the child’s' : 'your'} numbers (Personal Year ${pyS}), Jupiter` : 'Saturn', jup ? `${bi === 2 ? 'その子の' : ''}数字では「${pyW}」の年(パーソナルイヤー ${pyS})にあたる${Y}年の木星は` : '土星は');
-    const gain = T(jup ? '일이 넓어지고 도움이 붙기 쉬운 해예요' : '차근차근 다진 것이 오래 남는 해예요', jup ? 'things tend to grow and help comes easily' : 'what you build step by step will last', jup ? '物事が広がり、助けもつきやすい年です' : '一歩ずつ固めたことが長く残る年です');
-    if (runs.length === 1) return T(`${who} 한 해 내내 ${asJ(ka(S.end), '을', '를')} 지나서, 그 자리에서 ${gain}.`, `${who} moves through ${ea(S.end)} all year, so there ${gain}.`, `${who}一年じゅう${ja(S.end)}を通るので、そこで${gain}。`);
-    if (Ls.length === 1) return T(`${who} ${Ls[0].m0}월부터 ${asJ(ka(S.end), '을', '를')} 지나서, 그 자리에서 ${gain}.`, `${who} moves through ${ea(S.end)} from ${AS_MON_EN[Ls[0].m0 - 1]}, so there ${gain}.`, `${who}${Ls[0].m0}月から${ja(S.end)}を通るので、そこで${gain}。`);
-    /* 차례대로 — 「1–9월 12하우스, 10월부터 1하우스」. 뜻은 가장 오래 머무는 곳과 해를 마무리하는 곳에 */
-    const mk = x => x.last ? T(`${x.m0}월부터`, `from ${AS_MON_EN[x.m0 - 1]}`, `${x.m0}月から`) : rangeL([[x.m0, x.m1]]);
-    const listK = Ls.map(x => `${mk(x)} ${x.h}하우스`).join(', '), listE = (z => z.length > 1 ? z.slice(0, -1).join(', ') + ' and ' + z[z.length - 1] : z[0])(Ls.map(x => `${yr} ${asOrd(x.h)} house (${mk(x)})`)), listJ = Ls.map(x => `${mk(x)}は第${x.h}ハウス`).join('、');
-    const same = S.most === S.end;
-    return T(`${who} ${listK}${asBat(listK) ? '을' : '를'} 지나요 — ${same ? `가장 오래 머물며 해를 마무리하는 ${ka(S.end)}에서` : `가장 오래 머무는 ${asJ(ka(S.most), '과', '와')} 해를 마무리하는 ${ka(S.end)}에서`} ${gain}.`,
-      `${who} moves through ${listE} — ${gain}, ${same ? `above all in the ${asOrd(S.end)} house (${area(S.end)}), where it stays longest and ends the year` : `above all in the ${asOrd(S.most)} house (${area(S.most)}), where it stays longest, and the ${asOrd(S.end)} house (${area(S.end)}), where it ends the year`}.`,
-      `${who}${listJ}を通ります — ${same ? `いちばん長くとどまり、年の終わりもすごす${ja(S.end)}` : `いちばん長くとどまる${ja(S.most)}と、年の終わりをすごす${ja(S.end)}`}で、${gain}。`);
+    const gain = T(jup ? '일이 넓어지고 도움이 붙기 쉬운 해예요' : `‘${pyW}’의 해에 차근차근 다진 것이 오래 남아요`, jup ? 'things tend to grow and help comes easily' : `what you build there step by step in this year of ${pyW} will last`, jup ? '物事が広がり、助けもつきやすい年です' : `「${pyW}」の年に一歩ずつ固めたことが長く残ります`);   /* v3.42.1: 토성 문장에도 그해의 숫자(개인년) — 목성 · 토성을 두 문장으로 나눠도 문장마다 그 사람의 사실이 둘 */
+    if (runs.length === 1) return T(`${who} 한 해 내내 ${asJ(ka(S.end), '을', '를')} 지나서, 그 자리에서 ${gain}.`, `${who} moves through ${ea(S.end)} all year, so ${jup ? 'there ' : ''}${gain}.`, `${who}一年じゅう${ja(S.end)}を通るので、そこで${gain}。`);
+    if (Ls.length === 1) return T(`${who} ${Ls[0].m0}월부터 ${asJ(ka(S.end), '을', '를')} 지나서, 그 자리에서 ${gain}.`, `${who} moves through ${ea(S.end)} from ${AS_MON_EN[Ls[0].m0 - 1]}, so ${jup ? 'there ' : ''}${gain}.`, `${who}${Ls[0].m0}月から${ja(S.end)}を通るので、そこで${gain}。`);
+    /* v3.42.1: 달마다의 하우스 목록은 빼고(문장이 너무 길었다) 가장 오래 머무는 곳과, 해를 마무리하는 곳에 들어서는 달만 — 달마다의 별자리는 위의 줄(segTxt)에 있다 */
+    const same = S.most === S.end, eM = S.endFrom;
+    return T(same ? `${who} ${eM}월부터 해 끝까지 머무는 ${ka(S.end)}에서 ${gain}.` : `${who} 가장 오래 머무는 ${asJ(ka(S.most), '과', '와')} ${eM}월부터 머무는 ${ka(S.end)}에서 ${gain}.`,
+      same ? `${who} stays in ${ea(S.end)} from ${MONTH_EN[eM]} to the end of the year, so ${jup ? 'there ' : ''}${gain}.` : `${who} spends the most time in ${ea(S.most)}, then from ${MONTH_EN[eM]} moves into ${ea(S.end)} — ${jup ? `in both, ${gain}` : gain}.`,
+      same ? `${who}${eM}月から年の終わりまで${ja(S.end)}にとどまるので、そこで${gain}。` : `${who}、いちばん長くとどまる${ja(S.most)}と、${eM}月からとどまる${ja(S.end)}で、${gain}。`);
   };
-  const jupS = houseSay('jupiter').replace(/해예요\.$|年です。$|\.$/, m => m === '해예요.' ? '해이고,' : m === '.' ? ';' : '年で、'), satS = houseSay('saturn');   /* 목성 · 토성을 한 문장으로 */
+  /* v3.42.1: 목성 · 토성은 두 문장으로(한 문장으로 이으면 너무 길었다) — 맨 끝의 return에서 houseSay를 부른다 */
   /* 1° 안의 각 — 같은 날마다의 자리로 셈하므로, 위의 하우스 흐름과 상승점 · MC에 닿는 때가 서로 어긋나지 않는다 */
   const pts = [['sun', C.lon.sun]].concat(tk ? [['moon', C.lon.moon], ['asc', C.H.asc], ['mc', C.H.mc]] : []);
   const list = [];
@@ -18441,7 +18482,7 @@ function asSkyHTML(C, inp, lg, now, age, bi, T, NM, hLbl, area) {
   const rowsH = show.map(h => `<div class="as-yr"><span class="as-ym">${monL(h.ms)}</span><p class="as-p">${sayHit(h)}</p></div>`).join('');
   const intro = T(`${Y}년 한 해 동안 목성 · 토성이 지나가는 하우스와, 태어날 때의 태양 · 달 · 상승점 · MC와 이루는 각(오차 1° 안)을 셈했습니다. 태어난 시간을 모르면 태양만 보고, 하우스는 태양 별자리를 1하우스로 놓고 셉니다(솔라 하우스). 줄 끝에는 그 각이 가장 가까워지는 달의 숫자(수비학의 개인월)를 함께 적었습니다.`, `Where Jupiter and Saturn travel through your houses in ${Y}, and the aspects (within 1°) they make to your natal Sun, Moon, Ascendant and MC. Without a birth time only the Sun is used, and houses are counted with your Sun sign as the 1st house (solar houses). Each line ends with the number for the month the aspect is closest (the numerology Personal Month).`, `${Y}年に木星・土星が通るハウスと、生まれたときの太陽・月・アセンダント・MCとつくるアスペクト(オーブ1°以内)を計算しました。生まれた時刻がわからない場合は太陽だけを見て、ハウスは太陽星座を第1ハウスとして数えます(ソーラーハウス)。各行の終わりには、そのアスペクトがいちばん近づく月の数字(数秘術のパーソナルマンス)をそえました。`)
     + (bi === 2 ? T(' 아이의 하늘이라, 돌보는 분이 참고할 흐름으로 적었습니다.', ' This is a young child’s sky, so it is written for the people who care for them.', '小さなお子さまの空なので、お世話をする方の参考になるように書きました。') : '');
-  return `<div class="as-sec"><h3 class="as-h">${T(`${Y}년의 하늘`, `The sky in ${Y}`, `${Y}年の空`)}</h3><p class="as-sub">${intro}</p><div class="as-yp"><p><b>${AS_GL.jupiter} ${NM.jupiter}</b> <span>${segTxt('jupiter')}</span></p><p><b>${AS_GL.saturn} ${NM.saturn}</b> <span>${segTxt('saturn')}</span></p></div><p class="as-p">${jupS}${lg === 'ja' ? '' : ' '}${satS}</p>${rowsH || `<p class="as-p">${T(`${Y}년에는 목성 · 토성이 1° 안의 큰 각을 이루는 타고난 점이 없어요 — 위의 하우스 흐름을 따라가면 돼요.`, `In ${Y} Jupiter and Saturn make no exact major aspect to your natal points — just follow the house flow above.`, `${Y}年は、木星・土星がオーブ1°以内の大きなアスペクトをつくる生まれつきの点がありません — 上のハウスの流れにそって進めば大丈夫です。`)}</p>`}</div>`;
+  return `<div class="as-sec"><h3 class="as-h">${T(`${Y}년의 하늘`, `The sky in ${Y}`, `${Y}年の空`)}</h3><p class="as-sub">${intro}</p><div class="as-yp"><p><b>${AS_GL.jupiter} ${NM.jupiter}</b> <span>${segTxt('jupiter')}</span></p><p><b>${AS_GL.saturn} ${NM.saturn}</b> <span>${segTxt('saturn')}</span></p></div><p class="as-p">${houseSay('jupiter')}${lg === 'ja' ? '' : ' '}${houseSay('saturn')}</p>${rowsH || `<p class="as-p">${T(`${Y}년에는 목성 · 토성이 1° 안의 큰 각을 이루는 타고난 점이 없어요 — 위의 하우스 흐름을 따라가면 돼요.`, `In ${Y} Jupiter and Saturn make no exact major aspect to your natal points — just follow the house flow above.`, `${Y}年は、木星・土星がオーブ1°以内の大きなアスペクトをつくる生まれつきの点がありません — 上のハウスの流れにそって進めば大丈夫です。`)}</p>`}</div>`;
 }
 
 /* ---- 수비학 ---- */
@@ -18642,6 +18683,91 @@ const NM_TX = {
 };
 /* 한글 성의 여권에서 흔한 철자 — 「여권 철자가 다르면」 안내의 예로만 쓴다(계산에는 쓰지 않는다). 표기법 철자와 같으면 일반 예(김 → KIM)를 든다 */
 const NM_PASS = {김: 'KIM', 이: 'LEE', 박: 'PARK', 최: 'CHOI', 정: 'JUNG', 강: 'KANG', 조: 'CHO', 윤: 'YOON', 임: 'LIM', 오: 'OH', 신: 'SHIN', 권: 'KWON', 안: 'AHN', 유: 'YOO', 고: 'KO', 문: 'MOON', 허: 'HUH', 심: 'SHIM', 노: 'NOH', 곽: 'KWAK', 성: 'SUNG', 주: 'JOO', 우: 'WOO', 구: 'KOO', 엄: 'UM', 천: 'CHUN', 공: 'KONG', 현: 'HYUN', 변: 'BYUN', 염: 'YUM', 추: 'CHOO', 석: 'SUK', 선: 'SUN', 설: 'SUL', 길: 'KIL', 연: 'YOUN', 명: 'MYUNG', 기: 'KI', 금: 'KEUM', 육: 'YOOK', 국: 'KOOK', 편: 'PYUN', 경: 'KYUNG', 부: 'BOO', 남궁: 'NAMGOONG', 선우: 'SUNWOO', 서문: 'SEOMOON', 사공: 'SAKONG'};
+/* ===== 수비학 탭 v3.42.1(NUM2) — 숫자 하나로만 정해지던 문장을 그 사람의 사실 둘 이상으로. 생일 숫자의 글 · 한마디 · 날짜 숫자 · 아홉 해 주기의 뜻(Decoz · numerology.com)은 그대로 두고,
+   그 사람의 다른 숫자(날짜 숫자 · 봉우리 · 숙제) · 사주(태어난 날의 글자 · 대운 · 오늘 · 이달 · 올해의 십성) · 별자리(해 · 달)와 한 문장 안에서 엮는다. 숫자 · 계산은 그대로.
+   el = 숫자의 다섯 기운(오늘의 행운 처방 · 날짜 숫자 카드와 같은 짝, U3B NUM2EL) · lp[n] = [b 태어난 까닭 · v 속의 목소리 · h 숙제 · hk 아이가 자라며 익힐 것]
+   py[n] = 올해의 결(아홉 해 주기의 뜻, NUM_CYCLE을 한 마디로) · q = 별자리마다 한 낱말의 바탕(양자리 대담함 … 물고기자리 상상력 — Astrodienst · Cafe Astrology가 함께 말하는 큰 줄기) · learn[일간] = 평생 숙제를 익히는 모양(십간의 그림: 甲 곧은 나무 … 癸 이슬) · home[별자리] = 달(또는 해) 별자리가 편히 쉬는 집(달 = 마음이 쉬는 곳) ===== */
+const NQ_EL = {1: 0, 2: 4, 3: 1, 4: 2, 5: 3, 6: 2, 7: 4, 8: 3, 9: 1, 11: 1, 22: 2, 33: 4};
+const NQ_TX = {
+  ko: {
+    q: ['대담함', '꾸준함', '호기심', '보살핌', '따뜻함', '꼼꼼함', '균형 감각', '집중력', '낙천성', '참을성', '독창성', '상상력'],
+    el: ['나무', '불', '흙', '쇠', '물'], role: ['내 편이 되어 주는 힘', '꺼내 놓는 힘', '거두는 힘', '틀을 잡아 주는 힘', '채워 주는 힘'], nw: ['하나도 없고', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟'],
+    lp: {1: ['혼자 가는 길을 겁내지 않는 사람으로 태어났고', '‘길이 없으면 내가 만들지’ 하는 쪽인데', '앞에서 이끌면서도 외로워지지 않는 법을 익히는 게 숙제인데', '앞장서면서도 친구와 함께하는 법'],
+      2: ['사람과 사람을 이어 주는 사람으로 태어났고', '‘저 사람 지금 불편한가?’가 먼저 보이는 쪽인데', '남을 살피는 만큼 나도 살피는 게 숙제인데', '남을 살피는 만큼 자기 마음도 살피는 법'],
+      3: ['표현하려고 태어났고', '속에 있는 것을 꺼낼 때 ‘아, 살아 있네’ 하고 느끼는데', '여러 재주를 하나로 모아 끝까지 해 보는 게 숙제인데', '하나를 끝까지 해 보는 습관'],
+      4: ['튼튼하게 세우는 사람으로 태어났고', '‘기초부터 제대로’ 하는 쪽인데', '계획대로 되지 않는 일도 너그럽게 받아들이는 게 숙제인데', '계획대로 안 될 때 너그럽게 넘기는 법'],
+      5: ['많이 겪어 보려고 태어났고', '변화 없는 안정은 ‘여기 계속 있어야 해?’ 싶을 만큼 답답한데', '자유와 책임이 함께 갈 수 있다는 걸 배우는 게 숙제인데', '하고 싶은 것과 해야 할 것을 함께 챙기는 법'],
+      6: ['돌보는 사람으로 태어났고', '‘내가 해 줄게’가 입에 붙어 있는 쪽인데', '책임지는 것과 나를 희생하는 것을 구분하는 게 숙제인데', '남을 돕는 만큼 자기도 아끼는 법'],
+      7: ['묻고 따져 보려고 태어났고', '눈에 보이는 것 뒤의 ‘진짜 이유가 뭘까?’를 깊이 파고드는데', '알게 된 것을 다른 사람들과 나누는 게 숙제인데', '알게 된 것을 친구와 나누는 즐거움'],
+      8: ['이루어 내려고 태어났고', '‘그래서 결과가 뭔데?’를 먼저 묻는 쪽인데', '무엇을 위해 이기려 하는지 잊지 않는 게 숙제인데', '이기고 지는 것보다 해낸 과정을 아끼는 마음'],
+      9: ['품어 주려고 태어났고', '나라가 다르고 이익이 엇갈려도 사람을 아끼는 넓은 마음이 있는데', '세상을 다 품으면서도 내 행복을 챙기는 게 숙제인데', '나누면서도 자기 몫을 챙기는 법'],
+      11: ['느끼려고 태어났고', '‘왜인지는 몰라도 그냥 알겠어’ 하는 순간이 많은데', '떠오른 생각을 겁내지 말고 세상에 전하는 게 숙제인데', '느낀 것을 겁내지 않고 말로 꺼내는 법'],
+      22: ['크게 지으려고 태어났고', '큰 꿈을 꾸는 데서 멈추지 않고 실제로 만들어 낼 수 있는데', '큰 계획의 무게에 눌리지 않는 게 숙제인데', '큰 꿈을 작은 단계로 나누는 법'],
+      33: ['사랑하려고 태어났고', '‘저 사람은 내가 도와야지’가 먼저 나오는 쪽인데', '세상을 돌보면서 나도 함께 돌보는 게 숙제인데', '남을 돕는 만큼 자기도 돌보는 법']},
+    py: {1: '새로 시작하는 일이 잘 풀리기 쉬운 때인데', 2: '사람과의 관계와 믿음을 쌓는 때인데',
+      3: '만들고, 말하고, 즐기는 만큼 기회가 열리는 때인데', 4: '눈에 띄는 일보다 바탕을 튼튼히 하는 일에 좋은 결과가 있는 때인데',
+      5: '뜻밖에 방향이 바뀌어도 그게 맞는 길이 되는 때인데', 6: '가까운 사람과 맡은 책임이 가장 중요해지는 때인데',
+      7: '조용히 공부하고 자신을 돌아본 것이 오래 남는 때인데', 8: '그동안 쌓은 것이 성과와 보상으로 돌아오는 때인데',
+      9: '놓아야 할 것을 놓으면 다음 길이 보이는 때인데'},
+    learn: {갑: '목표 하나를 곧게 세우고 그쪽으로 조금씩 자라며', 을: '좋은 버팀목에 기대어 한 뼘씩 감아 오르며', 병: '숨기지 않고 드러내 놓고 해 보며', 정: '날마다 작은 불 하나를 켜 두듯', 무: '서두르지 않고 철마다 꾸준히',
+      기: '밭을 가꾸듯 하루에 조금씩', 경: '한번 정한 것을 끝까지 지키며', 신: '작은 것 하나씩 다듬어 가며', 임: '먼저 넓게 살핀 뒤 한 걸음씩', 계: '한 방울씩 스며들듯 조용히'},
+    home: ['마음껏 움직이고 새로 시작할 여유가 있는 집', '편안하고 하루 리듬이 일정한 집', '이야기와 책이 가득하고 사람이 오가는 집', '아끼는 사람을 곁에 두는 아늑한 집', '나다운 모습을 마음껏 드러낼 수 있는 따뜻한 집', '깔끔하고 하루 일과가 쓸모 있게 짜인 집',
+      '좋은 사람들과 어울리는 조용하고 아름다운 집', '나만의 공간이 지켜지는 조용한 집', '넓게 트이고 먼 곳이 보이는 집', '시간을 들여 단단히 가꿔 가는 집', '친구에게 열려 있고 나답게 지낼 수 있는 집', '숨을 고를 수 있는 고요한 집']
+  },
+  en: {
+    q: ['boldness', 'steadiness', 'curiosity', 'tenderness', 'warmth', 'care for detail', 'sense of balance', 'focus', 'optimism', 'patience', 'originality', 'imagination'],
+    el: ['Wood', 'Fire', 'Earth', 'Metal', 'Water'], role: ['the energy like yours', 'the energy you put out', 'the energy you handle', 'the energy that governs you', 'the energy that feeds you'],
+    roleK: ['the energy like their own', 'the energy they put out', 'the energy they handle', 'the energy that governs them', 'the energy that feeds them'], nw: ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'],
+    lp: {1: ['walk your own road without fear', 'Your inner voice says, “If there’s no road, I’ll make one”', 'Your lesson is how to lead without becoming lonely', 'leading while still playing alongside friends', 'walk their own road without fear'],
+      2: ['bring people together', 'Your first thought is probably, “Is that person uncomfortable right now?”', 'Your homework is to look after yourself as much as you look after others', 'looking after their own feelings as much as other people’s', 'bring people together'],
+      3: ['express yourself', 'Bringing out what’s inside makes you think, “Ah, now I feel alive”', 'Your homework is to gather your many skills into one thing and see it through', 'finishing one thing all the way', 'express themselves'],
+      4: ['build things that last', 'Your inner voice says, “Get the base right first”', 'Your homework is to take it gently when things don’t go to plan', 'taking it easy when plans don’t work out', 'build things that last'],
+      5: ['try many things', 'A safe life with no change makes you think, “Do I really have to stay here?”', 'Your homework is learning that freedom and duty can go together', 'keeping what they want and what they need to do side by side', 'try many things'],
+      6: ['take care of others', '“I’ll do it for you” is probably always on your lips', 'Your homework is to tell the difference between taking responsibility and giving yourself up', 'helping others while still caring for themselves', 'take care of others'],
+      7: ['ask questions', 'Behind what can be seen, you keep digging for the real reason', 'Your homework is to share what you’ve learned with other people', 'sharing what they find out with friends', 'ask questions'],
+      8: ['get things done', 'You’re the one who asks first, “So what’s the result?”', 'Your homework is to remember what you are trying to win for', 'caring more about the effort than about winning', 'get things done'],
+      9: ['embrace people', 'Your wide heart cares for people even across borders and opposing interests', 'Your homework is to hold the whole world and still look after your own happiness', 'sharing while still keeping their own share', 'embrace people'],
+      11: ['feel', 'You probably have many moments of “I don’t know why, I just know”', 'Your homework is to share what comes to you without fear', 'putting what they feel into words without fear', 'feel'],
+      22: ['build big', 'You don’t stop at dreaming a big dream but actually make it real', 'Your homework is not to be crushed by the weight of a big plan', 'breaking big dreams into small steps', 'build big'],
+      33: ['love', '“I should help that person” probably comes out first', 'Your homework is to take care of yourself while you take care of the world', 'helping others while looking after themselves too', 'love']},
+    py: {1: 'What you newly start tends to go well', 2: 'It’s a time to build relationships and trust',
+      3: 'The more you make, speak and enjoy, the more chances open up', 4: 'Steady groundwork pays off more than showy things',
+      5: 'Even a turn you didn’t expect is the right road', 6: 'People close to you and your duties come first',
+      7: 'Quiet study and looking back at yourself stay with you', 8: 'What you’ve built returns as results and rewards',
+      9: 'Once you let go of what should go, the next step shows'},
+    learn: {갑: 'by setting one clear aim and growing toward it', 을: 'by leaning on a good support and climbing a little at a time', 병: 'by doing it openly, where others can see', 정: 'by keeping one small light on it every day', 무: 'by keeping at it patiently, season after season',
+      기: 'by tending it a little each day, like a field', 경: 'by making one firm decision and keeping to it', 신: 'by polishing one small part at a time', 임: 'by taking the wide view first, then one step', 계: 'by letting it soak in quietly, a drop at a time'},
+    home: ['a home with room to move and start things', 'a comfortable home with a steady routine', 'a home full of talk, books and comings and goings', 'a cozy home that keeps the people you love close', 'a warm home where you can be yourself out loud', 'a tidy home with a useful daily rhythm',
+      'a calm, beautiful home in good company', 'a private home where you can go deep', 'a home with space and a view of far places', 'a solid home you build up over time', 'a home open to friends, with room to be different', 'a quiet home that feels like a refuge']
+  },
+  ja: {
+    q: ['大胆さ', 'ねばり強さ', '好奇心', '思いやり', 'あたたかさ', 'こまやかさ', 'バランス感覚', '集中力', '前向きさ', '忍耐力', '独創性', '想像力'],
+    el: ['木', '火', '土', '金', '水'], role: ['自分と同じ気', '自分が外に出す気', '自分が扱う気', '自分を引きしめる気', '自分を育てる気'], nw: ['ひとつもなく', 'ひとつ', 'ふたつ', '三つ', '四つ', '五つ', '六つ', '七つ', '八つ'],
+    lp: {1: ['ひとりで道を歩くことを、こわがらない人として生まれ', '「道がないなら、自分で作ればいい」と考えるほうで', '課題は、先に立って導きながらも、ひとりきりにならないことで', '先に立ちながらも友だちといっしょに楽しむこと'],
+      2: ['人と人をつなぐ役目を持って生まれ', '「あの人、今いやな思いをしていないかな」が、まず目に入るほうで', '課題は、人を思いやるのと同じだけ、自分のことも大切にすることで', '人を気づかうのと同じだけ、自分の気持ちも大切にすること'],
+      3: ['表現するために生まれ', '心の中を外に出すときに「ああ、生きているな」と感じるほうで', '課題は、いくつもの才能をひとつにまとめ、最後までやりぬくことで', 'ひとつを最後までやりとげること'],
+      4: ['しっかりしたものを築く人として生まれ', '「まずは土台から、きちんと」と考えるほうで', '課題は、計画どおりにいかないことも、おおらかに受け入れることで', '計画どおりにいかないときに、おおらかに受け流すこと'],
+      5: ['たくさんのことを経験するために生まれ', '変化のない安定を「ずっとここにいなきゃいけないのかな」と息苦しく感じるほうで', '課題は、自由と責任はいっしょに持てると知ることで', 'やりたいことと、やるべきことを両方大切にすること'],
+      6: ['だれかの世話をする人として生まれ', '「いいよ、やっておくね」が口ぐせになっているほうで', '課題は、責任を持つことと、自分を犠牲にすることを見分けることで', '人を助けながら、自分のことも大切にすること'],
+      7: ['問いかけ、たしかめるために生まれ', '目に見えるものの奥にある「本当の理由は何だろう」を深くほり下げるほうで', '課題は、わかったことを、ほかの人と分かち合うことで', 'わかったことを友だちと分け合う楽しさ'],
+      8: ['やりとげるために生まれ', '「それで、結果はどうなったの」と、まず聞くほうで', '課題は、何のために勝とうとしているのかを忘れないことで', '勝ち負けより、やりとげた道のりを大切にする心'],
+      9: ['たくさんの人を包みこむために生まれ', '国がちがっても、利害がぶつかっても、人を大切に思う広い心を持っていて', '課題は、世界を包みこみながら、自分の幸せも大切にすることで', '分け合いながらも、自分の分を大切にすること'],
+      11: ['感じるために生まれ', '「なぜかはわからないけど、わかる」という瞬間が多いほうで', '課題は、うかんだ考えをこわがらずに世の中へ伝えることで', '感じたことをこわがらずに言葉にすること'],
+      22: ['大きなものを築くために生まれ', '大きな夢を見るだけで終わらず、実際に形にできる人で', '課題は、大きな計画の重さに押しつぶされないことで', '大きな夢を小さな段階に分けること'],
+      33: ['愛するために生まれ', '「この人は、自分が助けなきゃ」という気持ちが先に出るほうで', '課題は、世の中の世話をしながら、自分のことも大切にすることで', '人を助けるのと同じだけ、自分も大切にすること']},
+    py: {1: '新しく始めることに追い風が吹く時期で', 2: '人との関係と信頼を育てる時期で',
+      3: '作って、話して、楽しむほど、チャンスが開ける時期で', 4: 'はなやかなことより、足もとを固めることに運がある時期で',
+      5: '思いがけない方向転換が来ても、それが進む道になる時期で', 6: '身近な人と、引き受けた責任が中心になる時期で',
+      7: 'ひとりで学び、じっくり考えたことが長く身に残る時期で', 8: '積み上げたものが、成果とごほうびになって返ってくる時期で',
+      9: '手放すべきものを手放すと、次の一歩が見えてくる時期で'},
+    learn: {갑: 'ひとつの目標をまっすぐ立てて、そこへ向かって少しずつのびるように', 을: 'よい支えにたよりながら、少しずつ巻きついてのぼるように', 병: 'かくさずに、見えるところでやってみながら', 정: '毎日小さな火をひとつともしておくように', 무: 'あせらず、季節をまたいでこつこつと',
+      기: '畑を耕すように、毎日少しずつ', 경: 'いちど決めたことを最後まで守りながら', 신: '小さなところからひとつずつみがきながら', 임: 'まず広く見わたしてから、一歩ずつ', 계: 'ひとしずくずつしみこむように、静かに'},
+    home: ['思いきり動けて、新しく始める余地のある家', '心地よく、毎日のリズムが決まった家', '話や本があふれ、人が行き来する家', '大切な人をそばに置ける、居心地のいい家', '自分らしさを思いきり出せる、あたたかい家', '片づいていて、毎日の段取りが役に立つ家',
+      '気の合う人とすごせる、静かで美しい家', '自分だけの場所が守られる、静かな家', '広く開けていて、遠くが見わたせる家', '時間をかけて、しっかり育てていく家', '友だちに開かれていて、自分らしくいられる家', 'ほっと息をつける、静かな家']
+  }
+};
+/* 통합 리딩 「잘 맞는 곳」의 마지막 줄 — 달 별자리가 확실하면 달, 아니면 해가 편히 쉬는 집(NUM2) */
+const nqHome = astro => { let m = false; try { m = !!astro && hlMoonSure(window.__lastInput || {}, astro); } catch (e) { m = false; } return {m, s: m ? astro.moon.sign : astro.sun.sign}; };
 /* ===== 수비학 탭 그리기(NUM r12) — 하라 켄야 풍 흰 종이 한 장: 첫 화면에 그 사람의 숫자를 말로 → 큰 세리프 숫자 여섯(가는 선의 표) → 오늘 · 이달 · 올해 →
    삶을 지평선 한 줄로(네 봉우리 · 숙제 · 「지금」) → 타고난 숫자 읽기 → 카르마 숫자 → 이름 속 숫자(3×3) → 이름을 숫자로 바꾼 글자 → 계산 방식과 출처.
    새 풀이 문장(data-nm="r")은 모두 그 사람의 사실 둘 이상을 엮는다(숫자 × 나이 · 시기 · 다른 숫자 · 사주 · 별자리). 붉은색은 카르마 숫자(조심)에만 쓴다.
@@ -18679,6 +18805,14 @@ function renderNumer(n, usedName, curYear, saju, astro) {
   const pinDK = v => (elder && v === 9 ? K.pin9old : K.pin[v][1]), pinDE = v => (elder && v === 9 ? E.pin9old : E.pin[v][1]), pinDJ = v => (elder && v === 9 ? J.pin9old : J.pin[v][1]);
   const chalK = c => (minor && c === 8 ? K.chal8k : K.chal[c]), chalE = c => (minor && c === 8 ? E.chal8k : E.chal[c]), chalJ = c => (minor && c === 8 ? J.chal8k : J.chal[c]);
   const out = [];
+  /* NUM2 — 숫자의 시기를 사주의 시기와 한 문장에서 엮는다: 대운(10년) · 오늘 · 이달의 십성(오늘 탭과 같은 이름, 미성년은 돈 이름 대신 주제 이름) */
+  let nqDl = []; try { nqDl = deepDaeun(inp, saju, astro).list; } catch (e) { nqDl = []; }
+  const nqDv = a => nqDl.find(q => a >= q.from && a <= q.to) || null;
+  const nqGz = q => ({k: `${STEMS[q.st].k}${BRANCHES[q.br].k}(${STEMS[q.st].h}${BRANCHES[q.br].h})`, e: `${STEMS[q.st].h}${BRANCHES[q.br].h} (${ELEMENTS_EN[STEMS[q.st].el].k} ${ANIMALS_EN[q.br]})`, j: `${STEMS[q.st].h}${BRANCHES[q.br].h}`});
+  const nqNick = st => { const tg = tenGod(ds, st), th = TG_THEME[tg]; return minor && (tg === '편재' || tg === '정재') ? L(THEMES[th].name, THEMES_EN[th].name, THEMES_JA[th].name) : L(TG_NICK[tg], TG_NICK_EN[tg], TG_NICK_JA[tg]); };
+  let nqT = null; try { nqT = computeSaju(now.getFullYear(), now.getMonth() + 1, now.getDate(), null); } catch (e) { nqT = null; }
+  const tdN = nqT ? nqNick(nqT.day.stem) : '', mN = nqT ? nqNick(nqT.month.stem) : '', yN = nqT ? nqNick(nqT.year.stem) : '', mGz = nqT ? {k: `${STEMS[nqT.month.stem].k}${BRANCHES[nqT.month.branch].k}(${STEMS[nqT.month.stem].h}${BRANCHES[nqT.month.branch].h})`, h: `${STEMS[nqT.month.stem].h}${BRANCHES[nqT.month.branch].h}`} : null;
+  const dvNow = nqDv(age), gzN = dvNow ? nqGz(dvNow) : null, nqImK = `${U2_IMG.ko[ds]}(${dk.h})`, nqImE = `${U2_IMG.en[ds]} (${dk.h})`, nqImJ = `${U2_IMG.ja[ds]}(${dk.h})`;
 
   /* 표지 — 지평선 위에 생일 숫자 하나 */
   const art = document.getElementById('nmArt'); if (art) art.innerHTML = `<b>${LP}</b><i>LIFE PATH</i>`;
@@ -18691,18 +18825,22 @@ function renderNumer(n, usedName, curYear, saju, astro) {
       baby ? `${whoE || 'The little one'} will walk a road of ${E.way[LP]} (Life Path ${LP}), with ${E.gift[Ex]} as a talent (Expression ${Ex}).` : `${whoE ? whoE + ', y' : 'Y'}our road is one of ${E.way[LP]} (Life Path ${LP}), and your talent is ${E.gift[Ex]} (Expression ${Ex}).`,
       `${whoJ || 'あなた'}は、${J.gift[Ex]}(表現数 ${Ex})で、${J.way[LP]}道(誕生日の数字 ${LP})を${baby ? '歩いていく子です' : '歩く人です'}。`));
     essP.push(L(`속으로는 ${pj(K.wish[SU], `속마음 숫자 ${SU}`, '을', '를')} 바라고, 사람들 눈에는 ${pjRo(K.look[Pn], `인상 숫자 ${Pn}`)} 비쳐요.`,
-      baby ? `Inside, the little one will long for ${E.wish[SU]} (Soul Urge ${SU}); others will likely see the child as ${E.look[Pn]} (Personality ${Pn}).` : `Inside, you long for ${E.wish[SU]} (Soul Urge ${SU}); to others you come across as ${E.look[Pn]} (Personality ${Pn}).`,
+      baby ? `Inside, the little one will long for ${E.wish[SU]} (Soul Urge ${SU}), and others will likely see the child as ${E.look[Pn]} (Personality ${Pn}).` : `Inside, you long for ${E.wish[SU]} (Soul Urge ${SU}), and to others you come across as ${E.look[Pn]} (Personality ${Pn}).`,
       `心の奥では${J.wish[SU]}(心の数字・ソウルアージ ${SU})を望み、まわりからは${J.look[Pn]}(パーソナリティナンバー ${Pn})に見えます。`));
   } else {
-    essP.push(L(`${sbK}${pj(K.way[LP] + ' 길', `생일 숫자 ${LP}`, '에서', '에서')} ${pj(K.gift[BD], `날짜 숫자 ${BD}`, '이', '가')} 빛나는 ${baby ? '아기예요' : '사람이에요'}.`,
-      baby ? `${whoE || 'The little one'} will walk a road of ${E.way[LP]} (Life Path ${LP}), with ${E.gift[BD]} shining along it (Birthday number ${BD}).` : `${whoE ? whoE + ', y' : 'Y'}our road is one of ${E.way[LP]} (Life Path ${LP}), and ${E.gift[BD]} shines along it (Birthday number ${BD}).`,
-      `${whoJ || 'あなた'}は、${J.way[LP]}道(誕生日の数字 ${LP})で、${J.gift[BD]}(日にちの数字 ${BD})が光る${baby ? '子です' : '人です'}。`));
-    /* 이름이 없을 때는 사주 · 별자리와 한 줄 더 엮는다(태어난 날의 두 글자 × 해 별자리 × 생일 숫자) */
-    essP.push(L(`태어난 날의 ${jo(dayK, '이', '가')} 가진 ${jo(ILGAN_SHORT[dk.k], '과', '와')} 해 별자리 ${SIGNS[astro.sun.sign].k}의 ${SIGN_ESSENCE[astro.sun.sign]} 위에, 숫자는 ${K.way[LP]} 길을 하나 더 얹어요.`,
-      `Your ${dayE} brings ${ILGAN_SHORT_EN[dk.k]}, and your ${SIGNS_EN[astro.sun.sign]} Sun brings ${SIGN_ESSENCE_EN[astro.sun.sign]}; on top of that, the numbers add a road of ${E.way[LP]}.`,
-      `生まれた日の${dayJ}が持つ${ILGAN_SHORT_JA[dk.k]}と、太陽星座の${SIGNS_JA[astro.sun.sign]}の${SIGN_ESSENCE_JA[astro.sun.sign]}の上に、数字は${J.way[LP]}道をもうひとつ重ねます。`));
+    essP.push(L(`${sbK}${dayK}일에 태어나 ${pj(K.way[LP] + ' 길', `생일 숫자 ${LP}`, '을', '를')} ${baby ? '걷게 될 아기예요' : '걷는 사람이에요'}.`,
+      baby ? `Born on a ${dayE}, ${whoE || 'the little one'} will walk a road of ${E.way[LP]} (Life Path ${LP}).` : `Born on a ${dayE}, ${whoE ? whoE + ', you' : 'you'} walk a road of ${E.way[LP]} (Life Path ${LP}).`,
+      `${whoJ ? whoJ + 'は、' : ''}${dayJ}の日に生まれ、${J.way[LP]}道(誕生日の数字 ${LP})を${baby ? '歩いていく子です' : '歩く人です'}。`));
+    /* 이름이 없을 때 — 날짜 숫자 × 해 별자리(NUM2: 한 문장에 사실 둘) */
+    essP.push(L(`해 별자리 ${SIGNS[astro.sun.sign].k}의 ${SIGN_ESSENCE[astro.sun.sign]}에 ${pj(K.gift[BD], `날짜 숫자 ${BD}`, '이', '가')} 더해져요.`,
+      `With ${baby ? 'the little one’s' : 'your'} ${SIGNS_EN[astro.sun.sign]} Sun’s ${NQ_TX.en.q[astro.sun.sign]} comes an extra talent: ${E.gift[BD]} (Birthday number ${BD}).`,
+      `太陽星座の${SIGNS_JA[astro.sun.sign]}の${SIGN_ESSENCE_JA[astro.sun.sign]}に、${J.gift[BD]}(日にちの数字 ${BD})が才能として加わります。`));
   }
-  essP.push(L(`지금은 ${K.pin[P0][0]}(${cur === 3 ? '평생 이어지는 ' : ''}${ordK[cur]} 봉우리, ${sp(cur).k})를 지나고 있고, ${Y}년은 아홉 해 주기에서 ‘${K.pyn[PY]}’의 해예요.`,
+  /* 지금 — 봉우리 × 지나는 중인 대운(사주의 10년). 대운 전의 어린이 · 아기는 예전 줄 그대로 */
+  if (!kid && gzN) essP.push(L(`지금은 ${gzN.k} 대운 위에서 ${K.pin[P0][0]}(${cur === 3 ? '평생 이어지는 ' : ''}${ordK[cur]} 봉우리)를 지나고 있어요.`,
+    `Right now you are in ${E.pin[P0][0]} (your ${cur === 3 ? 'lifelong ' : ''}${ordE[cur]} pinnacle), inside your ${gzN.j} decade of luck.`,
+    `いまは${gzN.j}の大運のなかで、${J.pin[P0][0]}(${cur === 3 ? '一生続く' : ''}${ordJ[cur]}ピナクル)にいます。`));
+  else essP.push(L(`지금은 ${K.pin[P0][0]}(${cur === 3 ? '평생 이어지는 ' : ''}${ordK[cur]} 봉우리, ${sp(cur).k})를 지나고 있고, ${Y}년은 아홉 해 주기에서 ‘${K.pyn[PY]}’의 해예요.`,
     `Right now ${baby ? 'the little one is' : 'you are'} in ${E.pin[P0][0]} (${baby ? 'the' : 'your'} ${cur === 3 ? 'lifelong ' : ''}${ordE[cur]} pinnacle, ${sp(cur).e}), and ${Y} is the year of ${E.pyn[PY]} in ${baby ? 'the' : 'your'} nine-year cycle.`,
     `いまは${J.pin[P0][0]}(${cur === 3 ? '一生続く' : ''}${ordJ[cur]}ピナクル、${sp(cur).j})にいて、${Y}年は9年周期の「${J.pyn[PY]}」の年です。`));
   out.push(`<div class="nm-ess" data-nm="r">${essP.map(t => `<p>${t}</p>`).join('')}</div>`);
@@ -18728,24 +18866,32 @@ function renderNumer(n, usedName, curYear, saju, astro) {
     <ul class="nm-3">${[[L(`오늘 ${mo}/${da}`, `Today ${mo}/${da}`, `今日 ${mo}/${da}`), PD, L(K.pyn[PD], E.pyn[PD], J.pyn[PD])], [L(`${mo}월`, MONTH_EN[mo], `${mo}月`), PM, L(K.pyn[PM], E.pyn[PM], J.pyn[PM])], [L(`${Y}년`, `${Y}`, `${Y}年`), PY, L(K.pyn[PY], E.pyn[PY], J.pyn[PY])]]
       .map(([k, v, t]) => `<li><span class="nm-ck">${k}</span><b class="nm-cv">${v}</b><span class="nm-cn">${t}</span></li>`).join('')}</ul>
     ${baby ? R(L(`오늘 ${mo}월 ${da}일은 ${pj(K.pd[PD], `오늘의 내 숫자 ${PD}`, '이에요', '예요')} — ${K.way[LP]} 길(생일 숫자 ${LP})을 걸을 아기에게는 ${['평소의 리듬대로 지내기 좋은 날', '편안하게 흘러가는 날', '곁에서 작은 새 경험 하나를 보여 주기 좋은 날'][relD]}이에요.`,
-        `Today, ${MONTH_EN[mo]} ${da}, is ${E.pd[PD]} (Personal Day ${PD}); for a little one on a road of ${E.way[LP]} (Life Path ${LP}), it is ${['a day to keep the usual rhythm', 'a day that flows easily', 'a good day to show one small new thing'][relD]}.`,
+        `Today, ${MONTH_EN[mo]} ${da}, is ${E.pd[PD]} (Personal Day ${PD}), and for a little one on a road of ${E.way[LP]} (Life Path ${LP}), it is ${['a day to keep the usual rhythm', 'a day that flows easily', 'a good day to show one small new thing'][relD]}.`,
         `今日${mo}月${da}日は${J.pd[PD]}(パーソナルデイ ${PD})で、${J.way[LP]}道(誕生日の数字 ${LP})を歩いていく子には、${['いつものリズムで過ごすのによい日', 'おだやかに流れる日', 'そばで小さな新しい体験をひとつ見せてあげるのによい日'][relD]}です。`))
-      : R(L(`오늘 ${mo}월 ${da}일은 ${pj(K.pd[PD], `오늘의 내 숫자 ${PD}`, '이에요', '예요')} — ${K.way[LP]} 길(생일 숫자 ${LP})과는 ${['같은 숫자라 평소의 내 방식이 가장 잘 통해요', '결이 맞는 숫자라 힘을 덜 들이고 움직일 수 있어요', '결이 다른 숫자라 평소와 다른 방식 하나를 시도해 보기 좋아요'][relD]}.`,
-        `Today, ${MONTH_EN[mo]} ${da}, is ${E.pd[PD]} (Personal Day ${PD}); next to your road of ${E.way[LP]} (Life Path ${LP}), it is ${['the same number, so your usual way works best', 'a number in harmony with yours, so things move with less effort', 'a different kind of number, so it’s a good day to try one thing a new way'][relD]}.`,
+      : R(tdN ? L(`오늘은 ${K.pd[PD]}(오늘의 내 숫자 ${PD})이고, 사주로는 ${dayK}일의 나에게 ‘${tdN}’의 날이에요.`,
+          `Today (Personal Day ${PD}) is ${E.pd[PD]}, and ${u2A(tdN)} “${tdN}” day for your ${dk.h}${dbr.h} in saju.`,
+          `今日は${J.pd[PD]}(パーソナルデイ ${PD})で、${dayJ}の日に生まれたあなたには、四柱推命で「${tdN}」の日です。`) : L(`오늘 ${mo}월 ${da}일은 ${pj(K.pd[PD], `오늘의 내 숫자 ${PD}`, '이에요', '예요')} — ${K.way[LP]} 길(생일 숫자 ${LP})과는 ${['같은 숫자라 평소의 내 방식이 가장 잘 통해요', '결이 맞는 숫자라 힘을 덜 들이고 움직일 수 있어요', '결이 다른 숫자라 평소와 다른 방식 하나를 시도해 보기 좋아요'][relD]}.`,
+        `Today, ${MONTH_EN[mo]} ${da}, is ${E.pd[PD]} (Personal Day ${PD}), and next to your road of ${E.way[LP]} (Life Path ${LP}), it is ${['the same number, so your usual way works best', 'a number in harmony with yours, so things move with less effort', 'a different kind of number, so it’s a good day to try one thing a new way'][relD]}.`,
         `今日${mo}月${da}日は${J.pd[PD]}(パーソナルデイ ${PD})で、${J.way[LP]}道(誕生日の数字 ${LP})とは${['同じ数字なので、いつもの自分のやり方がいちばん通ります', '気の合う数字なので、力をあまり使わずに動けます', 'ちがう性質の数字なので、いつもとちがうやり方をひとつ試すのによい日です'][relD]}。`))}
     ${baby ? R(L(`${mo}월은 ${pj(K.pm[PM], `이달의 내 숫자 ${PM}`, '이라', '라')}, 곁에서 아기의 ${jo(K.gift[GX], '을', '를')} ${['마음껏 펼치게 해 주기 좋은', '편하게 꺼내게 해 주기 좋은', '새 놀이로 넓혀 주기 좋은'][relM]} 달이에요.`,
         `${MONTH_EN[mo]} is ${E.pm[PM]} (Personal Month ${PM}) — ${['a month to let the little one enjoy', 'an easy month to encourage', 'a good month to widen, with new kinds of play,'][relM]} ${E.gift[GX]}.`,
         `${mo}月は${J.pm[PM]}(パーソナルマンス ${PM})なので、そばで${J.gift[GX]}を${['のびのび出させてあげるのによい', 'むりなく出させてあげられる', '新しい遊びで広げてあげるのによい'][relM]}月です。`))
-      : R(L(`${mo}월은 ${pj(K.pm[PM], `이달의 내 숫자 ${PM}`, '이라', '라')}, ${jo(K.gift[GX], '을', '를')} ${['평소처럼 마음껏 쓰기 좋은', '큰 무리 없이 꺼내 쓰기 좋은', '새로운 쪽으로 써 보기 좋은'][relM]} 달이에요.`,
+      : R(mN ? L(`${mo}월은 ${K.pm[PM]}(이달의 내 숫자 ${PM})이고, ${mGz.k}월은 ${dayK}일생에게 ‘${mN}’의 달이에요.`,
+          `${MONTH_EN[mo]} (Personal Month ${PM}) is ${E.pm[PM]}, and ${u2A(mN)} “${mN}” month for your ${dk.h}${dbr.h} day in saju.`,
+          `${mo}月は${J.pm[PM]}(パーソナルマンス ${PM})で、いまの${mGz.h}の月は、${dayJ}の日のあなたには「${mN}」の月です。`) : L(`${mo}월은 ${pj(K.pm[PM], `이달의 내 숫자 ${PM}`, '이라', '라')}, ${jo(K.gift[GX], '을', '를')} ${['평소처럼 마음껏 쓰기 좋은', '큰 무리 없이 꺼내 쓰기 좋은', '새로운 쪽으로 써 보기 좋은'][relM]} 달이에요.`,
         `${MONTH_EN[mo]} is ${E.pm[PM]} (Personal Month ${PM}) — ${['a month to make full use of', 'an easy month to bring out', 'a good month to find a new use for'][relM]} ${E.gift[GX]}.`,
         `${mo}月は${J.pm[PM]}(パーソナルマンス ${PM})なので、${J.gift[GX]}を${['いつもどおり思いきり使うのによい', 'むりなく出していける', '新しい使い方で試すのによい'][relM]}月です。`))}
     ${baby ? R(L(`${C.A <= 0 ? '태어난 해인 ' : `${C.A}세가 되는 `}${Y}년은 ‘${K.pyn[PY]}’의 해(올해의 내 숫자 ${PY})로, ‘${NUM_ESSENCE[LP].t}’의 생일 숫자 ${LP}${kb(String(LP)) ? '과' : '와'} 함께 보면 곁에서는 ${['아기가 타고난 결대로 지내게 지켜봐 주기 좋은', '익숙한 리듬을 이어 가기 좋은', '새 소리와 놀이를 조금씩 보여 주기 좋은'][rel(PY)]} 해예요.`,
-        `${Y}${C.A <= 0 ? ', the year the little one was born,' : `, the year the little one turns ${C.A},`} is a year of ${E.pyn[PY]} (Personal Year ${PY}); next to Life Path ${LP}, the ${NUM_ESSENCE_EN[LP].t}, it is ${['a good year to let the child be just as they are', 'a good year to keep familiar rhythms', 'a good year to bring in new sounds and play, little by little'][rel(PY)]}.`,
+        `${Y}${C.A <= 0 ? ', the year the little one was born,' : `, the year the little one turns ${C.A},`} is a year of ${E.pyn[PY]} (Personal Year ${PY}), and next to Life Path ${LP}, the ${NUM_ESSENCE_EN[LP].t}, it is ${['a good year to let the child be just as they are', 'a good year to keep familiar rhythms', 'a good year to bring in new sounds and play, little by little'][rel(PY)]}.`,
         `${C.A <= 0 ? '生まれた年の' : `${C.A}歳になる`}${Y}年は「${J.pyn[PY]}」の年(パーソナルイヤー ${PY})で、「${NUM_ESSENCE_JA[LP].t}」の誕生日の数字${LP}とあわせて見ると、そばでは${['生まれ持った性質のまま過ごせるよう見守るのによい', 'なれたリズムを続けるのによい', '新しい音や遊びを少しずつ見せてあげるのによい'][rel(PY)]}年です。`))
-      : R(L(`${C.A}세가 되는 ${Y}년은 ‘${K.pyn[PY]}’의 해(올해의 내 숫자 ${PY})로, ‘${NUM_ESSENCE[LP].t}’의 생일 숫자 ${LP}${kb(String(LP)) ? '과' : '와'}는 ${['같은 숫자라 내 길의 성격이 한 해 내내 또렷하게 드러나요', '결이 맞아 해 오던 일이 큰 무리 없이 이어지기 쉬워요', '결이 달라 평소 잘 쓰지 않던 쪽의 힘을 익히기 좋아요'][rel(PY)]}.`,
-        `${Y}, the year you turn ${C.A}, is a year of ${E.pyn[PY]} (Personal Year ${PY}); next to your Life Path ${LP}, the ${NUM_ESSENCE_EN[LP].t}, it is ${['the same number, so the character of your road shows clearly all year', 'a number in harmony with yours, so what you have been doing carries on without strain', 'a different kind of number, so it is a good year to train a strength you rarely use'][rel(PY)]}.`,
+      : R(yN ? L(`${C.A}세가 되는 ${Y}년은 ‘${K.pyn[PY]}’의 해(올해의 내 숫자 ${PY})이고, 사주로 보면 ‘${yN}’의 해예요.`,
+          `In ${Y} you turn ${C.A}: a year of ${E.pyn[PY]} (Personal Year ${PY}) and, in saju, of “${yN}”.`,
+          `${C.A}歳になる${Y}年は「${J.pyn[PY]}」の年(パーソナルイヤー ${PY})で、四柱推命から見ると「${yN}」の年です。`)
+          + (U3B.pyCross(L(NQ_TX.ko.py[PY], NQ_TX.en.py[PY], NQ_TX.ja.py[PY])) || ((LANG === 'ja' ? '' : ' ') + (LANG === 'ja' ? NUM_CYCLE_JA[PY] : LANG === 'en' ? NUM_CYCLE_EN[PY] : NUM_CYCLE[PY]) + (LANG === 'ja' ? '。' : '.')))
+        : L(`${C.A}세가 되는 ${Y}년은 ‘${K.pyn[PY]}’의 해(올해의 내 숫자 ${PY})로, ‘${NUM_ESSENCE[LP].t}’의 생일 숫자 ${LP}${kb(String(LP)) ? '과' : '와'}는 ${['같은 숫자라 내 길의 성격이 한 해 내내 또렷하게 드러나요', '결이 맞아 해 오던 일이 큰 무리 없이 이어지기 쉬워요', '결이 달라 평소 잘 쓰지 않던 쪽의 힘을 익히기 좋아요'][rel(PY)]}.`,
+        `${Y}, the year you turn ${C.A}, is a year of ${E.pyn[PY]} (Personal Year ${PY}), and next to your Life Path ${LP}, the ${NUM_ESSENCE_EN[LP].t}, it is ${['the same number, so the character of your road shows clearly all year', 'a number in harmony with yours, so what you have been doing carries on without strain', 'a different kind of number, so it is a good year to train a strength you rarely use'][rel(PY)]}.`,
         `${C.A}歳になる${Y}年は「${J.pyn[PY]}」の年(パーソナルイヤー ${PY})で、「${NUM_ESSENCE_JA[LP].t}」の誕生日の数字${LP}とは${['同じ数字なので、自分の道の性質が一年を通してはっきり表れます', '気の合う数字なので、続けてきたことがむりなくつながりやすい年です', 'ちがう性質の数字なので、ふだんあまり使わない力を育てるのによい年です'][rel(PY)]}。`))}
-    ${baby ? '' : Rold((LANG === 'ja' ? NUM_CYCLE_JA[PY] : LANG === 'en' ? NUM_CYCLE_EN[PY] : NUM_CYCLE[PY]) + (LANG === 'ja' ? '。' : '.') + U3B.pyCross())}
+    ${baby || yN ? '' : Rold((LANG === 'ja' ? NUM_CYCLE_JA[PY] : LANG === 'en' ? NUM_CYCLE_EN[PY] : NUM_CYCLE[PY]) + (LANG === 'ja' ? '。' : '.') + U3B.pyCross())}
     <div class="nm-nine" aria-hidden="true"><ol>${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => `<li class="${k < PY ? 'is-past' : k === PY ? 'is-now' : ''}"><b>${k}</b><i></i>${k === PY ? `<span>${Y}</span>` : ''}</li>`).join('')}</ol>
       <p class="nm-cap">${L(`${Y0} – ${Y0 + 8} · 아홉 해 주기`, `${Y0} – ${Y0 + 8} · nine-year cycle`, `${Y0} – ${Y0 + 8}・9年周期`)}</p></div>
   </section>`);
@@ -18766,14 +18912,14 @@ function renderNumer(n, usedName, curYear, saju, astro) {
   const lifeT = [];
   const [cg, cd] = chalK(CH0), [cgE, cdE] = chalE(CH0), [cgJ, cdJ] = chalJ(CH0);
   if (kid) {
-    lifeT.push(L(`${ordK[cur]} 봉우리(${sp(cur).k})의 숫자는 ${P0} — 자라는 동안 ${K.pin[P0][0]}라, 곁에서 ${jo(K.pinKid[P0], '을', '를')} 넓혀 주면 좋아요.`,
-      `The ${ordE[cur]} pinnacle (${sp(cur).e}) is ${P0}: while growing up, it is ${E.pin[P0][0]}, so it helps to widen ${E.pinKid[P0]}.`,
-      `${ordJ[cur]}ピナクル(${sp(cur).j})は数字${P0}、育つあいだの${J.pin[P0][0]}なので、そばで${J.pinKid[P0]}を広げてあげるとよいです。`));
+    lifeT.push(L(`${ordK[cur]} 봉우리(${sp(cur).k})의 숫자는 ${P0} — 자라는 동안 ${K.pin[P0][0]}라, 곁에서 ${jo(K.pinKid[P0], '을', '를')} 넓혀 주면 ${K.way[LP]} 길(생일 숫자 ${LP})에도 힘이 돼요.`,
+      `The ${ordE[cur]} pinnacle (${sp(cur).e}) is ${P0}: while growing up, it is ${E.pin[P0][0]}, so it helps to widen ${E.pinKid[P0]}, which also strengthens a road of ${E.way[LP]} (Life Path ${LP}).`,
+      `${ordJ[cur]}ピナクル(${sp(cur).j})は数字${P0}、育つあいだの${J.pin[P0][0]}なので、そばで${J.pinKid[P0]}を広げてあげると、${J.way[LP]}道(誕生日の数字 ${LP})の力にもなります。`));
     lifeT.push(L(`‘${NUM_ESSENCE[P0].t}’의 봉우리(${sp(cur).k}) 동안의 숙제 숫자는 ${CH0} — 곁에서 ${jo(K.chalKid[CH0], '을', '를')} 함께해 주면 좋아요.`, `In the “${NUM_ESSENCE_EN[P0].t}” pinnacle (${sp(cur).e}), the challenge is ${CH0}: it helps to practise ${E.chalKid[CH0]} together.`, `「${NUM_ESSENCE_JA[P0].t}」のピナクル(${sp(cur).j})の課題(チャレンジ ${CH0})は、そばで${J.chalKid[CH0]}をいっしょにしてあげるとよい数字です。`));
   } else {
-    lifeT.push(L(`${cur === 3 ? '평생 이어지는 ' : ''}${ordK[cur]} 봉우리(${sp(cur).k})의 숫자는 ${P0} — ${K.pin[P0][0]}라서, ${pinDK(P0)}.`,
-      `Your ${cur === 3 ? 'lifelong ' : ''}${ordE[cur]} pinnacle (${sp(cur).e}) is ${P0}: ${E.pin[P0][0]}, so ${pinDE(P0)}.`,
-      `${cur === 3 ? '一生続く' : ''}${ordJ[cur]}ピナクル(${sp(cur).j})は数字${P0}、${J.pin[P0][0]}なので、${pinDJ(P0)}。`));
+    lifeT.push(L(`${cur === 3 ? '평생 이어지는 ' : ''}${ordK[cur]} 봉우리(${sp(cur).k})의 숫자 ${P0}${kb(String(P0)) ? '은' : '는'} ‘${NUM_ESSENCE[P0].t}’의 시기라서, ${moonOk ? '달' : '해'} 별자리 ${SIGNS[moonOk ? astro.moon.sign : astro.sun.sign].k}의 ${NQ_TX.ko.q[moonOk ? astro.moon.sign : astro.sun.sign]}${kb(NQ_TX.ko.q[moonOk ? astro.moon.sign : astro.sun.sign]) === 1 ? '으로' : '로'} ${pinDK(P0)}.`,
+      `Your ${cur === 3 ? 'lifelong ' : ''}${ordE[cur]} pinnacle (${sp(cur).e}) is ${P0}, the ${NUM_ESSENCE_EN[P0].t}: with your ${SIGNS_EN[moonOk ? astro.moon.sign : astro.sun.sign]} ${moonOk ? 'Moon' : 'Sun'}’s ${NQ_TX.en.q[moonOk ? astro.moon.sign : astro.sun.sign]}, ${pinDE(P0)}.`,
+      `${cur === 3 ? '一生続く' : ''}${ordJ[cur]}ピナクル(${sp(cur).j})は数字${P0}、「${NUM_ESSENCE_JA[P0].t}」の時期なので、${moonOk ? '月' : '太陽'}星座の${SIGNS_JA[moonOk ? astro.moon.sign : astro.sun.sign]}の${NQ_TX.ja.q[moonOk ? astro.moon.sign : astro.sun.sign]}で、${pinDJ(P0)}。`));
     lifeT.push(L(`‘${NUM_ESSENCE[P0].t}’의 봉우리(${sp(cur).k}) 동안 익힐 숙제는 ${CH0}, ${jo(cg, '이에요', '예요')}${cur === 2 ? ' — 평생 이어지는 큰 숙제이기도 해서' : ' —'} ${cd}.`,
       `In the “${NUM_ESSENCE_EN[P0].t}” pinnacle (${sp(cur).e}), the challenge to learn is ${CH0}: ${cgE}${cur === 2 ? ', which is also your main challenge for life' : ''} — ${cdE}.`,
       `「${NUM_ESSENCE_JA[P0].t}」のピナクル(${sp(cur).j})で身につける課題(チャレンジ ${CH0})は「${cgJ}」${cur === 2 ? 'で、一生続く大きな課題でもあるので' : 'で'}、${cdJ}。`));
@@ -18781,29 +18927,32 @@ function renderNumer(n, usedName, curYear, saju, astro) {
   if (cur !== 2 && C.ch[cur] === C.ch[2]) {
     const c3 = C.ch[2];
     lifeT.push(kid ? L(`이 숙제는 평생 이어지는 큰 숙제와 같은 숫자라, ${K.way[LP]} 길(생일 숫자 ${LP})을 걷는 내내 ${jo(K.chalKid[c3], '이', '가')} 가장 든든한 연습이 돼요.`, `It is the same number as the main, lifelong challenge, so on your road of ${E.way[LP]} (Life Path ${LP}), ${E.chalKid[c3]} is the practice that helps most.`, `この課題は一生続く大きな課題と同じ数字なので、${J.way[LP]}道(誕生日の数字 ${LP})を歩くあいだずっと、${J.chalKid[c3]}がいちばん支えになる練習です。`)
-      : L(`이 숙제는 평생 이어지는 큰 숙제와 같은 숫자라, ${K.way[LP]} 길(생일 숫자 ${LP})을 가는 내내 ${jo('‘' + chalK(c3)[0] + '’', '이', '가')} 가장 익혀 볼 만한 주제예요.`, `It is the same number as your main, lifelong challenge, so on your road of ${E.way[LP]} (Life Path ${LP}), ${chalE(c3)[0]} is the lesson most worth your effort.`, `この課題は一生続く大きな課題と同じ数字なので、${J.way[LP]}道(誕生日の数字 ${LP})を歩くあいだずっと、「${chalJ(c3)[0]}」がいちばん身につけがいのあるテーマです。`));
+      : L(`태어난 날의 ${nqImK}답게, 평생 이어지는 이 숙제 ${jo('‘' + chalK(c3)[0] + '’', '은', '는')} ${NQ_TX.ko.learn[dk.k]} 익히면 좋아요.`, `As ${nqImE} by birth day, you learn this lifelong lesson, ${chalE(c3)[0]}, best ${NQ_TX.en.learn[dk.k]}.`, `生まれた日の${nqImJ}らしく、一生続くこの課題「${chalJ(c3)[0]}」は、${NQ_TX.ja.learn[dk.k]}身につけていくとよいです。`));
   } else if (cur !== 2) {
     const c3 = C.ch[2], g3 = chalK(c3)[0];
     lifeT.push(kid ? L(`${K.way[LP]} 길(생일 숫자 ${LP})에서 평생 이어지는 큰 숙제는 ${c3} — 자라면서 ${jo(K.chalKid[c3], '을', '를')} 조금씩 익혀 가면 그 길이 한결 편해져요.`, `On your road of ${E.way[LP]} (Life Path ${LP}), the main challenge for life is ${c3}: practising ${E.chalKid[c3]} little by little makes that road easier.`, `${J.way[LP]}道(誕生日の数字 ${LP})で一生続く大きな課題はチャレンジ${c3}で、育ちながら${J.chalKid[c3]}を少しずつ重ねると、その道が歩きやすくなります。`)
-      : L(`${K.way[LP]} 길(생일 숫자 ${LP})을 가는 동안 평생 곁에 남는 큰 숙제는 ${c3}, ${jo(g3, '이에요', '예요')}.`, `On your road of ${E.way[LP]} (Life Path ${LP}), the main challenge that stays with you for life is ${c3}: ${chalE(c3)[0]}.`, `${J.way[LP]}道(誕生日の数字 ${LP})を歩くあいだ、一生そばに残る大きな課題はチャレンジ${c3}の「${chalJ(c3)[0]}」です。`));
+      : L(`평생 곁에 남는 큰 숙제는 ${c3}, ${g3}인데, 태어난 날의 ${nqImK}답게 ${NQ_TX.ko.learn[dk.k]} 익히면 좋아요.`, `As ${nqImE} by birth day, you learn your main lifelong challenge, ${c3} (${chalE(c3)[0]}), best ${NQ_TX.en.learn[dk.k]}.`, `一生そばに残る大きな課題はチャレンジ${c3}の「${chalJ(c3)[0]}」で、生まれた日の${nqImJ}らしく、${NQ_TX.ja.learn[dk.k]}身につけていくとよいです。`));
   }
   if (cur >= 1) { const i = cur - 1, v = C.pin[i];
-    lifeT.push(L(`지나온 ${ordK[i]} 봉우리(${sp(i).k})는 ${v}, ${K.pin[v][0]}였고, 그때 쌓은 것이 지금 ‘${NUM_ESSENCE[P0].t}’의 봉우리를 받치는 바탕이 돼요.`, `Your ${ordE[i]} pinnacle (${sp(i).e}) was ${v}: ${E.pin[v][0]}, and what you built then holds up your present “${NUM_ESSENCE_EN[P0].t}” pinnacle.`, `すぎてきた${ordJ[i]}ピナクル(${sp(i).j})は数字${v}、${J.pin[v][0]}で、そのとき積んだものが、いまの「${NUM_ESSENCE_JA[P0].t}」のピナクルの土台になっています。`)); }
+    const dvP = nqDv(C.span[i][0]), gzP = dvP ? nqGz(dvP) : null;
+    lifeT.push(gzP ? L(`지나온 ${ordK[i]} 봉우리(${sp(i).k}) ${v}, ‘${NUM_ESSENCE[v].t}’의 시기는 ${gzP.k} 대운 안에서 시작됐고, 그때 쌓은 것이 지금을 받쳐 줘요.`,
+        `Your ${ordE[i]} pinnacle (${sp(i).e}), ${v}, the ${NUM_ESSENCE_EN[v].t}, began in your ${gzP.e} decade of luck, and what you built then holds up the present.`,
+        `すぎてきた${ordJ[i]}ピナクル(${sp(i).j})の数字${v}、「${NUM_ESSENCE_JA[v].t}」の時期は${gzP.j}の大運のなかで始まり、そのとき積んだものが、いまを支えています。`) : L(`지나온 ${ordK[i]} 봉우리(${sp(i).k})는 ${v}, ${K.pin[v][0]}였고, 그때 쌓은 것이 지금 ‘${NUM_ESSENCE[P0].t}’의 봉우리를 받치는 바탕이 돼요.`, `Your ${ordE[i]} pinnacle (${sp(i).e}) was ${v}: ${E.pin[v][0]}, and what you built then holds up your present “${NUM_ESSENCE_EN[P0].t}” pinnacle.`, `すぎてきた${ordJ[i]}ピナクル(${sp(i).j})は数字${v}、${J.pin[v][0]}で、そのとき積んだものが、いまの「${NUM_ESSENCE_JA[P0].t}」のピナクルの土台になっています。`)); }
   if (cur <= 2) { const i = cur + 1, v = C.pin[i], A = C.span[i][0], ny = y + A;
     /* 그 나이의 대운 — 바뀌는 해가 봉우리와 한 해 안팎이면 「같이 바뀐다」, 아니면 지나는 중인 대운. 역할은 인생 지도처럼 아랫글자로 */
     let dv = null; try { const dl = deepDaeun(inp, saju, astro).list; dv = dl.find(q => Math.abs(q.from - A) <= 1) || dl.find(q => A >= q.from && A <= q.to) || null; } catch (e) { dv = null; }
     if (dv) { const same = Math.abs(dv.from - A) <= 1, g = (BRANCHES[dv.br].el - dk.el + 5) % 5, sK = STEMS[dv.st], bK = BRANCHES[dv.br];
       const gzK = `${sK.k}${bK.k}(${sK.h}${bK.h})`, gzE = `${sK.h}${bK.h} (${ELEMENTS_EN[sK.el].k} ${ANIMALS_EN[dv.br]})`, gzJ = `${sK.h}${bK.h}`;
       const rK = ['내 편이 되어 주는 힘', '꺼내 놓는 힘', '거두는 힘', '틀을 잡아 주는 힘', '채워 주는 힘'][g], rE = ['energy like your own', 'the energy you put out', 'the energy you handle', 'the energy that governs you', 'the energy that feeds you'][g], rJ = ['自分と同じ気', '自分が外に出す気', '自分が扱う気', '自分を引きしめる気', '自分を育てる気'][g];
-      lifeT.push(same ? L(`${ny}년(${A}세)부터는 ${ordK[i]} 봉우리 ${v}, ${K.pin[v][0]}로 넘어가요 — 사주의 10년 흐름(대운)도 ${dv.from}세에 ${ro(gzK)} 바뀌어 ‘${rK}’의 10년이 함께 열리고, ${ny - 2}년 무렵부터 미리 느껴지기 시작해요.`,
-          `From ${ny} (age ${A}) you move into your ${ordE[i]} pinnacle, ${v}: ${E.pin[v][0]}; your saju decade of luck (daeun) also turns to ${gzE} at ${dv.from}, opening a decade that runs on ${rE} — you may start to feel it around ${ny - 2}.`,
-          `${ny}年(${A}歳)からは${ordJ[i]}ピナクル(数字${v})、${J.pin[v][0]}に入り、四柱推命の10年の流れ(大運)も${dv.from}歳で${gzJ}に切りかわって「${rJ}」の10年がいっしょにひらけ、${ny - 2}年ごろから少しずつ感じはじめます。`)
-        : L(`${ny}년(${A}세)부터는 ${ordK[i]} 봉우리 ${v}, ${K.pin[v][0]}로 넘어가요 — 그때 사주는 ${dv.from}–${dv.to}세의 ${gzK} 대운을 지나는 중이라 ‘${rK}’의 10년 위에서 이 봉우리가 시작되고, ${ny - 2}년 무렵부터 미리 느껴지기 시작해요.`,
-          `From ${ny} (age ${A}) you move into your ${ordE[i]} pinnacle, ${v}: ${E.pin[v][0]}; it begins inside your ${gzE} decade of luck (ages ${dv.from}–${dv.to}), which runs on ${rE} — you may start to feel it around ${ny - 2}.`,
-          `${ny}年(${A}歳)からは${ordJ[i]}ピナクル(数字${v})、${J.pin[v][0]}に入り、そのころの命式は${dv.from}〜${dv.to}歳の${gzJ}の大運のさなかで、「${rJ}」の10年の上でこのピナクルを迎え、${ny - 2}年ごろから少しずつ感じはじめます。`));
+      lifeT.push(same ? L(`${ny}년(${A}세)부터는 ${ordK[i]} 봉우리 ${v}, ‘${NUM_ESSENCE[v].t}’의 시기로 넘어가고, 사주의 대운도 ${dv.from}세에 ${ro(gzK)} 바뀌어요.`,
+          `From ${ny} (age ${A}) you move into your ${ordE[i]} pinnacle, ${v}, the ${NUM_ESSENCE_EN[v].t}, and your saju decade of luck turns to ${gzE} at ${dv.from}.`,
+          `${ny}年(${A}歳)からは${ordJ[i]}ピナクル(数字${v})、「${NUM_ESSENCE_JA[v].t}」の時期に入り、四柱推命の大運も${dv.from}歳で${gzJ}に切りかわります。`)
+        : L(`${ny}년(${A}세)부터는 ${ordK[i]} 봉우리 ${v}, ‘${NUM_ESSENCE[v].t}’의 시기로 넘어가는데, 그때는 ‘${rK}’의 10년인 ${gzK} 대운을 지나는 중이에요.`,
+          `From ${ny} (age ${A}) you move into your ${ordE[i]} pinnacle, ${v}, the ${NUM_ESSENCE_EN[v].t}, inside your ${gzE} decade of luck, which runs on ${rE}.`,
+          `${ny}年(${A}歳)からは${ordJ[i]}ピナクル(数字${v})、「${NUM_ESSENCE_JA[v].t}」の時期に入り、そのころは「${rJ}」の${gzJ}の大運のさなかです。`));
     } else lifeT.push(L(`${ny}년(${C.span[i][0]}세)부터는 ${ordK[i]} 봉우리 ${v}, ${K.pin[v][0]}로 넘어가는데, ${ny - 2}년 무렵부터 미리 느껴지기 시작해요.`, `From ${ny} (age ${C.span[i][0]}) you move into your ${ordE[i]} pinnacle, ${v}: ${E.pin[v][0]} — you may start to feel it around ${ny - 2}.`, `${ny}年(${C.span[i][0]}歳)からは${ordJ[i]}ピナクル(数字${v})、${J.pin[v][0]}に入り、${ny - 2}年ごろから少しずつ感じはじめます。`)); }
   out.push(`<section class="nm-sec">${H3('삶의 네 봉우리', 'The four pinnacles of your life', '人生の四つのピナクル')}
-    ${note(L('생년월일로 정해지는 네 시기예요. 선 위의 숫자는 그 시기에 열리는 것(봉우리), 아래의 숫자는 그 시기에 익힐 것(숙제)이에요.', 'Four periods set by your birth date. The number above the line is what opens up then (the pinnacle); the one below is what to learn then (the challenge).', '生年月日で決まる四つの時期です。線の上の数字はその時期にひらけること(ピナクル)、下の数字はその時期に身につけること(チャレンジ)です。'))}
+    ${note(L('생년월일로 정해지는 네 시기예요. 선 위의 숫자는 그 시기에 열리는 것(봉우리), 아래의 숫자는 그 시기에 익힐 것(숙제)이에요.', 'Four periods set by your birth date. The number above the line is what opens up then (the pinnacle), and the one below is what to learn then (the challenge).', '生年月日で決まる四つの時期です。線の上の数字はその時期にひらけること(ピナクル)、下の数字はその時期に身につけること(チャレンジ)です。'))}
     ${life}
     <table class="nm-tbl"><thead><tr><th scope="col">${L('시기', 'Period', '時期')}</th><th scope="col">${L('봉우리', 'Pinnacle', 'ピナクル')}</th><th scope="col">${L('숙제', 'Challenge', 'チャレンジ')}</th></tr></thead><tbody>${rowsT}</tbody></table>
     ${lifeT.map(R).join('')}
@@ -18812,15 +18961,39 @@ function renderNumer(n, usedName, curYear, saju, astro) {
   /* ⑤ 타고난 숫자 읽기 — 생일 숫자 · 날짜 숫자(원래 글) + 재능 · 속마음 · 인상 · 성숙(새 글: 다리 숫자 · 달 · 첫인상 · 나이와 엮음) */
   const head = (v, lab) => `<p class="nm-nh"><b>${v}</b><span>${lab}</span><em>${ess(v)}</em></p>`;
   const blocks = [];
-  blocks.push(head(LP, L('생일 숫자(라이프패스)', 'Life Path', '誕生日の数字(ライフパス)')) + Rold(L(`한마디로 하면 ${NUM_PLAIN[LP]}이에요.`, (e2('NumShort') ? `In short, you’re ${e2('NumShort')} — ${sjYou(NUM_PLAIN_EN[LP])}.` : `In short, you are ${sjYou(NUM_PLAIN_EN[LP])}.`), `ひとことで言うと、あなたは${NUM_PLAIN_JA[LP]}です。`))
-    + Rold(L(LIFEPATH_TEXT[LP], (e2('LpText', LIFEPATH_TEXT_EN[LP]) || LIFEPATH_TEXT_EN[LP]), LIFEPATH_TEXT_JA[LP]) + U3B.lpEcho()));
+  const nqSun = astro.sun.sign;
+  const nqLpP = (() => {   /* 생일 숫자의 글(NUM2) — 문장 하나에 뜻 하나, 사실 둘: 태어난 까닭 × 일주에게 이 길이 맡는 역할 · 속의 목소리 × 달(불확실하면 해) 별자리 · 숙제 × 날짜 숫자의 재능 */
+    const e = NQ_EL[LP], g = (e - dk.el + 5) % 5, lk = NQ_TX.ko.lp[LP], le = NQ_TX.en.lp[LP], lj = NQ_TX.ja.lp[LP];
+    const ms = moonOk ? astro.moon.sign : nqSun, mt = (NUM_TAGS[LP] || []).find(x => (SIGN_TAGS[ms] || []).includes(x));
+    const srcK = `${moonOk ? '달' : '해'} 별자리 ${SIGNS[ms].k}`, srcE = `${SIGNS_EN[ms]} ${moonOk ? 'Moon' : 'Sun'}`, srcJ = `${moonOk ? '月' : '太陽'}星座の${SIGNS_JA[ms]}`;
+    const mst = LP > 9 ? L(`(${LP}${kb(String(LP)) ? '은' : '는'} 힘이 특별히 큰 마스터 넘버)`, '', `(${LP}は、とくに大きな力を持つマスターナンバー)`) : '';
+    const bdT = L(NUM_ESSENCE[BD].t, NUM_ESSENCE_EN[BD].t, NUM_ESSENCE_JA[BD].t), same = BD === LP, bdRa = [2, 4, 5, 9].includes(BD % 10) ? '라' : '이라';
+    const wK = whoK ? `${whoK}${baby ? '는' : '은'} ` : (baby ? '이 아기는 ' : '이 아이는 '), wE = whoE || (baby ? 'The little one' : 'This child');
+    const s1 = L(`${kid ? wK : ''}${lk[0]}${mst}, ${NQ_TX.ko.el[e]} 기운인 이 길은 ${nqImK}인 ${kid ? (baby ? '아기' : '아이') : '나'}에게 ‘${NQ_TX.ko.role[g]}’이에요.`,
+      kid ? `${wE} was born to ${le[4]} — a path that draws on ${NQ_TX.en.el[e]} (for ${baby ? 'the little one' : 'this child'}, ${nqImE} by birth day, ${NQ_TX.en.roleK[g]}).` : `You were born to ${le[0]} — a path that draws on ${NQ_TX.en.el[e]} (for ${nqImE} by birth day, ${NQ_TX.en.role[g]}).`,
+      `${kid ? `${whoJ || 'この子'}は、` : ''}${lj[0]}${mst}、五つの気で${NQ_TX.ja.el[e]}の気にあたるこの道は、${nqImJ}の${kid ? 'この子' : 'あなた'}にとって「${NQ_TX.ja.role[g]}」です。`);
+    const s2 = kid ? '' : L(` ${lk[1]}, ${srcK}${mt ? `도 ‘${mt}’ 쪽이에요` : `는 여기에 ${jo(SIGN_ESSENCE[ms], '을', '를')} 보태요`}.`,
+      ` ${le[1]}, and your ${srcE} ${mt ? `leans toward “${tgE(mt)}” too` : `adds ${SIGN_ESSENCE_EN[ms]}`}.`,
+      `${lj[1]}、${srcJ}${mt ? `も「${tgJ(mt)}」のほうです` : `は、そこに${SIGN_ESSENCE_JA[ms]}を加えます`}。`);
+    const s3 = kid ? L(` 자라면서 ${jo(lk[3], '을', '를')} 익혀 가면 좋고, ${same ? `날짜 숫자도 같은 ${BD}${bdRa} 그 연습에 쓸 재능은 이미 이 길 안에 있어요` : `날짜 숫자 ${BD}(${bdT})의 재능이 그 연습을 돕는 도구예요`}.`,
+        ` Growing up, the practice is ${le[3]}, and ${same ? `with the same ${BD} as the Birthday number, the talent for it is already part of this road` : `the ${bdT} talent (Birthday number ${BD}) is a good tool for it`}.`,
+        `育つなかで${lj[3]}を身につけていくとよく、${same ? `日にちの数字も同じ${BD}なので、その練習に使う才能はもう道の中にあります` : `${bdT}の才能(日にちの数字 ${BD})が、その練習の道具になります`}。`)
+      : L(` ${lk[2]}, ${same ? `해 별자리 ${SIGNS[nqSun].k}의 ${jo(NQ_TX.ko.q[nqSun], '이', '가')} 그 도구예요` : `날짜 숫자 ${BD}(${bdT})의 재능이 그 도구예요`}.`,
+        ` ${le[2]}${same ? `, and your ${SIGNS_EN[nqSun]} Sun’s ${NQ_TX.en.q[nqSun]} helps with that` : `, and your ${bdT} talent (Birthday number ${BD}) helps with that`}.`,
+        `${lj[2]}、${same ? `太陽星座の${SIGNS_JA[nqSun]}の${NQ_TX.ja.q[nqSun]}が、そのための道具になります` : `${bdT}の才能(日にちの数字 ${BD})が、そのための道具になります`}。`);
+    return s1 + s2 + s3 + U3B.lpEcho(['sun', 'moon']);
+  })();
+  blocks.push(head(LP, L('생일 숫자(라이프패스)', 'Life Path', '誕生日の数字(ライフパス)')) + R(L(`한마디로 하면 ${STEMS[saju.year.stem].k}${BRANCHES[saju.year.branch].k}(${STEMS[saju.year.stem].h}${BRANCHES[saju.year.branch].h})년에 태어난, ${baby ? `${ro(NUM_PLAIN[LP])} 자랄 아기예요` : `${NUM_PLAIN[LP]}이에요`}.`,
+      `In short, ${baby ? 'the little one is' : 'you’re'} a ${NUM_ESSENCE_EN[LP].t} born in a ${STEMS[saju.year.stem].h}${BRANCHES[saju.year.branch].h} (${ELEMENTS_EN[STEMS[saju.year.stem].el].k} ${ANIMALS_EN[saju.year.branch]}) year: ${baby ? NUM_PLAIN_EN[LP].replace(/^a person (who|with)/, 'someone $1') : sjYou(NUM_PLAIN_EN[LP])}.`,
+      `ひとことで言うと、${baby ? 'この子' : 'あなた'}は${STEMS[saju.year.stem].h}${BRANCHES[saju.year.branch].h}の年に生まれた、${baby ? NUM_PLAIN_JA[LP].replace(/人$/, '人に育っていく子') : NUM_PLAIN_JA[LP]}です。`))
+    + R(nqLpP));
   const sunK = SIGNS[astro.sun.sign].k, sunE = SIGNS_EN[astro.sun.sign], sunJ = SIGNS_JA[astro.sun.sign];
   if (nm) {
     const Ex = nm.expression, SU = nm.soulUrge, Pn = nm.personality, rom = esc(nm.words.join(' · ')), bl = C.br.le, bs = C.br.sp;
     const nV = nm.vow.length, nAll = nm.words.join('').length, nC = nAll - nV, vw = nV <= 12 ? nm.vow.join(' · ') : '';
     blocks.push(head(Ex, L('재능 숫자', 'Expression', '表現数')) + R(L(`${rom} — 낱말마다 더해 줄인 재능 숫자는 ${Ex}, ${jo(K.gift[Ex], '이에요', '예요')}.`, `${rom}: added name by name, your letters give Expression ${Ex}, ${E.gift[Ex]}.`, `${rom} — 一語ずつ足した表現数は${Ex}、${J.gift[Ex]}です。`))
       + R(bl === 0 ? L(`이 재능과 ${K.way[LP]} 길(생일 숫자 ${LP})은 한 자리 값이 같아서, 잘하는 것과 가야 할 길이 같은 곳을 봐요.`, `This talent and your road of ${E.way[LP]} (Life Path ${LP}) share the same one-digit value, so what you are good at and where you are headed point the same way.`, `この才能と、${J.way[LP]}道(誕生日の数字 ${LP})は一けたの値が同じなので、得意なことと進む道が同じほうを向いています。`)
-        : L(`이 재능과 ${K.way[LP]} 길(생일 숫자 ${LP})은 한 자리 값이 ${bl}만큼 떨어져 있어, 둘을 잇는 다리(다리 숫자 ${bl})는 ${jo(K.bridge[bl], '이에요', '예요')}.`, `This talent and your road of ${E.way[LP]} (Life Path ${LP}) sit ${bl} apart; the bridge between them (Bridge ${bl}) is ${E.bridge[bl]}.`, `この才能と、${J.way[LP]}道(誕生日の数字 ${LP})は一けたの値が${bl}はなれていて、ふたつをつなぐ橋(ブリッジ ${bl})は${J.bridge[bl]}です。`)));
+        : L(`이 재능과 ${K.way[LP]} 길(생일 숫자 ${LP})은 한 자리 값이 ${bl}만큼 떨어져 있어, 둘을 잇는 다리(다리 숫자 ${bl})는 ${jo(K.bridge[bl], '이에요', '예요')}.`, `This talent and your road of ${E.way[LP]} (Life Path ${LP}) sit ${bl} apart, and the bridge between them (Bridge ${bl}) is ${E.bridge[bl]}.`, `この才能と、${J.way[LP]}道(誕生日の数字 ${LP})は一けたの値が${bl}はなれていて、ふたつをつなぐ橋(ブリッジ ${bl})は${J.bridge[bl]}です。`)));
     const sT = NUM_TAGS[SU] || [], mT = moonOk ? SIGN_TAGS[astro.moon.sign] : dT, mt = sT.find(t => mT.includes(t));
     const moonK = moonOk ? `달 별자리 ${SIGNS[astro.moon.sign].k}` : `태어난 날의 ${dayK}`, moonE = moonOk ? `Your ${SIGNS_EN[astro.moon.sign]} Moon` : `Your ${dayE}`, moonJ = moonOk ? `月星座の${SIGNS_JA[astro.moon.sign]}` : `生まれた日の${dayJ}`;
     blocks.push(head(SU, L('속마음 숫자', 'Soul Urge', '心の数字(ソウルアージ)')) + R(vw ? L(`모음 ${vw}로 만든 속마음 숫자는 ${SU}, ${jo(K.wish[SU], '을', '를')} 바라는 마음이에요.`, `The vowels ${vw} give Soul Urge ${SU}: deep down you want ${E.wish[SU]}.`, `母音 ${vw}から出した心の数字は${SU}で、心の奥では${J.wish[SU]}を望んでいます。`)
@@ -18830,15 +19003,27 @@ function renderNumer(n, usedName, curYear, saju, astro) {
     const pT = NUM_TAGS[Pn] || [], rS = astro.rising ? astro.rising.sign : astro.sun.sign, rT = SIGN_TAGS[rS], pt = pT.find(t => rT.includes(t));
     const risK = astro.rising ? `첫인상 별자리 ${SIGNS[rS].k}` : `해 별자리 ${sunK}`, risE = astro.rising ? `Your ${SIGNS_EN[rS]} Rising` : `Your ${sunE} Sun`, risJ = astro.rising ? `上昇宮の${SIGNS_JA[rS]}` : `太陽星座の${sunJ}`;
     blocks.push(head(Pn, L('인상 숫자', 'Personality', 'パーソナリティナンバー')) + R(pt
-        ? L(`자음 ${nC}개로 만든 인상 숫자 ${Pn}${kb(String(Pn)) ? '은' : '는'} ${ro(K.look[Pn])} 기억되기 쉬운 숫자인데, ${risK}도 ‘${pt}’ 쪽이라 이름과 하늘이 같은 인상을 남겨요.`, `The ${nC} consonants give Personality ${Pn}, a number people remember as ${E.look[Pn]}; ${risE} leans toward “${tgE(pt)}” too, so your name and your sky leave the same impression.`, `${nC}個の子音から出したパーソナリティナンバー${Pn}は、${J.look[Pn]}として覚えられやすい数字で、${risJ}も「${tgJ(pt)}」のほうなので、名前と星が同じ印象を残します。`)
-        : L(`자음 ${nC}개로 만든 인상 숫자 ${Pn}${kb(String(Pn)) ? '은' : '는'} ${ro(K.look[Pn])} 기억되기 쉬운 숫자인데, ${risK}${kb(risK) ? '은' : '는'} ‘${rT[0]}’ 쪽이라 처음엔 그쪽이 먼저 보이고 이 숫자의 인상은 알고 지낼수록 드러나요.`, `The ${nC} consonants give Personality ${Pn}, a number people remember as ${E.look[Pn]}; ${risE} leans toward “${tgE(rT[0])}”, so that shows first, and this number’s side comes out as people get to know you.`, `${nC}個の子音から出したパーソナリティナンバー${Pn}は、${J.look[Pn]}として覚えられやすい数字ですが、${risJ}は「${tgJ(rT[0])}」のほうなので、はじめはそちらが先に見え、この数字の印象はつき合うほど出てきます。`))
+        ? L(`자음 ${nC}개로 만든 인상 숫자 ${Pn}${kb(String(Pn)) ? '은' : '는'} ${ro(K.look[Pn])} 기억되기 쉬운 숫자인데, ${risK}도 ‘${pt}’ 쪽이라 이름과 하늘이 같은 인상을 남겨요.`, `The ${nC} consonants give Personality ${Pn}, a number people remember as ${E.look[Pn]}, and ${risE.replace(/^Your/, 'your')} leans toward “${tgE(pt)}” too, so your name and your sky leave the same impression.`, `${nC}個の子音から出したパーソナリティナンバー${Pn}は、${J.look[Pn]}として覚えられやすい数字で、${risJ}も「${tgJ(pt)}」のほうなので、名前と星が同じ印象を残します。`)
+        : L(`자음 ${nC}개로 만든 인상 숫자 ${Pn}${kb(String(Pn)) ? '은' : '는'} ${ro(K.look[Pn])} 기억되기 쉬운 숫자인데, ${risK}${kb(risK) ? '은' : '는'} ‘${rT[0]}’ 쪽이라 처음엔 그쪽이 먼저 보이고 이 숫자의 인상은 알고 지낼수록 드러나요.`, `The ${nC} consonants give Personality ${Pn}, a number people remember as ${E.look[Pn]}, and ${risE.replace(/^Your/, 'your')} leans toward “${tgE(rT[0])}”, so that shows first, and this number’s side comes out as people get to know you.`, `${nC}個の子音から出したパーソナリティナンバー${Pn}は、${J.look[Pn]}として覚えられやすい数字ですが、${risJ}は「${tgJ(rT[0])}」のほうなので、はじめはそちらが先に見え、この数字の印象はつき合うほど出てきます。`))
       + R(bs === 0 ? L(`속으로 바라는 ${K.wish[SU]}${kb(K.wish[SU]) ? '과' : '와'} 겉으로 보이는 ${K.look[Pn]}의 모습이 한 자리 값으로 같은 숫자라, 바라는 것이 겉으로도 잘 보여요.`, `What you want inside (${E.wish[SU]}) and the face you show (${E.look[Pn]}) share the same one-digit value, so what you want shows on the outside.`, `心の奥で望む${J.wish[SU]}と、外に見える${J.look[Pn]}のすがたは一けたの値が同じなので、望むことが外からもよく見えます。`)
-        : L(`속으로 바라는 ${K.wish[SU]}${kb(K.wish[SU]) ? '과' : '와'} 겉으로 보이는 ${K.look[Pn]}의 모습은 한 자리 값이 ${bs}만큼 떨어져 있어, 안과 밖을 잇는 다리(다리 숫자 ${bs})는 ${jo(K.bridge[bs], '이에요', '예요')}.`, `What you want inside (${E.wish[SU]}) and the face you show (${E.look[Pn]}) sit ${bs} apart; the bridge between inside and outside (Bridge ${bs}) is ${E.bridge[bs]}.`, `心の奥で望む${J.wish[SU]}と、外に見える${J.look[Pn]}のすがたは一けたの値が${bs}はなれていて、内と外をつなぐ橋(ブリッジ ${bs})は${J.bridge[bs]}です。`)));
+        : L(`속으로 바라는 ${K.wish[SU]}${kb(K.wish[SU]) ? '과' : '와'} 겉으로 보이는 ${K.look[Pn]}의 모습은 한 자리 값이 ${bs}만큼 떨어져 있어, 안과 밖을 잇는 다리(다리 숫자 ${bs})는 ${jo(K.bridge[bs], '이에요', '예요')}.`, `What you want inside (${E.wish[SU]}) and the face you show (${E.look[Pn]}) sit ${bs} apart, and the bridge between inside and outside (Bridge ${bs}) is ${E.bridge[bs]}.`, `心の奥で望む${J.wish[SU]}と、外に見える${J.look[Pn]}のすがたは一けたの値が${bs}はなれていて、内と外をつなぐ橋(ブリッジ ${bs})は${J.bridge[bs]}です。`)));
   }
-  const u3bd = U3B.bdCross(false), u3bs = U3B.bdCross(true);
-  blocks.push(head(BD, L('날짜 숫자', 'Birthday number', '日にちの数字')) + Rold(BD === LP
-      ? L(`태어난 ‘일’만으로 만든 숫자로, 덤으로 가진 재능이에요. 생일 숫자와 같은 ${BD}${[2, 4, 5, 9].includes(BD % 10) ? '라' : '이라'}, 타고난 재능이 인생의 방향을 그대로 밀어 줘요.${u3bs}`, `The number from the day of the month alone — an extra talent. It is the same ${BD} as your Life Path, so your talent pushes you straight along your main direction.${u3bs}`, `生まれた「日」だけから出す、おまけの才能の数字です。誕生日の数字と同じ${BD}なので、才能がそのまま人生の方向を後押しします。${u3bs}`)
-      : L(`태어난 ‘일’만으로 만든 숫자로, 덤으로 가진 재능이에요. 이 재능으로 보면 ${NUM_PLAIN[BD]}이에요.${u3bd || ` 생일 숫자(${LP})의 길을 갈 때 도구로 쓰면 좋아요.`}`, `The number from the day of the month alone — an extra talent. This talent makes you ${sjYou(NUM_PLAIN_EN[BD])}.${u3bd || ` It’s a good tool to bring along on your Life Path (${LP}).`}`, `生まれた「日」だけから出す、おまけの才能の数字です。この才能で見ると、あなたは${NUM_PLAIN_JA[BD]}です。${u3bd || `誕生日の数字(${LP})の道を進むときに、道具として使うとよいです。`}`)));
+  const nqBdP = (() => {   /* 날짜 숫자(NUM2) — 문장 셋: 다섯 기운 역할(일간) · 뜻 × 표의 개수 · 생일 숫자와의 사이 */
+    const T = NQ_TX, e = NQ_EL[BD], g = (e - dk.el + 5) % 5, eL = NQ_EL[LP], n0 = saju.counts[e] || 0, tot = saju.hour ? 8 : 6, m5 = x => ((x % 5) + 5) % 5;
+    const ek = T.ko.el[e], ekL = T.ko.el[eL], ee = T.en.el[e], eeL = T.en.el[eL], ej = T.ja.el[e], ejL = T.ja.el[eL], rk = eL === e ? 0 : m5(eL - e) === 1 ? 1 : m5(e - eL) === 1 ? 2 : 3;
+    const ira = kb(ek) ? '이라' : '라';
+    const cK = `표의 ${tot === 8 ? '여덟' : '여섯'} 글자 가운데 ${jo(ek, '은', '는')} ${n0 ? T.ko.nw[n0] + (kb(T.ko.nw[n0]) ? '이에요' : '예요') : '하나도 없어요'}`;
+    const cE = n0 ? `${T.en.nw[n0]} of the ${T.en.nw[tot]} letters in your chart ${n0 === 1 ? 'is' : 'are'} ${ee}` : `of the ${T.en.nw[tot]} letters in your chart, none is ${ee}`;
+    const cJ = `命式の${tot}文字のうち${ej}の気は${n0 ? T.ja.nw[n0] + 'です' : 'ひとつもありません'}`;
+    const lpK = `생일 숫자 ${LP}(${NUM_ESSENCE[LP].t})`, lpE = `your Life Path ${LP}, the ${NUM_ESSENCE_EN[LP].t}`, lpJ = `誕生日の数字${LP}(${NUM_ESSENCE_JA[LP].t})`;
+    if (BD === LP) return L(`태어난 ‘일’만으로 만든 덤의 재능이 생일 숫자와 같은 ${BD}${[2, 4, 5, 9].includes(BD % 10) ? '라' : '이라'}, 이 ${jo(ek, '은', '는')} ${dayK}일의 ${kid ? (baby ? '아기' : '아이') : '나'}에게 ‘${T.ko.role[g]}’ 쪽 재주예요. 타고난 재능이 인생의 방향을 그대로 밀어 주고, ${cK}.`,
+      `Made from the day of the month alone, this extra talent is the same ${BD} as your Life Path, and its ${ee} is, for your ${dk.h}${dbr.h} day, ${T.en.role[g]}. It pushes you straight along your main direction, and ${cE}.`,
+      `生まれた「日」だけから出すおまけの才能は誕生日の数字と同じ${BD}で、この${ej}の気は、${dayJ}の日に生まれた${kid ? 'この子' : 'あなた'}にとって「${T.ja.role[g]}」にあたります。才能がそのまま人生の方向を後押しし、${cJ}。`);
+    return L(`태어난 ‘일’로 만든 덤의 재능은 다섯 기운으로 ${ek}${ira}, ${dayK}일의 ${kid ? (baby ? '아기' : '아이') : '나'}에게 ‘${T.ko.role[g]}’ 쪽 재주예요. 이 재능으로 보면 ${NUM_PLAIN[BD]}이고, ${cK}. ${[`${lpK}도 같은 ${ek}${ira} ‘${NUM_ESSENCE[BD].t}’의 재주와 그 길이 한쪽을 가리켜요`, `‘${NUM_ESSENCE[BD].t}’의 ${jo(ek, '은', '는')} ${lpK}의 ${jo(ekL, '을', '를')} 키워 주는 기운이라 그 길에 힘을 보태요`, `${lpK}의 ${jo(ekL, '이', '가')} ‘${NUM_ESSENCE[BD].t}’의 ${jo(ek, '을', '를')} 키워 주는 쪽이라, 그 길을 가다 보면 절로 자라는 재주예요`, `${lpK}의 ${jo(ekL, '과', '와')}는 결이 다른 기운이라, ‘${NUM_ESSENCE[BD].t}’의 재주는 그 길과 따로 꺼내 쓸 때 빛나요`][rk]}.`,
+      `Made from the day of the month alone, this extra talent is ${ee} in five-energy terms, which for your ${dk.h}${dbr.h} day is ${T.en.role[g]}. It makes you ${sjYou(NUM_PLAIN_EN[BD])}, and ${cE}. ${[`${lpE[0].toUpperCase() + lpE.slice(1)}, is ${ee} too, so your ${NUM_ESSENCE_EN[BD].t} talent and your road point the same way`, `This ${ee} feeds the ${eeL} of ${lpE}, so your ${NUM_ESSENCE_EN[BD].t} talent lends strength to that road`, `The ${eeL} of ${lpE} feeds this ${ee}, so your ${NUM_ESSENCE_EN[BD].t} talent grows as you walk that road`, `It works differently from the ${eeL} of ${lpE}, so your ${NUM_ESSENCE_EN[BD].t} talent shines when you bring it out on its own`][rk]}.`,
+      `生まれた「日」だけから出すおまけの才能は、五つの気では${ej}の気で、${dayJ}の日に生まれた${kid ? 'この子' : 'あなた'}にとっては「${T.ja.role[g]}」にあたります。この才能で見ると、あなたは${NUM_PLAIN_JA[BD]}で、${cJ}。${[`${lpJ}も同じ${ej}の気なので、${NUM_ESSENCE_JA[BD].t}の才能と道が同じ方向を向いています`, `この${ej}の気は、${lpJ}の${ejL}の気を育てるので、${NUM_ESSENCE_JA[BD].t}の才能がその道に力を足してくれます`, `${lpJ}の${ejL}の気が、この${ej}の気を育てるので、${NUM_ESSENCE_JA[BD].t}の才能は、その道を進むうちに自然に育ちます`, `${lpJ}の${ejL}の気とは性質がちがうので、${NUM_ESSENCE_JA[BD].t}の才能は、その道とは別に取り出して使うと光ります`][rk]}。`);
+  })();
+  blocks.push(head(BD, L('날짜 숫자', 'Birthday number', '日にちの数字')) + R(nqBdP));
   if (nm) {
     const MT = C.mat, Ex = nm.expression, mT2 = NUM_TAGS[MT] || [], mt2 = mT2.find(t => dT.includes(t));
     const ageK = kid || minor ? `지금은 ${age}세라, 어른이 된 뒤에 천천히 드러날 숫자예요` : age < 30 ? `${age}세인 지금은 아직 먼 이야기 같아도, 그 결은 벌써 조금씩 보이기도 해요` : age < 35 ? `${age}세인 지금이 바로 이 숫자가 드러나기 시작하는 길목이에요` : age < 65 ? `${age}세인 지금은 이 숫자가 삶에 짙게 배어 있을 때예요` : `${age}세인 지금은 이 숫자가 가장 또렷해지는 때예요`;
@@ -18872,14 +19057,14 @@ function renderNumer(n, usedName, curYear, saju, astro) {
     const pos = [['lp', '생일 숫자', 'Life Path', '誕生日の数字'], ['bd', '', '', ''], ['e', '재능 숫자', 'Expression', '表現数'], ['s', '속마음 숫자', 'Soul Urge', '心の数字'], ['p', '인상 숫자', 'Personality', 'パーソナリティナンバー']];
     const lines = pos.filter(([k]) => C.debt[k]).map(([k, pk, pe, pj2]) => { const x = C.debt[k], f = fin(x), g = K.debt[x][0], gE = E.debt[x][0], gJ = J.debt[x][0];
       const dd = kid ? `곁에서 ${jo(K.debtKid[x], '을', '를')} 함께 길러 주면 좋아요` : K.debt[x][1], ddE = kid ? `it helps to build ${E.debtKid[x]} together` : E.debt[x][1], ddJ = kid ? `そばで${J.debtKid[x]}をいっしょに育ててあげるとよいです` : J.debt[x][1];
-      const dmK = kid ? `태어난 날의 ${jo(nmuImK, '은', '는')} 자라면서 ${nmuTK[x][dk.el]}일 수 있어서` : `태어난 날의 ${jo(nmuImK, '은', '는')} ${nmuTK[x][dk.el]}이라`,
+      const dmK = kid ? `${nmuImK}인 이 아이는 자라면서 ${nmuTK[x][dk.el]}일 수 있어서` : `${nmuImK}인 나는 ${nmuTK[x][dk.el]}이라`,
         dmE = kid ? `as ${nmuImE} by birth day, you may come to ${nmuTE[x][dk.el]} as you grow` : `as ${nmuImE} by birth day, you tend to ${nmuTE[x][dk.el]}`,
-        dmJ = kid ? `生まれた日の${nmuImJ}は、育つなかで${nmuTJ[x][dk.el]}ほうになるかもしれないので` : `生まれた日の${nmuImJ}は${nmuTJ[x][dk.el]}ほうなので`;
+        dmJ = kid ? `${nmuImJ}のこの子は、育つなかで${nmuTJ[x][dk.el]}ほうになるかもしれないので` : `${nmuImJ}のあなたは${nmuTJ[x][dk.el]}ほうなので`;
       const again = nmuSeen.has(x); nmuSeen.add(x);
       const ddA = kid ? '곁에서 같은 연습을 조금 더 자주 함께해 주면 좋아요' : '위에서 말한 한 가지를 그대로 꾸준히 이어 가 보세요', ddAE = kid ? 'it helps to practise the same thing together a little more often' : 'keep going with the one step above, steadily', ddAJ = kid ? 'そばで同じ練習を少し多めにいっしょにしてあげるとよいです' : '上で挙げたひとつを、そのまま続けてみてください';
       return `<p class="nm-p" data-nm="r"><b class="nm-cau">${tri}${L('조심', 'Caution', '注意')}</b> ${k === 'bd'
-        ? (again ? L(`${x}일에 태어나 날짜 숫자에도 카르마 숫자 ${x}${kb(String(x)) ? '이' : '가'} 있어요 — 위와 같은 숙제가 한 번 더 겹친 셈이라, ${ddA}.`, `Born on the ${x}th, you carry Karmic Debt ${x} in your Birthday number too: the same lesson as above, twice over, so ${ddAE}.`, `${x}日生まれで、日にちの数字にもカルミックデット${x}があり、上と同じ課題が重なっているので、${ddAJ}。`) : L(`${x}일에 태어나 날짜 숫자에 카르마 숫자 ${x}${kb(String(x)) ? '이' : '가'} 있어요 — ${jo(g, '을', '를')} 익히라는 뜻인데, ${dmK}, ${dd}.`, `Born on the ${x}th, you carry Karmic Debt ${x} in your Birthday number: it asks you to learn ${gE}, and ${dmE}, so ${ddE}.`, `${x}日生まれで、日にちの数字にカルミックデット${x}があり、「${gJ}」を身につける課題で、${dmJ}、${ddJ}。`))
-        : (again ? L(`${pk} ${f}도 ${x}${kb(String(x)) ? '을' : '를'} 거쳐 나온 숫자예요(카르마 숫자 ${x}) — 위와 같은 숙제가 한 번 더 겹친 셈이라, ${ddA}.`, `Your ${pe} ${f} also comes by way of ${x} (Karmic Debt ${x}): the same lesson as above, twice over, so ${ddAE}.`, `${pj2}の${f}も${x}を通って出た数字(カルミックデット ${x})で、上と同じ課題が重なっているので、${ddAJ}。`) : L(`${pk} ${f}${kb(String(f)) ? '은' : '는'} ${x}${kb(String(x)) ? '을' : '를'} 거쳐 나온 숫자예요(카르마 숫자 ${x}) — ${jo(g, '을', '를')} 익히라는 뜻인데, ${dmK}, ${dd}.`, `Your ${pe} ${f} comes by way of ${x} (Karmic Debt ${x}): it asks you to learn ${gE}, and ${dmE}, so ${ddE}.`, `${pj2}の${f}は${x}を通って出た数字(カルミックデット ${x})で、「${gJ}」を身につける課題で、${dmJ}、${ddJ}。`))}</p>`; });
+        ? (again ? L(`${x}일에 태어나 날짜 숫자에도 카르마 숫자 ${x}${kb(String(x)) ? '이' : '가'} 있어요 — 위와 같은 숙제가 한 번 더 겹친 셈이라, ${ddA}.`, `Born on the ${x}th, you carry Karmic Debt ${x} in your Birthday number too: the same lesson as above, twice over, so ${ddAE}.`, `${x}日生まれで、日にちの数字にもカルミックデット${x}があり、上と同じ課題が重なっているので、${ddAJ}。`) : L(`${x}일에 태어나 생긴 카르마 숫자 ${x}에는 ${jo(g, '을', '를')} 익힐 숙제가 있는데, ${dmK}, ${dd}.`, `Born on the ${x}th, you carry Karmic Debt ${x} (${gE}): ${dmE}, so ${ddE}.`, `${x}日生まれのカルミックデット${x}は「${gJ}」を学ぶ課題で、${dmJ}、${ddJ}。`))
+        : (again ? L(`${pk} ${f}도 ${x}${kb(String(x)) ? '을' : '를'} 거쳐 나온 숫자예요(카르마 숫자 ${x}) — 위와 같은 숙제가 한 번 더 겹친 셈이라, ${ddA}.`, `Your ${pe} ${f} also comes by way of ${x} (Karmic Debt ${x}): the same lesson as above, twice over, so ${ddAE}.`, `${pj2}の${f}も${x}を通って出た数字(カルミックデット ${x})で、上と同じ課題が重なっているので、${ddAJ}。`) : L(`카르마 숫자 ${x}${kb(String(x)) ? '을' : '를'} 거친 ${pk} ${f}에는 ${jo(g, '을', '를')} 익힐 숙제가 있는데, ${dmK}, ${dd}.`, `Your ${pe} ${f} carries Karmic Debt ${x} (${gE}): ${dmE}, so ${ddE}.`, `${pj2}${f}が通ったカルミックデット${x}は「${gJ}」を学ぶ課題で、${dmJ}、${ddJ}。`))}</p>`; });
     out.push(`<section class="nm-sec">${H3('숙제가 담긴 숫자', 'Numbers that carry a lesson', '課題をふくむ数字')}${note(L('13 · 14 · 16 · 19를 거친 숫자 — 겁낼 숫자가 아니라 익히면 힘이 되는 숙제', '13 · 14 · 16 · 19 on the way — not to fear: a lesson that turns into strength', '13・14・16・19を通った数字 — こわがる数字ではなく、身につけると力になる課題'))}${lines.join('')}</section>`);
   }
 
@@ -18933,7 +19118,7 @@ function renderNumer(n, usedName, curYear, saju, astro) {
   const t = n.trail, ex = v => String(v).split('').join('+');
   const nameTrail = nm ? nm.words.map(w => `${w}: ${[...w].map(letterVal).join('+')} = ${[...w].reduce((s, c) => s + letterVal(c), 0)}${nm.words.length > 1 ? ` → ${reduceNum([...w].reduce((s, c) => s + letterVal(c), 0))}` : ''}`).join('<br>')
     + `<br>${esc(nm.words.join(' '))} — E ${nm.cmp.a}${nm.cmp.a !== nm.expression ? ` → ${nm.expression}` : ''} · S ${nm.cmp.v}${nm.cmp.v !== nm.soulUrge ? ` → ${nm.soulUrge}` : ''} · P ${nm.cmp.c}${nm.cmp.c !== nm.personality ? ` → ${nm.personality}` : ''}` : '';
-  const math = [`${L('연도', 'Year', '年')} ${t.y}`, `${L('월', 'Month', '月')} ${t.m}`, `${L('일', 'Day', '日')} ${t.d}`, `${L('생일 숫자', 'Life Path', '誕生日の数字')} ${t.sum}`,
+  const math = [`${L('연도', 'Year', '年')} ${t.y}`, `${L('월', 'Month', '月')} ${t.m}`, `${L('일', 'Day', '日')} ${t.d}`, `${L('생일 숫자', 'Life Path', '誕生日の数字')} ${LANG === 'en' ? t.sum.replace(/ \((?:year|month|day)\)/g, '') : t.sum}`,
     `${L('봉우리', 'Pinnacles', 'ピナクル')} ${C.rm}+${C.rd} → ${C.pin[0]} · ${C.rd}+${C.ry} → ${C.pin[1]} · ${C.pin[0]}+${C.pin[1]} → ${C.pin[2]} · ${C.rm}+${C.ry} → ${C.pin[3]}`,
     `${L('숙제', 'Challenges', 'チャレンジ')} |${C.cm}−${C.cd}| = ${C.ch[0]} · |${C.cd}−${C.cy}| = ${C.ch[1]} · |${C.ch[0]}−${C.ch[1]}| = ${C.ch[2]} · |${C.cm}−${C.cy}| = ${C.ch[3]}`,
     `${L('첫 봉우리', 'First pinnacle', '第1ピナクル')} 36 − ${C.lp1} = ${C.span[0][1]}`,
@@ -20137,7 +20322,7 @@ const rvReadOne = s => {
   /* ① 그 사람이 속이는지 · 숨기는지를 묻는 말 */
   if (RV_SUSPECT.test(m) && !RV_PERM_STRICT.test(m) && gov !== 'me') return out('third', 'other');
   /* ② 건강 · 법 · 큰돈 — 묻는 절 안에 있을 때 */
-  const proHit = str => { const x = str.replace(RV_PRO_NOT, ' '); RV_PRO.lastIndex = 0; return RV_PRO.test(x); };
+  const proHit = str => { const x = aqNotPro(str.replace(RV_PRO_NOT, ' ')); RV_PRO.lastIndex = 0; return RV_PRO.test(x); };
   const proWho = new RegExp('(^|\\s)' + RV_PERSON + '(의|\\s)?\\s?(건강|수술|병|치료|시술|검사|재판|소송)').test(s) ? 'other' : '';
   if (proHit(m) || askHealthKo(s)) return out('pro', proWho);   /* ==ASK9== 아이 · 가족의 몸 · 다침 · 병도 전문가 갈래로 */
   /* ③ 묻는 절의 주어가 다른 사람 — 허락을 묻는 꼴이 아니면 그 사람 일이다 */
@@ -21213,7 +21398,7 @@ function rvGungLead(c, opt) {
     const s = ' ' + String(q || '').replace(/[’‘]/g, "'") + ' ';
     const doForm = EN_DO.test(s);
     if (!doForm && EN_SUSPECT.test(s)) return 'third';
-    if (EN_PRO.test(s.replace(EN_PRO_NOT, ' '))) return 'pro';
+    if (EN_PRO.test(aqNotPro(s.replace(EN_PRO_NOT, ' ')))) return 'pro';
     if (!doForm && EN_SUBJ.test(s) && !EN_BOTH.test(s)) return 'third';
     if (!askHabit(s) && EN_BRK.test(s.replace(EN_BRK_NOT, ' '))) return 'brk';
     if (!doForm && EN_PRED.test(s.replace(EN_PRED_NOT, ' '))) return 'third';
@@ -21229,7 +21414,7 @@ function rvGungLead(c, opt) {
   const JA_APPEAR = /(彼氏|彼女|恋人|パートナー|好きな人|友達|友人|相手)(は|が|も)[^、。?？]{0,8}(でき|現れ|あらわれ|見つか)/;
   const JA_SUSPECT = /浮気|不倫|二股|うそ|ウソ|嘘|隠しごと|隠し事|隠して|隠れて|(ほか|他)の(女|男|人)|本心|脈(あり|なし|が|は)/;
   const JA_PRED = /私のこと(を|が|は)?[^、。?？]{0,8}(好き|嫌い|どう思|忘れ|覚え|愛し)|気持ちは?(ある|あり|ない|残って|冷め|離れ|変わ)|連絡(は|が|も)?[^、。?？]{0,6}(来|き(ます|て)|くる|くれ|もらえ)|戻って(き|来|く)|(好きになって|愛して|想って|思って|許して|待って|会って|返信して|信じて|わかって|振り向いて)(くれ|もらえ)/;
-  const JA_PRO = /手術|治療|薬|服用|入院|通院|病院|病気|診察|診断|検査|抗がん|がん|癌|うつ|鬱|精神科|心療内科|健康|熱(?:が|を|は|も|っぽ)|発熱|高熱|微熱|けが|ケガ|怪我|具合|体調|症状|痛み|痛い|咳|せき|風邪|インフル|コロナ|発作|アレルギー|訴訟|裁判|訴え|告訴|弁護士|慰謝料|破産|債務整理|投資|株|仮想通貨|ビットコイン|FX|ローン|借金|借り入れ|借入|融資|保証人|キャッシング/;
+  const JA_PRO = /手術|治療|薬|服用|入院|通院|病院|病気|診察|診断|検査|抗がん|がん|癌|うつ|鬱|精神科|心療内科|健康|熱(?:が|を|は|も|っぽ)|発熱|高熱|微熱|けが|ケガ|怪我|具合|体調|症状|痛み|痛い|咳|せき|風邪|インフル|コロナ|発作|アレルギー|訴訟|裁判|訴え|告訴|弁護士|慰謝料|破産|債務整理|投資|株|仮想通貨|ビットコイン|FX|ローン|借金|借り入れ|借入|融資|保証人|キャッシング|還付/;
   const JA_PRO_NOT = /株式会社|(時間|気持ち|労力|自分)(を|に)(もっと|たくさん)?投資|自己投資|健康的|がんば|頑張|(病院|裁判所|証券|製薬|薬局|投資)[^、。?？]{0,8}(就職|転職|入社|応募|働|内定|面接)|情熱|熱心|熱意|(?:心|胸)が痛/g;
   const JA_BRK = /別れ|離婚|婚約(を)?(破棄|解消)|辞め|退職|退社|辞表|退学|中退|絶交|縁を切|(会社|仕事|職場|学校|大学|バイト|部活)(を|は|も)?[^、。?？]{0,6}やめ/;
   const JA_BRK_NOT = /別れた(あと|後|ばかり|彼|人|元|から|のに|けど|ので)|別れてから|離婚(した(?!(ほう|方)が|ら)|してから|している|しています|後|歴|経験)|辞めた(あと|後|ばかり|会社|から|けど|ので)|辞めてから|退職(した(?!(ほう|方)が|ら)|後|してから)|(別れ|離婚し|辞め)たくな|(別れ|離婚せ|辞め)ずに|別れ(よう|たい)と言われ|離婚(しよう|したい)と言われ|別れを(告げ|切り出さ)れ|離婚を切り出され/g;
@@ -21237,7 +21422,7 @@ function rvGungLead(c, opt) {
     const raw = String(q || ''), s = raw.replace(/大丈夫|丈夫|工夫/g, '').replace(/夫婦/g, 'ふたり');
     const doForm = JA_DO.test(raw);
     if (!doForm && JA_SUSPECT.test(s)) return 'third';
-    if (JA_PRO.test(s.replace(JA_PRO_NOT, ' '))) return 'pro';
+    if (JA_PRO.test(aqNotPro(s.replace(JA_PRO_NOT, ' ')))) return 'pro';
     if (!doForm && JA_SUBJ.test(s) && !JA_BOTH.test(s) && !JA_APPEAR.test(s)) return 'third';
     if (!askHabit(s) && JA_BRK.test(s.replace(JA_BRK_NOT, ' '))) return 'brk';
     if (!doForm && JA_PRED.test(s)) return 'third';
@@ -28195,13 +28380,13 @@ function auTopicOf(q) {
   const splitS = (lg, t) => splitQ(lg, t).map(x => x.trim()).filter(Boolean);
   /* ── (a) 건강 · 세금 · 법의 「결과」를 묻는 질문 → 전문가 갈래(pro). 경계: 그 일의 낱말이 있고, 결과 · 결정을 묻는 말이 있을 때만. 운세(건강운) · 운동 · 다이어트 · 잠 같은 생활 습관은 그대로 ── */
   const PROQ = {
-    med: /임신|난임|시험관|인공\s?수정|유산(이|될|할|하|을|기)|착상|배란|아기가?\s?(생길|들어설)|아이가?\s?(생길|들어설)|질병|진단|검사\s?결과|조직\s?검사|검진\s?결과|암(이|일까|인가|일|검사|진단|수술|치료)|종양|수술|입원|퇴원|항암|처방|복용|부작용|약(을|을\s?끊|을\s?먹|을\s?바꿔|물)\b|병원(을|은|에서)?\s?(옮|바꾸|바꿀|어디|고를|골라|선택)|치료|재발|완치|우울증|공황\s?장애|정신과|정신\s?건강|상담\s?치료|pregnan|fertility|\bIVF\b|miscarr|conceiv|diagnos|biopsy|test results?|scan results?|cancer|tumou?r|surgery|operation\b|\bmeds?\b|medication|prescri|side effects?|hospital|treatment|therapy|chemo|relapse|depression|anxiety disorder|psychiatr|antidepress|妊娠|不妊|体外受精|人工授精|流産|授かれ|子(ども|供)ができ|病気|診断|検査結果|検診の結果|がん|癌|腫瘍|手術|入院|退院|抗がん剤|服用|副作用|治療|病院|再発|完治|うつ病|パニック障害|精神科|心療内科/i,
-    tax: /세금|세무\s?조사|종소세|종합\s?소득세|연말\s?정산|체납|가산세|양도세|부가세|증여세|상속세|세무서|\btax(es)?\b|\bIRS\b|tax audit|back taxes|tax return|税金|税務調査|確定申告|年末調整|滞納|追徴|相続税|贈与税/i,
-    law: /소송|고소|고발|재판|판결|이혼\s?소송|양육권|위자료|계약\s?분쟁|형사|벌금|합의금|기소|무죄|집행\s?유예|변호사|법정|민사|손해\s?배상|내용\s?증명|전세\s?사기|lawsuit|\bsue\b|suing|\bcourt\b|\btrial\b|custody|divorce case|criminal|\bcharges\b|lawyer|attorney|settlement|legal (case|trouble|issue|problem|battle)|\bDUI\b|裁判|訴訟|告訴|離婚調停|親権|慰謝料|契約トラブル|刑事|罰金|示談|弁護士|起訴|無罪|執行猶予/i,
-    out: /될까|되나요|될지|되겠|됐으면|괜찮|나을까|나아질|좋아질|회복|성공|결과|어떻게\s?될|문제\s?없|무사|이길|받을까|나올까|낫(을|겠|나)|잘\s?(될|끝|풀|나올|받)|가능할|생길까|해도\s?될|볼까|ないですか|問題ない|받아도|먹어도|끊어도|바꿔도|옮겨도|좋을까|맞을까|할까요|해야\s?할까|\bwill\b|\bokay\b|\bok\b|be fine|work out|go well|turn out|recover|succeed|\bpass\b|\bwin\b|get better|\bheal|should i|is it safe|can i|ますか|ますでしょうか|大丈夫|うまくいく|勝て|治る|治り|よくなる|良くなる|できる|成功|結果|いいですか|べき|どうなる/i,
+    med: /임신|난임|시험관|인공\s?수정|유산(이|될|할|하|을|기)|착상|배란|아기가?\s?(생길|들어설)|아이가?\s?(생길|들어설)|질병|진단|검사\s?결과|조직\s?검사|검진\s?결과|암(이|일까|인가|일|검사|진단|수술|치료)|종양|수술|입원|퇴원|항암|처방|복용|부작용|약(을|을\s?끊|을\s?먹|을\s?바꿔|물)\b|병원(을|은|에서)?\s?(옮|바꾸|바꿀|어디|고를|골라|선택)|치료|재발|완치|우울증|공황\s?장애|정신과|정신\s?건강|상담\s?치료|pregnan|fertility|\bIVF\b|miscarr|conceiv|diagnos|biopsy|test results?|scan results?|cancer|tumou?r|surgery|operation\b|\bmeds?\b|medication|prescri|side effects?|hospital|treatment|therapy|chemo|relapse|depression|anxiety disorder|psychiatr|antidepress|妊娠|不妊|体外受精|人工授精|流産|授かれ|子(ども|供)ができ|病気|診断|検査結果|生検|検診の結果|がん|癌|腫瘍|手術|入院|退院|抗がん剤|服用|副作用|治療|病院|再発|完治|うつ病|パニック障害|精神科|心療内科/i,
+    tax: /세금|세무\s?조사|종소세|종합\s?소득세|연말\s?정산|체납|가산세|양도세|부가세|증여세|상속세|세무서|\btax(es)?\b|\bIRS\b|tax audit|back taxes|tax return|税金|税務調査|確定申告|年末調整|滞納|追徴|相続税|贈与税|還付/i,
+    law: /소송|고소|고발|재판|판결|이혼\s?소송|양육권|위자료|계약\s?분쟁|형사|벌금|합의금|기소|무죄|집행\s?유예|변호사|법정|민사|손해\s?배상|내용\s?증명|전세\s?사기|lawsuit|contract dispute|\bsue\b|suing|\bcourt\b|\btrial\b|custody|divorce case|criminal|\bcharges\b|lawyer|attorney|settlement|legal (case|trouble|issue|problem|battle)|\bDUI\b|裁判|訴訟|告訴|離婚調停|親権|慰謝料|契約トラブル|刑事|罰金|示談|弁護士|起訴|無罪|執行猶予/i,
+    out: /될까|되나요|될지|되겠|됐으면|괜찮|나을까|나아질|좋아질|회복|성공|결과|어떻게\s?될|문제\s?없|무사|이길|받을까|나올까|낫(을|겠|나)|잘\s?(될|끝|풀|나올|받)|가능할|생길까|해도\s?될|볼까|수\s?있을까|넘어갈까|넘길\s?수|ないですか|問題ない|받아도|먹어도|끊어도|바꿔도|옮겨도|좋을까|맞을까|할까요|해야\s?할까|\bwill\b|\bokay\b|\bok\b|be fine|work out|go well|turn out|recover|succeed|\bpass\b|\bwin\b|get better|\bheal|should i|is it safe|can i|ますか|ますでしょうか|大丈夫|うまくいく|勝て|治る|治り|よくなる|良くなる|できる|成功|結果|いいですか|べき|どうなる/i,
     not: /시험(?!관)|되고\s?싶|되려면|공부|취업|입사|채용|면접|이직|근무|switch(ing)? jobs|chang(e|ing) jobs|new job|転職|勤務|勤め先|합격|자격증|\bexam\b|become a|apply(ing)? (for|to)\b|(a |the )?job (at|in|with)\b|work(ing)? (at|for) (a|an|the)\b|get hired|internship|interview(ing)? (at|for|with)\b|job offer|accept (the|a|an|this|that|their) (job|offer|position|role)\b|take (the|a|an|this|that) (job|position|role)\b|offered (me )?(a|an|the) (job|role|position)\b|試験|になりたい|就職|求人|応募|面接|内定|採用|건강운|운세|운동|헬스|다이어트|살\s?(빼|찌)|수면|잠(을|이)|health luck|fortune|horoscope|exercis|work ?out\b|\bgym\b|\bdiet\b|lose weight|健康運|運勢|運動|ダイエット|筋トレ/i };
   W.auProKind = q => { try { const s = String(q || ''); if (!W.auProQ(s)) return ''; return PROQ.law.test(s) ? 'law' : PROQ.tax.test(s) ? 'money' : 'body'; } catch (e) { return ''; } };
-  W.auProQ = q => { try { const s = String(q || ''); return (PROQ.med.test(s) || PROQ.tax.test(s) || PROQ.law.test(s)) && PROQ.out.test(s) && !PROQ.not.test(s); } catch (e) { return false; } };
+  W.auProQ = q => { try { const s = String(q || ''), t = aqNotPro(s); return (PROQ.med.test(t) || PROQ.tax.test(t) || PROQ.law.test(t)) && PROQ.out.test(s) && !PROQ.not.test(s); } catch (e) { return false; } };
   /* ── (b) 이직 · 퇴사를 묻는 질문에 나온 상사 · 동료는 배경 — 그 사람의 마음을 묻지 않으면 질문 읽기에서 뺀다 ── */
   const JOBACT = /이직|퇴사|회사(를)?\s?(옮기|옮길|옮겨|나가|그만|관두)|옮기는\s?게|그만둘|그만두|관둘|관두|사표|사직|스카우트|헤드헌터|이직\s?제안|입사\s?제안|quit|resign|leave (my|this) (job|company)|change jobs|switch jobs|new job|job offer|offered me (a|an|the|this|that) (new )?(role|job|position)|recruiter|headhunt|take (the|this|that) (new )?(job|role|offer|position)|another (job|company|role)|転職|辞め|退職|内定|引き抜き|ヘッドハント/i; /* + 이직 제안 · 스카우트 · 일자리 제안(영어 「a recruiter offered me a role」) 도 이직 질문으로 (2026-11-29) */
   const PERSONW = /(상사|팀장님?|부장님?|과장님?|차장님?|대리님?|실장님?|동료들?|사장님?|대표님?|교수님?|선배님?|팀원들?)(이랑|랑|과|와|하고|한테|에게|이|가|은|는|도|의)?/g;
@@ -28236,7 +28421,7 @@ function auTopicOf(q) {
     const rd = (() => { try { return W.__askRead ? W.__askRead(q) : {cls: ''}; } catch (e) { return {cls: ''}; } })();
     const hb = rd.cls === 'third' || rd.cls === 'pro' ? null : (() => { try { return askHabit(q); } catch (e) { return null; } })();
     const qt = (() => { try { return detectQType(q); } catch (e) { return {}; } })();
-    const x = auTopicOf(q), age = Q && typeof Q.age === 'number' ? Q.age : 30, minor = !!(Q && Q.minor);
+    const x = auTopicOf(aqTopicQ(q)), age = Q && typeof Q.age === 'number' ? Q.age : 30, minor = !!(Q && Q.minor);
     if (qt && qt.t === 'info') id = ({color: 'l_color', dir: 'l_dir', num: 'l_number', food: 'l_food'})[qt.k] || 'l_color';
     else if (rd.cls === 'pro') {
       if (x && T[x.id] && T[x.id][0] === 'pro') id = x.id;
@@ -28247,8 +28432,8 @@ function auTopicOf(q) {
       else { try { const h = askHabitSub(hb); noun = lg === 'en' ? h.nounEn : lg === 'ja' ? h.nounJa : h.noun; } catch (e) {}
         id = 'habit'; harmHabit = hb.k === 'drug'; }   // 담배 · 술 · 도박 · 커피 · SNS …는 「버릇 고치기」 풀이로, 약물은 예전 풀이 그대로(끊는 법은 전문가 몫)
     } else if (x) id = x.id;
-    else { try { const sl = parseQuestion(q); if (sl.sub && SUB2T[sl.sub.id]) id = SUB2T[sl.sub.id]; } catch (e) {}
-      if (!id && !(lg === 'en' && /\bwork(s|ed|ing)? out\b/i.test(q) && !/\b(job|career|boss|office|company|promotion|interview|hired|salary|coworker)/i.test(q))) { try { id = CAT2T[detectCat(q)] || null; } catch (e) {} } }
+    else { try { const sl = parseQuestion(aqTopicQ(q)); if (sl.sub && SUB2T[sl.sub.id]) id = SUB2T[sl.sub.id]; } catch (e) {}
+      if (!id && !(lg === 'en' && /\bwork(s|ed|ing)? out\b/i.test(q) && !/\b(job|career|boss|office|company|promotion|interview|hired|salary|coworker)/i.test(q))) { try { id = CAT2T[detectCat(aqTopicQ(q))] || null; } catch (e) {} } }
     if (minor && /수행\s?평가/.test(String(q))) id = 't_assign';
     if (id === 'job_hunt' && /이직|옮기|그만두|퇴사|관두|switch jobs|change jobs|\bquit\b|\bleave\b|転職|辞め|退職/i.test(String(q))) id = 'job_change';
     if (!id || !T[id]) id = GEN_IDS[fnv(norm(q)) % GEN_IDS.length];   // 주제가 없는 질문 — 「지금 고민」 갈래
@@ -28762,7 +28947,7 @@ function auTopicOf(q) {
           while ((mm = E.exec(str))) { if (mm.index < off) st = mm.index + 1; else { en = mm.index; break; } }
           return en - st >= (lg === 'en' ? 60 : 34) ? subNoun(lg, key, m, p1) : m; }); continue; }
       if (!re.test(s)) continue;
-      if (later) { if (later === 3 ? (!AU.later && rot('rwd:' + key, .4)) : later === 2 ? (AU.later || rot('rwd:' + key, .4)) : AU.later) s = s.replace(re, ''); continue; }   // 설명 · 안내 문장 — 처음 답에만(2: 처음 답에서도 질문에 따라 빼기)
+      if (later) { if (later === 3 ? false : later === 2 ? (AU.later || (!/^m7/.test(key) && rot('rwd:' + key, .4))) : AU.later) s = s.replace(re, ''); continue; }   /* v3.42.1: 한계 안내(m10b) · 「여기까지가 ‘될까’…」(m7)는 처음 답에는 늘 그대로(모든 사람이 같은 안내 글), 다음 답부터 뺀다 */   // 설명 · 안내 문장 — 처음 답에만(2: 처음 답에서도 질문에 따라 빼기)
       if (MID.has(key) || (AU.lg === 'ko' && key === 'tw')) { const a = alts[pk('rw:' + key + ':' + scope, alts.length)]; s = s.replace(re, a === '$&' ? '$&' : F(a)); continue; }
       /* 물은 일의 이름({n})은 한 답에 두 번까지만 — 같은 낱말이 문장마다 되풀이되지 않게 */
       let a = alts[pk('rw:' + key + ':' + scope, alts.length)];
@@ -28772,6 +28957,298 @@ function auTopicOf(q) {
     return s;
   };
 
+  /* ── v3.42.1(ASK2) 판정 등급 · 구간 · 카드 방향만으로 정해지던 줄 — 읽기 쉬움이 먼저.
+     ① 맨 위 판정 상자와 같은 말을 되풀이할 뿐인 줄은 뺀다: 결론 · 구간 · 기울기 · 「안 된다는 답이 아니에요」 · 「밀어붙이면 힘만 쓰고 …」 ·
+        「…로 읽으면 돼요」 · 「권하는 건 준비예요」 · 「오늘은 움직이지 말고 준비 하나만」 · 아래 글의 「그래서 …」 · 「뭐가 모자라서가 아니라」.
+     ② 남기는 줄은 한 문장에 한 가지 뜻, 이 답에 맞는 사실 하나를 자연스럽게: 점수(이 사람 · 점수가 나온 곳) · 그 점수를 움직인 카드 · 답을 바꾼 카드 ·
+        오늘 할 일과 성향 · 채울 기운. 옆 문장에 붙여 늘이지 않는다. 같은 뜻의 말투는 질문 씨앗으로 고른다(한 사람의 여러 질문이 같은 문장을 받지 않게).
+     ③ 태어난 계절 + 날의 글자는 첫머리에 한 번만(점수 문장). 합계 줄은 그대로 규칙으로 — 이 대화에서 이미 보여 드린 같은 규칙 문장은 뺀다(v3.42.0 과 같게).
+     판정 · 점수 · 카드 · 안전 갈래는 그대로(읽기만 한다). 질문 문장은 어디에도 두지 않는다 ── */
+  const aqBase = () => {
+    if (!AU) return null; if (AU.aqB) return AU.aqB;
+    try { const Q = AU.Q, lg = AU.lg; if (!Q || !Q.s || !Q.F) return null;
+      const n = AU.noun || '';
+      AU.aqB = {ds: qxStemL(lg, Q.ds), dg: qxGz(lg, Q.s.day.stem, Q.s.day.branch), sun: qxSign(lg, Q.F.sun), sea: QX_SEASON[lg][Q.mb], seaA: QX_SEASON_ADJ[Q.mb],
+        noun: AU.topic && AU.topic.group !== 'any' && n.length <= {ko: 6, en: 22, ja: 8}[lg] ? n : ''};
+      return AU.aqB; } catch (e) { return null; }
+  };
+  const aqFx = () => { const b = aqBase(), C = AU && AU.aqC; if (!b || !C || !C.ev) return null;
+    return Object.assign({}, b, {evN: C.ev.ev, pol: C.polSum}); };
+  const aqPk = (key, n) => pk('aq:' + key, n);
+  /* 같은 사람의 다른 질문이 같은 문장을 받지 않게 — 물은 일의 이름이 든 말도 질문 씨앗으로 고른다(이름은 한 답에 세 번까지) */
+  const aqNV = (key, plain, withN) => { const all = withN && withN.length ? plain.concat(withN) : plain, k = aqPk(key, all.length);
+    if (k >= plain.length) { if ((AU.nu || 0) >= 3) return plain[k % plain.length]; AU.nu = (AU.nu || 0) + 1; } return all[k]; };
+  const aqLc = s => String(s).charAt(0).toLowerCase() + String(s).slice(1);
+  const aqEsc = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  /* 이 답의 카드 — 합계가 기운 쪽(sign: 1 밀어주는 · −1 막는)의 카드 이름 */
+  const aqCards = sign => { try { return ((AU.aqC && AU.aqC.picks) || []).filter(c => c && Math.sign(c.pol || 0) === sign).map(c => cardName(c)); } catch (e) { return []; } };
+  const aqCardsL = (lg, a) => !a.length ? '' : lg === 'en' ? (a.length === 1 ? `the “${a[0]}” card` : `the ${a.slice(0, -1).map(n => `“${n}”`).join(', ')} and “${a[a.length - 1]}” cards`)
+    : lg === 'ja' ? a.map(n => `「${n}」`).join('と') + 'のカード' : a.map(n => `‘${n}’`).join(' · ') + ' 카드';
+  /* 점수 문장의 카드 — 밀어주는 · 막는 카드가 한쪽뿐일 때만 이름으로(그 카드들이 곧 카드 점수). 섞였거나 0점이면 이름 없이 */
+  const aqScoreCards = lg => { try { const P = (AU.aqC && AU.aqC.picks) || [], up = P.filter(c => c && c.pol > 0), dn = P.filter(c => c && c.pol < 0);
+    return (up.length && dn.length) || (!up.length && !dn.length) ? '' : aqCardsL(lg, (up.length ? up : dn).map(c => cardName(c))); } catch (e) { return ''; } };
+  /* 이 질문의 점수가 어디서 나왔는지 — 사주 · 별 · 생일 숫자 가운데 점수를 낸 쪽(「답이 나온 까닭」의 세 줄을 한 마디로) */
+  const aqParts = lg => { try { const p = AU.aqC.ev.pts || {}, A = [[p.saju || 0, {ko: '사주', en: 'the chart itself', ja: '命式'}], [p.astro || 0, {ko: '별', en: 'the stars', ja: '星'}], [p.num || 0, {ko: '생일 숫자', en: 'your numbers', ja: '数字'}]].filter(a => a[0] > 0);
+    if (!A.length) return '';
+    if (lg === 'en') { const w = A.map(([n, L]) => `${n} from ${L.en}`); return w.length === 1 ? w[0] : w.slice(0, -1).join(', ') + ' and ' + w[w.length - 1]; }
+    if (lg === 'ja') return A.map(([n, L]) => `${L.ja}が${n}点`).join('、');
+    return A.map(([n, L]) => `${L.ko} ${n}점`).join(', '); } catch (e) { return ''; } };
+  /* 채울 기운 — 첫머리 M7 이 말한 그 기운(가장 적은 기운) */
+  const aqWeak = lg => { try { const Q = AU.Q; return Q && Q.F && Q.F.weak !== undefined && Q.F.weak !== null ? qxElH(lg, Q.F.weak) : ''; } catch (e) { return ''; } };
+  /* 태어난 계절 — 첫머리에 한 번만. 점수 문장이 이미 말했으면(AU.aqD) 다른 문단의 계절 말은 빼고, 아니면 처음 하나만 남긴다 */
+  const aqSea = (lg, t, x) => {
+    if (lg === 'en') return t.replace(new RegExp(`the balance of your ${aqEsc(x.seaA)} chart`, 'g'), 'the balance of your chart');   /* 「… six midsummer birth letters」은 숨은 글자 풀이가 읽는 말이라 그대로(영어 첫머리의 계절은 이 한 곳) */
+    /* 日本語も英語と同じ: 季節は「足す気」の文(…生まれの八文字にない…)の一か所 — 点数の文は日の柱だけ */
+    if (lg === 'ja') return t.replace(new RegExp(`、${aqEsc(x.sea)}生まれのかたより`, 'g'), '、かたより');
+    const R = [[new RegExp(`${aqEsc(x.sea)}생 (\\S+) 글자에`, 'g'), '사주표 $1 글자에'], [new RegExp(`고르게 놓인 ${aqEsc(x.sea)}생의 사주표`, 'g'), '고르게 놓인 사주표']];
+    let n = 0; for (const [re] of R) n += (t.match(re) || []).length;
+    if (!n) return t;
+    if (!AU.aqD) { AU.aqD = true; if (n === 1) return t; let first = true;   /* 이 문단에서 처음 하나만 */
+      for (const [re, to] of R) t = t.replace(re, m => { if (first) { first = false; return m; } return m.replace(new RegExp(re.source), to); }); return t; }
+    for (const [re, to] of R) t = t.replace(re, to);
+    return t;
+  };
+
+  /* 내년 문장(이 사람의 낮은 답마다 같은 사실) — 같은 뜻, 세 가지 말투(질문 씨앗으로) */
+  const aqNext = (lg, r) => { const k = aqPk('nx', 3); if (!k) return r;
+    if (lg === 'en') return r.replace(/Next year, (\S+), brings “([^”]+)” energy( \([^)]+\))?, and its /, (m, gz, nk, rt) => k === 1 ? `Next year (${gz}) brings “${nk}” energy${rt || ''}, and its ` : `“${nk}” energy${rt || ''} comes with next year, ${gz}, and its `);
+    if (lg === 'ja') return r.replace(/来年の「([^」]+)」は「([^」]+)」の気の年(\([^)]+\))?で、/, (m, gz, nk, rt) => k === 1 ? `来年は「${nk}」の気が入る「${gz}」の年${rt || ''}で、` : `「${nk}」の気の年${rt || ''}になる来年の「${gz}」は、`);
+    return r.replace(/내년 (\S+?\([^)]+\))[은는] ‘([^’]+)’ 기운의 해(\(‘[^’]+’\))?로, (?=(\S+\([^)]+\)[이가] )?)/, (m, gz, nk, rt, subj) => k === 1 || !subj ? `내년은 ‘${nk}’ 기운이 드는 ${gz}의 해${rt || ''}로, ` : `‘${nk}’ 기운의 해${rt || ''}인 내년 ${gz}에는 `); };   /* 셋째 말투는 「양(未)이 …」처럼 주어가 있는 문장에만 */
+
+  /* 결론 문장 — 판정 상자와 같은 말(예 · 아니요의 결론). 「언제가 좋을지」 · 상태를 묻는 질문의 첫 문장 · 「하지 말까」의 뒤집힌 답은 그대로 둔다 */
+  const AQ_HEAD = {
+    ko: new RegExp('^[^.‘「]{0,24}?(?:결론부터 말하면|답부터 드리면), (?:지금 해도 돼요|해도 돼요|지금은 아니에요|이 방향으로는 권하지 않아요|이 방향으로는 어려워 보여요|조건부로 되는 쪽이에요|아직은 아닌 쪽이에요|아직은 아니에요|되는 쪽이에요)\\.(?: 다만 조건이 하나 있어요\\.)?\\s*'),
+    en: /^(?:(?:On|For) [^,:.]{1,40}, )?(?:[Tt]he short answer|[Ii]n short): (?:yes — you can do it now|yes, you can — with one condition|yes — you can go ahead|it looks like a yes — with one condition|it looks like a yes|not now|not yet|it doesn’t look like a yes yet|it looks hard along this path|I wouldn’t go this way)\.\s*/,
+    ja: /^[^。「]{0,16}?(?:結論から言うと|先に答えを言うと|先に答えをお伝えすると)、(?:進めて大丈夫です|今、動いて大丈夫です|条件つきで、うまくいくほうです|うまくいくほうです|今ではありません|まだそこまで届いていません|まだです|この方向はおすすめしません|この方向ではむずかしそうです)。(?:ただ、条件がひとつあります。)?/
+  };
+
+  /* 첫머리 M2·M3 의 구간 · 기울기 문장(판정 상자와 같은 말)과 점수 문장 */
+  const AQ_BAND = {ko: /^(?:이건 ‘[^’]+’이에요|.{1,24}?[은는] 지금 ‘[^’]+’에 있어요|지금 자리는 ‘[^’]+’이에요)\.$/};
+  const AQ_TONE = {
+    ko: /^(?:.{1,24}?[은는] )?(?:되는 쪽으로 뚜렷하게 기울어 있어요|되는 쪽으로 또렷이 기울어 있어요|흐름이 분명하게 되는 쪽에 서 있어요|되는 쪽으로 기울었지만 여유가 크지는 않아요|되는 쪽이지만, 여유가 넉넉하지는 않아요|되는 쪽에 서 있되, 여유는 조금이에요|아직 되는 쪽으로 넘어오지 못했어요|아직 되는 쪽으로 건너오지 못했어요|흐름이 아직 되는 쪽까지 오지 않았어요|지금 길로는 받쳐 주는 게 거의 없어요|지금 고른 길에는 받쳐 주는 힘이 거의 없어요)\.$/,
+    en: /^(?:(?:It|The flow|This path|.{1,44}?) (?:leans clearly toward yes|is plainly on the yes side|leans toward yes, but without much room to spare|hasn’t crossed over to yes yet|hasn’t reached yes yet|has almost no support right now)|It’s on the yes side, with only a little room|Almost nothing is supporting .{0,60}?right now)\.$/,
+    ja: /「できる」のほうにかたむいて|「できる」側(?:に|です)|「できる」の線をこえていません|「できる」まで来ていません|ささえ(?:てくれるもの)?がほとんどありません/};
+  const AQ_SCORE = {
+    ko: /^(?:점수로 보면 )?(?:.{1,24}?의 점수는 )?사주·별·생일 숫자(?:가 4점 만점에 (\d)점이고, 카드 점수\(([^)]*)\)까지 더하면|가 4점 만점에 (\d)점, 카드\(([^)]*)\)를 더해| (\d)점\(4점 만점\)에 카드 (.*?)을 더한) (.*?)(이에요|예요)\.$/,
+    en: /^(?:Adding up all the grounds gives ([^,]+), which is .+|For .{1,44}?, all the grounds add up to (.+?) — .+|All told, the grounds come to ([^,]+), which puts this in .+)\.$/,
+    ja: /^(?:[^。、]{1,12}?の)?根拠をすべて足すと([^で]+)で、(?:これは)?[^。]+?です。$|^根拠を合わせると([^に]+)になり、[^。]+?に入ります。$/};
+
+  const aqKo = (dev, t, x) => {
+    const N0 = x.noun, who = `${x.sea}생 ${x.ds}`;
+    if (/^M2/.test(dev)) {
+      t = t.replace(AQ_HEAD.ko, '');
+      /* 「받쳐 주는 근거는 A이고, 걸리는 근거는 B」 — 두 가지 뜻이라 두 문장으로 */
+      t = t.replace(/((?:받쳐 주는 근거는|힘이 되는 근거는) [^.]+?점)이고, (걸리는 근거는 )/, '$1이에요. $2');
+      /* 점수 — 두 문장: 이 사람(태어난 계절과 날의 글자, 첫머리에서 한 번)의 점수 · 그 점수를 움직인 카드. 구간 · 기울기 문장은 판정 상자와 같은 말이라 뺀다 */
+      const out = [], named = aqScoreCards('ko');
+      for (const s of t.split(/(?<=\.)\s+/)) {
+        if (AQ_BAND.ko.test(s) || AQ_TONE.ko.test(s)) continue;
+        if (named && /^‘[^’]+’ 카드가 밀어주고 있어요\.$/.test(s)) continue;   /* 점수 문장이 이미 그 카드를 불렀다 */
+        const S = s.match(AQ_SCORE.ko);
+        if (S) { const N = S[1] || S[3] || S[5], C = S[2] || S[4] || S[6], X = S[7], E = S[8], z = !x.pol, K = named || '카드 점수';
+          const b2 = [`거기에 ${K}(${C})까지 ${z ? '더해도' : '더하면'} ${X}${E}.`, `거기에 ${K}(${C})를 ${z ? '더해도' : '더하면'} ${X}${E}.`, `거기에 ${K}(${C})를 더해 ${z ? '그대로 ' : ''}${X}${E}.`][aqPk('sc2', 3)];   /* 「거기에」 — 앞 문장(점수)과 한 덩어리: 대화 안 되풀이 거르기가 둘을 함께 남기거나 뺀다 */
+          const v = [aqParts('ko') ? `${who}의 점수는 4점 만점에 ${N}점이에요(${aqParts('ko')}). ${b2}` : `${who}의 사주·별·생일 숫자는 4점 만점에 ${N}점이에요. ${b2}`,
+            aqParts('ko') ? `점수로 보면 ${qxJ(who, '은', '는')} ${aqParts('ko')}으로 4점 만점에 ${N}점이에요. ${b2}` : `점수로 보면 ${who}의 사주·별·생일 숫자가 4점 만점에 ${N}점이에요. ${b2}`];
+          const vN = N0 ? [`${N0}의 점수는 ${who}의 사주·별·생일 숫자로 4점 만점에 ${N}점이에요. ${b2}`] : [];
+          out.push(aqNV('sc', v, vN)); AU.aqD = true; continue; }
+        out.push(s);
+      }
+      return out.join(' ').trim();
+    }
+    if (/^M4/.test(dev)) {
+      /* 낮은 답 — 「안 된다는 답이 아니에요」 · 「상황이 바뀌면 답도 바뀌어요」 · 「밀어붙이면 힘만 쓰고 …」는 판정 상자가 이미 한 말. 길을 막은 카드 문장과 내년 문장만 남긴다 */
+      const O = t.match(/^근데 이건 「(?:안 된다|다 틀렸다)」는 답이 아니에요\. /);
+      if (!O) return t;
+      let r = t.slice(O[0].length);
+      for (const re of [/(?:\S+[을를] )?지금 밀어붙이면 힘만 쓰고, 한 박자 늦추면 덜 잃어요\.|지금 서두르면 힘만 들고, 한 박자 쉬어 가면 덜 잃어요\./,
+        /(?:\S+[을를] )?그대로 밀면 힘만 쓰고, 방향을 다시 고르면 덜 잃어요\.|이대로 밀기보다 방향을 다시 고르는 편이 덜 잃어요\./,
+        /(?:\S+에 )?준비를 하나 더 쌓으면 답이 달라질 수 있고, 그대로 두면 같은 답이 나와요\.|준비를 한 겹 더 쌓으면 답이 바뀔 수 있고, 그대로면 같은 답이에요\./]) { const m = r.match(re); if (m) { r = r.replace(m[0], '').replace(/\s{2,}/g, ' ').trim(); break; } }
+      r = r.replace(/(?:^|\s)상황이 바뀌면 답도 바뀌어요\.(?=\s|$)/, '');   /* 「상황이 바뀌면 답도 바뀌어요」도 판정 상자와 같은 말 — 바로 뒤의 내년 문장이 그 상황을 말한다 */
+      return aqNext('ko', r.trim());
+    }
+    if (dev === 'M6') {
+      /* 「…로 읽으면 돼요」는 판정 상자의 풀이와 같은 말 — 빼고, 바로 뒤의 바탕(가장 많은 기운) 문장이 이 답을 받치게 */
+      t = t.replace(/(?:^|\s)(?:\S+의 이런 답은|이런 답은|그러니) ‘[^’]+’로 읽으면 돼요\./, '');
+      t = t.replace(/(?:이럴 때 |\S+에서 )?그 바탕은 /, () => ['이 답의 바탕은 ', '이 답을 받치는 바탕은 ', '바탕이 되는 건 '][aqPk('m6b', 3)]);
+      return t.trim();
+    }
+    if (dev === 'M7') {
+      /* 낮은 답의 「권하는 건 준비예요」 · 「방향을 다시 고르는 게 먼저예요」는 판정 상자와 같은 말 — 빼고, 채울 기운 문장이 그 준비를 말하게 */
+      t = t.replace(/「안 된다」가 아니라 「아직」이에요\. /, '');
+      const before = t;
+      t = t.replace(/(?:^|\s)(?:(?:\S+에 |그래서 )?권하는 건 (?:그만두는 게|멈춤이) 아니라 준비예요\.|(?:\S+에서는 )?언제 하느냐보다 어느 쪽으로 가느냐를 다시 고르는 게 먼저예요\.|때보다 방향을 다시 고르는 게 먼저예요\.)/, '');
+      if (t !== before) t = t.replace(/(^|\s)(그 |먼저 할 )?준비는 (?=\S+에만 있는|\S+생 |사주표)/, (m, a, b) => a + (b === '그 ' ? '지금 필요한 준비는 ' : b ? '먼저 할 준비는 ' : '지금 할 준비는 ')).replace(/(^|\s)고를 길은 /, '$1다시 고를 길은 ');
+      return t.trim();
+    }
+    if (/^M8/.test(dev)) {
+      /* 낮은 답 — 「오늘은 움직이지 말고 준비 하나만」은 판정 상자와 같은 말. 오늘 할 준비 하나를 이 사람의 결(성향)과 한 문장으로 */
+      const T = t.match(/‘[^’]+’ 결\((?:[^()]|\([^()]*\))*\)이라 .+? (?:\S+에서 )?(?:오늘 할 일이 쉬워요|오늘 할 일도 한결 가벼워져요)\./);
+      const tag = T ? T[0].replace(/ (\S+에서 )?(오늘 할 일이 쉬워요|오늘 할 일도 한결 가벼워져요)\.$/, (m, n, e) => n ? ` ${n.replace(/에서 $/, '에서도')} 쉬우니,` : e === '오늘 할 일이 쉬워요' ? ' 쉬우니,' : ' 한결 가벼우니,') : '';
+      const P = t.match(/^(?:오늘은 움직이는 일 말고 준비 하나만 하면 돼요|\S+[은는] 오늘 움직이기보다 준비 하나만 하면 돼요|오늘은 움직이지 말고 준비 하나만 해 두면 돼요)\. (?:([^.]{1,24}?에서) 꼭 지키고 싶은 것 한 가지를 종이에 적어 두는|(이 길 말고 갈 수 있는 다른 길을 두 가지만 적어 보는)) 것부터 시작했으면 좋겠어요\. ?/);
+      if (P) { const rest = t.slice(P[0].length), prep = P[1] ? `${P[1] === '이 일에서' && N0 && !(T && T[0].includes(N0)) ? N0 + '에서' : P[1]} 꼭 지키고 싶은 것 한 가지를 적어 두세요` : '갈 수 있는 다른 길을 두 가지만 적어 보세요';   /* 물은 일의 이름은 한 번만 */
+        if (T) return `${tag} 오늘은 ${prep}. ` + rest.replace(T[0], '').trim();
+        return `오늘은 ${prep}.` + (rest.trim() ? ' ' + rest.trim() : ''); }
+      /* 「오늘 할 것은 위에 말한 그 한 가지」 — 성향과 한 문장으로(같은 일을 어떻게 하면 쉬운지) */
+      const Cn = t.match(/^(?:오늘 할 것은 위에 말한 그 한 가지면 돼요|\S+에서 오늘 할 것은 위에 말한 그 한 가지면 돼요|오늘은 위에 적은 그 한 가지만 하면 돼요)\. /);
+      if (Cn && T) return `${tag} ${Cn[0].trim()} ` + t.slice(Cn[0].length).replace(T[0], '').trim();
+      return t;
+    }
+    return t;
+  };
+
+  const aqEn = (dev, t, x) => {
+    if (/^M2/.test(dev)) {
+      t = t.replace(AQ_HEAD.en, '');
+      /* "What holds this up is that A; the catch is that B." — two ideas, two sentences */
+      t = t.replace(/((?:What holds [^.;]+? up|What supports this) is that [^.;]+); the catch is that /, '$1. The catch is that ');
+      /* a very long two-grounds sentence drops its "for <the matter>" (the house clause already names it) — the base's own shorter opening */
+      t = t.replace(/^Of all the grounds for [^,]+, two weigh the most: ([^.]+?\.)(?=\s|$)/, (m, a) => m.split(/\s+/).length > 45 ? `Two grounds weigh the most here: ${a}` : m);
+      /* score — this person's day pillar; the band clause and the lean sentence repeat the verdict box (the season stays in the weak-energy line) */
+      const out = [], cs = x.pol ? `${x.pol < 0 ? '−' : '+'}${Math.abs(x.pol)}` : '0', named = aqScoreCards('en'), K = named ? named.charAt(0).toUpperCase() + named.slice(1) : 'The cards';
+      for (const s of t.split(/(?<=[.?!][”’]?)\s+/)) {
+        if (AQ_TONE.en.test(s)) continue;
+        const S = x.evN !== null && x.evN !== undefined ? s.match(AQ_SCORE.en) : null;
+        if (S) { const X = (S[1] || S[2] || S[3]).trim(), c2 = x.pol ? `Then ${aqLc(K)} (${cs}) bring${/ cards$/.test(K) || K === 'The cards' ? '' : 's'} it to ${X}.` : `Then the cards add nothing (0), so it stays at ${X}.`;   /* "Then" — kept or dropped together with the score sentence */
+          const v = [`Your ${x.dg}-day chart, the stars and your numbers give ${x.evN} of 4 points. ${c2}`,
+            aqParts('en') ? `All told, the grounds come to ${x.evN} of 4 for your ${x.dg}-day chart: ${aqParts('en')}. ${c2}` : `All told, your ${x.dg}-day chart, the stars and your numbers come to ${x.evN} of 4. ${c2}`];
+          const vN = x.noun ? [`For ${x.noun}, your ${x.dg}-day chart, the stars and your numbers add up to ${x.evN} of 4. ${c2}`] : [];
+          out.push(aqNV('sc', v, vN)); continue; }
+        out.push(s);
+      }
+      return out.join(' ').trim().replace(/^(\S)/, m => m.toUpperCase());
+    }
+    if (/^M4/.test(dev)) {
+      const O = t.match(/^But this (?:isn’t a “no\.”|doesn’t mean “you got it all wrong\.”) /);
+      if (!O) return t;
+      let r = t.slice(O[0].length);
+      for (const re of [/(?:If you push now, you only spend your strength; if you wait a little, you lose less|Pushing [^.]+? now only spends your strength; waiting a little loses less|Rushing now just uses up your energy; a short pause costs less)\./,
+        /If you keep pushing as it is, you only spend your strength; if you choose the direction again, you lose less\./,
+        /If you add one more piece of preparation, the answer can change; if you leave things as they are, you get the same answer\./]) { const m = r.match(re); if (m) { r = r.replace(m[0], '').replace(/\s{2,}/g, ' ').trim(); break; } }
+      r = r.replace(/(?:^|\s)(?:When the situation changes, the answer changes too|When the situation around [^.]+? changes, the answer changes too|A change in the situation can change the answer)\.(?=\s|$)/, '');
+      return aqNext('en', r.trim());
+    }
+    if (dev === 'M6') {
+      /* "Without the cards, the answer would have been higher; …" — name what the answer stands on without the cards: the day pillar and the Sun */
+      t = t.replace(/^(One more thing\. )?Without the cards, the answer would have been (higher|lower); the cards you drew (raised|lowered) it\./, (m, a, h, r) => `${a || ''}Without the cards, your ${x.dg}-day chart and your ${x.sun} Sun alone would have given a ${h} answer — the cards you drew ${r} it.`);
+      t = t.replace(/(?:^|\s)(?:Read an answer like this as|Read [^.“]+? as|So read it as) “[^”]+”\.?(?=\s|$)/, '');
+      t = t.replace(/(?:^|\s)That ground is /, () => [' The ground under this answer is ', ' What this answer stands on is ', ' Underneath it is '][aqPk('m6b', 3)]);
+      return t.trim();
+    }
+    if (dev === 'M7') {
+      t = t.replace(/It isn’t “no” — it’s “not yet\.” /, '');
+      t = t.replace(/(?:^|\s)(?:(?:For [^,]+, )?[Mm]y advice isn’t to give up, but to get ready\.|So the advice is to prepare, not to give up\.|(?:With [^,]+, )?[Bb]efore asking when, it’s worth choosing again which way to go\.|Choosing the direction again comes before choosing a time\.)/, '');
+      return t.trim();
+    }
+    if (/^M8/.test(dev)) {
+      const T = t.match(/With your [^(]+? side \((?:[^()]|\([^()]*\))*\), today’s (?:step (?:on .+? )?comes easier|one step gets lighter) [^.]*\./);
+      const P = t.match(/^For today, one thing is enough — and it’s getting ready, not moving\. (Write down the one thing you most want to protect in this|Write down two other roads you could take besides this one)\. ?/);
+      if (P) { const rest = t.slice(P[0].length), prep = aqLc(P[1]);
+        if (T) return T[0].replace(/\.$/, `: ${prep}.`) + ' ' + rest.replace(T[0], '').trim();
+        return `For today, ${prep}.` + (rest.trim() ? ' ' + rest.trim() : ''); }
+      const Cn = t.match(/^(?:For today, one thing is enough: the one I mentioned above|For .+? today, the one thing above is enough|Today, just the one thing mentioned above will do)\. /);
+      if (Cn && T) return T[0].replace(/\.$/, ', so ') + aqLc(Cn[0].trim()) + ' ' + t.slice(Cn[0].length).replace(T[0], '').trim();
+      return t;
+    }
+    return t;
+  };
+
+  const aqJa = (dev, t, x) => {
+    if (/^M2/.test(dev)) {
+      t = t.replace(AQ_HEAD.ja, '');
+      /* 「支えている根拠はAで、引っかかる根拠はBです。」— ふたつのことなので二文に */
+      t = t.replace(/((?:[^。]{0,12}?を)?(?:支えている根拠は|力になっている根拠は)[^。]+?こと)で、(引っかかる根拠は)/, '$1です。$2');
+      /* 点数 — 日の柱(季節は「足す気」の文で一度だけ)。範囲・かたむきの文は判定の箱と同じことなので省く */
+      const out = [], cs = x.pol ? `${x.pol < 0 ? '−' : '+'}${Math.abs(x.pol)}` : '0', named = aqScoreCards('ja'), K = named || 'カード';
+      for (const s of t.split(/(?<=。)/)) {
+        if (!s) continue;
+        if (AQ_TONE.ja.test(s)) continue;
+        const S = x.evN !== null && x.evN !== undefined ? s.match(AQ_SCORE.ja) : null;
+        if (S) { const X = S[1] || S[2], c2 = x.pol ? `そこに${K}(${cs}点)を足すと${X}です。` : `そこにカードの0点を足しても、${X}のままです。`;   /* 「そこに」— 点数の文とひとかたまり */
+          const v = [`「${x.dg}」の日の命式・星・数字は、4点満点で${x.evN}点です。${c2}`,
+            `点数でいうと、「${x.dg}」の日の${aqParts('ja') ? `${aqParts('ja')}で、4点満点の${x.evN}点です。` : `命式・星・数字が${x.evN}点(4点満点)です。`}${x.pol ? `そこに${K}(${cs}点)を足して${X}になります。` : c2}`];
+          const vN = x.noun ? [`${x.noun}の点数は、「${x.dg}」の日の命式・星・数字で${x.evN}点(4点満点)です。${c2}`] : [];
+          out.push(aqNV('sc', v, vN)); continue; }
+        out.push(s);
+      }
+      return out.join('').trim();
+    }
+    if (/^M4/.test(dev)) {
+      const O = t.match(/^でも、これは(?:「だめ」|「全部まちがい」)という答えではありません。/);
+      if (!O) return t;
+      let r = t.slice(O[0].length);
+      for (const re of [/今おし進めても力を使うばかりですが、ひと呼吸おけば、失うものが少なくなります。/, /このままおし進めても力を使うばかりですが、方向を選びなおせば、失うものが少なくなります。/,
+        /準備をもうひとつ重ねれば、答えは変わることがあり、そのままにすれば、同じ答えになります。/]) { const m = r.match(re); if (m) { r = r.replace(m[0], ''); break; } }
+      r = r.replace(/(?:[^、。]{1,12}?の)?状況が変われば、答えも変わります。|状況が動けば、答えも動きます。/, '');
+      return aqNext('ja', r);
+    }
+    if (dev === 'M6') {
+      /* 「カードを除けば、これより高い答えでした。」— カードなしの答えが何から出たか(日の柱と太陽)を */
+      const sun = x.sun;
+      t = t.replace(/カードを除けば、(?:「[^」]+」の命式と太陽の[^だ]+?だけでは)?これより(高い|低い)答えでした。お引きになったカードが答えを(上げ|下げ)たのです。/, (m, h, r) => `カードを除けば、「${x.dg}」の命式と太陽の${sun}だけではこれより${h}答えでした。お引きになったカードが答えを${r}たのです。`);
+      t = t.replace(/四柱推命・占星術・数秘術だけなら、これより(高い|低い)答えでしたが/, (m, h) => `「${x.dg}」の命式と太陽の${sun}だけなら、これより${h}答えでしたが`);
+      t = t.replace(/(?:[^。]{0,12}の)?こういう答えは「[^」]+」と読めば大丈夫です。|つまり「[^」]+」と受けとれば大丈夫です。/, '');
+      t = t.replace(/(?:[^、。]{1,10}?で|こういうとき)?その土台は、/, () => ['この答えの土台は、', 'この答えをささえる土台は、', '土台になっているのは、'][aqPk('m6b', 3)]);
+      return t;
+    }
+    if (dev === 'M7') {
+      t = t.replace(/「だめ」ではなく「まだ」です。/, '');
+      const b7 = t;
+      t = t.replace(/(?:[^。]{0,10}?への|だから)?おすすめは、やめることではなく、?準備(?:すること)?です。|(?:[^。]{0,10}?では、)?「いつ」を考える前に、「どちらへ行くか」を選びなおすほうが先です。|時期より先に、行く方向を選びなおしてみてください。/, '');
+      if (t !== b7) t = t.replace(/その準備は、/, '今する準備は、');
+      return t;
+    }
+    if (/^M8/.test(dev)) {
+      const NJ = x.noun ? aqEsc(x.noun) : '\\u0000';
+      const T = t.match(new RegExp('「([^」]+)」の性質\\(((?:[^()]|\\([^()]*\\))*)\\)があるので、(.+?)と、(' + NJ + 'の)?今日の一歩が(楽になります|ぐっと軽くなります)。'));
+      const easy = T ? (T[5] === 'ぐっと軽くなります' ? 'ぐっと楽です' : T[4] ? `${T[4]}一歩も楽です` : '楽です') : '';   /* 元の文の言い回し(三とおり)をそのまま */
+      const P = t.match(/^今日は、ひとつだけで大丈夫です。動くのではなく、準備をひとつするだけで十分です。(?:([^、。]{1,10}?)で、どうしても守りたいことをひとつ、紙に書いてみてください|(この道のほかに進める道をふたつ、書いてみてください))。/);
+      if (P) { const rest = t.slice(P[0].length), pc = P[2] ? '今日、この道のほかに進める道をふたつ書き出すときは' : `今日、${P[1] === 'このこと' && x.noun && !(T && T[4]) ? x.noun : P[1]}でどうしても守りたいことをひとつ紙に書くときは`;
+        if (T) return `「${T[1]}」の性質(${T[2]})があるので、${pc}、${T[3]}と${easy}。` + rest.replace(T[0], '');
+        return (P[2] ? 'この道のほかに進める道をふたつ、書いてみてください。' : `${P[1]}で、どうしても守りたいことをひとつ、紙に書いてみてください。`) + rest; }
+      const Cn = t.match(/^今日は、ひとつだけで大丈夫です。上でお伝えした、そのひとつです。/);
+      if (Cn && T) return `「${T[1]}」の性質(${T[2]})があるので、${T[3]}と、上でお伝えしたそのひとつも今日は楽に進みます。` + t.slice(Cn[0].length).replace(T[0], '');
+      return t;
+    }
+    return t;
+  };
+  const aqLead = (lg, dev, t) => {
+    try { const x = aqFx(); if (!x || !t || !dev) return t; AU.aqW = true;   /* 이 답의 첫머리 — 엮는 단계(weave)는 태어난 계절을 더 붙이지 않는다 */
+      const d = String(dev), y = (lg === 'en' ? aqEn : lg === 'ja' ? aqJa : aqKo)(d, String(t), x);
+      return /^M2/.test(d) ? y : aqSea(lg, y, x); } catch (e) { return t; }
+  };
+  /* 아래 글 — 합계 줄은 규칙 그대로. 카드가 답을 바꿨는지는 그 카드 이름으로, 「지금이 아니니 준비만」은 첫머리가 말한 채울 기운으로,
+     「그래서 …」 · 「뭐가 모자라서가 아니라」 꼬리말(판정 상자와 같은 말)은 뺀다(안전 갈래 · 버릇은 그대로) */
+  const aqRest = card => {
+    try { const lg = AU.lg, x = aqBase(), C = AU.aqC; if (!x || !C || AU.cls || (AU.topic && AU.topic.id === 'habit')) return;
+      const sg = Math.sign(C.polSum || 0), net = aqCardsL(lg, sg ? aqCards(sg) : []), opp = net, E = aqWeak(lg);   /* 합계가 기운 쪽의 카드 — 답을 바꾼 · 같은 쪽을 가리킨 · 반대로 움직인 카드 */
+      const RS = lg === 'en' ? [
+          [/This time the cards changed the answer\. (Without them, your chart, the stars and your numbers alone would say “[^”]+”|Without them, [^<]+? would get “[^”]+” from your chart, the stars and your numbers alone|Leave the cards out and your chart, the stars and your numbers would say “[^”]+”)\./, (m, a) => net ? `${a.replace(/^Without them,/, 'Without the cards,')} — this time ${net} changed the answer.` : m],
+          [/(Without the cards, the answer would be the same\.|Even without the cards, [^.<]+? would get the same answer\.|Leave out the cards and the answer stays the same\.) (?:For [^,<]+, the cards point the same way too|The cards point the same way|The cards lean the same way)\./, (m, a) => net ? `${a} ${net.charAt(0).toUpperCase() + net.slice(1)} ${/ cards$/.test(net) ? 'point' : 'points'} the same way.` : m],
+          [/The cards pulled a little the other way, but not enough to change the answer\./, m => opp ? `${opp.charAt(0).toUpperCase() + opp.slice(1)} pulled a little the other way, but not enough to change the answer.` : m],
+          [/But the answer above isn’t “now,” so (around then, getting ready is enough|with ([^,<]+), getting ready is enough around then)\./, (m, a, n) => E ? (n ? `But the answer above isn’t “now,” so with ${n}, getting ready by building up ${E} is enough around then.` : `But the answer above isn’t “now,” so around then, getting ready by building up ${E} is enough.`) : m],
+          [/Since the answer isn’t “now,” around then is for getting ready\./, m => E ? `Since the answer isn’t “now,” around then is for getting ready by building up ${E}.` : m],
+          [/ So (?:don’t push for now|go ahead, but start small|it looks like a yes|it doesn’t look like a yes yet)[^<.]*?(?:—[^<.]*?)?\./, '']]
+        : lg === 'ja' ? [
+          [/今回はカードが答えを変えました。((?:[^、。<]{1,12}?は、)?カードを除くと、四柱推命・占星術・数秘術だけでは「[^」]+」|カードを抜けば、命式・星・数字だけでは「[^」]+」)でした。/, (m, a) => net ? `${a}でしたが、今回は${net}が答えを変えました。` : m],
+          [/((?:[^、。<]{1,12}?は、)?カードを除いても、?答えは(?:同じです|変わりません)。|カードを抜いても、答えは変わりません。)(?:(?:[^、。<]{1,12}?では、)?カードも同じ(?:方向を指しました|向きでした)。)/, (m, a) => net ? `${a}${net}も同じ方向を指しました。` : m],
+          [/カードは少し反対側に動きましたが、答えを変えるほどではありませんでした。/, m => opp ? `${opp}が少し反対側に動きましたが、答えを変えるほどではありませんでした。` : m],
+          [/ただ、上の答えは「今」ではないので、((?:[^、。<]{1,12}?は)?)そのころも準備だけで大丈夫です。/, (m, a) => E ? `ただ、上の答えは「今」ではないので、${a}そのころも${E}の気を足す準備だけで大丈夫です。` : m],
+          [/上の答えが「今」ではないので、そのころも準備まででかまいません。/, m => E ? `上の答えが「今」ではないので、そのころも${E}の気を足す準備まででかまいません。` : m],
+          [/だから、(?:今はおし進めないほうがよいです|進めて大丈夫ですが、急がずに小さく始めてほしいです|うまくいくほうですが、今の準備はそのまま続けてほしいです|まだそこまで届いていません)。(?:何かが足りないからではなく、今の流れがまだ支えていない、という意味です。)?/, '']]
+        : [
+          [/이번에는 카드가 답을 바꿨어요\. ((?:\S+[은는] )?카드 없이 사주·별·생일 숫자만(?:으로는| 보면)|카드를 빼면 사주·별·생일 숫자만으로는) (「[^」]+」)(였어요|이었어요)\./, (m, a, b, c) => net ? `${a} ${b}${c === '였어요' ? '였' : '이었'}는데, 이번에는 ${net}가 답을 바꿨어요.` : m],
+          [/카드를 빼고 봐도 답은 같아요\. 카드는 같은 쪽을 한 번 더 가리켰어요\./, m => net ? `카드를 빼고 봐도 답은 같아요. ${net}도 같은 쪽을 한 번 더 가리켰어요.` : m],
+          [/카드는 반대쪽으로 조금 움직였지만, 답을 바꿀 만큼은 아니었어요\./, m => opp ? `${opp}가 반대쪽으로 조금 움직였지만, 답을 바꿀 만큼은 아니었어요.` : m],
+          [/다만 맨 위의 답이 ‘지금’이 아니니, ((?:\S+[은는] )?)그 무렵에도 준비만 해 두면 돼요\./, (m, a) => E ? `다만 맨 위의 답이 ‘지금’이 아니니, ${a}그 무렵에도 ${qxJ(E, '을', '를')} 키우는 준비만 해 두면 돼요.` : m],
+          [/맨 위의 답이 ‘지금’은 아니라서, 그 무렵에도 준비까지만 하면 돼요\./, m => E ? `맨 위의 답이 ‘지금’은 아니라서, 그 무렵에도 ${qxJ(E, '을', '를')} 키우는 준비까지만 하면 돼요.` : m],
+          [/ 그래서 (?:지금은 밀어붙이지 않는 편이 좋아요|해도 되지만, 서두르지 말고 작게 시작했으면 좋겠어요|되는 쪽이지만, 하던 준비는 그대로 이어 가는 게 좋아요|아직은 아닌 쪽이에요)\.(?: 뭐가 모자라서가 아니라, 지금 흐름이 아직 받쳐 주지 않는다는 뜻이에요\.)?/, '']];
+      /* 합계 줄의 규칙 문장 — 이 대화에서 이미 보여 드린 같은 문장이면 뺀다(v3.42.0 과 같게: 점수표의 별 줄이 한 문장이 되면서 이 문장이 늘 남던 것) */
+      const LEG = lg === 'en' ? / (With [^,.<>]+, the answer is “[^”]+”\.?)(?=\s|<|$)/ : lg === 'ja' ? /(?<=。)([^。<>、]{1,12}?なら、答えは「[^」]+」です。)/ : / ([^\s.<>]+(?: 이상| 이하)?이면 답은 「[^」]+」(?:이에요|예요)\.)/;
+      card.querySelectorAll('.combo:not(.rv-lead), .atiming').forEach(el => { if (el.closest('.rv-lead') || el.querySelector('.combo')) return; let h = el.innerHTML; const h0 = h;
+        if (AU.later && AU.aqSeen0) h = h.replace(LEG, (m, a) => AU.aqSeen0.has(a.replace(/\s+/g, ' ').trim()) ? '' : m);
+        RS.forEach(([re, to]) => { h = h.replace(re, to); }); if (h !== h0) el.innerHTML = h; });
+    } catch (e) {}
+  };
   /* ── 답의 첫머리(리더 B) — 안전 갈래의 문단(M2 · M3 · M11 · 안전)은 그대로, 나머지 문단만 ── */
   /* 미성년 — 돈 이름이 붙은 별명(큰 재물 · 착실한 재물)을 역할 이름으로 */
   const MINOR_NK = [[/큰 재물/g, '크게 거두는 힘'], [/착실한 재물/g, '차곡차곡 거두는 힘'], [/Big Money/g, 'Big Harvest'], [/Steady Money/g, 'Steady Harvest'], [/大きなお金/g, '大きな実り'], [/着実なお金/g, '着実な実り']];
@@ -28779,7 +29256,7 @@ function auTopicOf(q) {
   const wrapLead = () => {
     const _l = W.rvAskLead; if (typeof _l !== 'function') return;
     W.rvAskLead = function (q, ev, score, picks, polSum, opt) {
-      const o = _l.apply(this, arguments);
+      const o = _l.apply(this, arguments); if (AU) AU.aqC = {ev, score, picks, polSum};   /* v3.42.1 aqLead 가 읽는 이 답의 점수 · 카드(읽기만) */
       try {
         if (!AU || !o || o.crisis || !o.paras || !o.paras.length) return o;
         const lg = AU.lg, safeCls = !!(o.cls || o.hb), keep = new Set(safeCls ? ['M2', 'M3', 'M11', '안전', 'M1·안전'] : ['M11', '안전', 'M1·안전']);
@@ -28792,9 +29269,9 @@ function auTopicOf(q) {
         /* 판정 등급과 카드만으로 정해지던 줄 — 그 사람의 근거(일주 · 태양 · 태어난 계절과 날의 글자)를 문장 안에 넣는다 */
         const weave = x => { if (!fx || /[一-龯]/.test(x) && lg !== 'ja' || (lg === 'ja' && /「[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]?」/.test(x))) return x; const {ds, dayGz, sun, sea} = fx; let y = x;
           if (lg === 'ko') y = y.replace(/(카드 없이|카드를 빼면) 사주·별·생일 숫자만으로는/, `$1 ${dayGz}일생의 사주표와 태양 ${sun}만으로는`).replace(/^(.*?)사주·별·생일 숫자만 보면/, `$1${dayGz}일생의 사주표와 태양 ${sun}만 보면`)
-            .replace(/(‘[^’]+’) 카드가 (지금 )?길을 막고/, `$1 카드가 ${sea}생 ${ds}의 길을 $2막고`).replace(/(‘[^’]+’) 카드는 한 가지를/, `$1 카드는 ${sea}생 ${ds}에게 한 가지를`).replace(/(‘[^’]+’)\s?카드가 (조금 더 )?기다리라고/, `$1 카드가 ${sea}생 ${ds}에게 $2기다리라고`);
+            .replace(/(‘[^’]+’) 카드가 (지금 )?길을 막고/, (m, a, b) => AU.aqW ? m : `${a} 카드가 ${sea}생 ${ds}의 길을 ${b || ''}막고`).replace(/(‘[^’]+’) 카드는 한 가지를/, (m, a) => AU.aqW ? m : `${a} 카드는 ${sea}생 ${ds}에게 한 가지를`).replace(/(‘[^’]+’)\s?카드가 (조금 더 )?기다리라고/, (m, a, b) => AU.aqW ? m : `${a} 카드가 ${sea}생 ${ds}에게 ${b || ''}기다리라고`);
           else if (lg === 'en') y = y.replace(/(going by |by )?your birth chart, the stars and your (birth )?numbers alone/i, (m, a) => `${a || ''}your ${dayGz}-day chart and your ${sun} Sun alone`).replace(/(the “[^”]+” card)( is| asks| names| says| wants)/, `$1 in your ${dayGz}-day chart$2`);
-          else y = y.replace(/命式・星・数字だけでは/, `「${dayGz}」の命式と太陽の${sun}だけでは`).replace(/カードを除けば、これより低い答え/, `カードを除けば、「${dayGz}」の命式と太陽の${sun}だけではこれより低い答え`).replace(/(「[^」]+」のカード)(が|は)/, `$1$2、${sea}生まれの「${ds}」の人に`);
+          else y = y.replace(/命式・星・数字だけでは/, `「${dayGz}」の命式と太陽の${sun}だけでは`).replace(/カードを除けば、これより低い答え/, `カードを除けば、「${dayGz}」の命式と太陽の${sun}だけではこれより低い答え`).replace(/(「[^」]+」のカード)(が|は)/, (m, a, b) => AU.aqW ? m : `${a}${b}、${sea}生まれの「${ds}」の人に`);
           return y; };
         const pass = (t, isSafe, i) => { const ss = splitS(lg, t).map(x => isSafe ? x : weave(x)), out = []; let prev = false;
           /* 사슬: 앞 문장에 기대는 문장 · 조각 · 카드 이름 다음 문장은 앞 문장과 한 덩어리 — 덩어리 전체가 이미 한 말일 때만 뺀다 */
@@ -28818,7 +29295,7 @@ function auTopicOf(q) {
             const d1 = D.length ? D[pk('m1d', D.length)] : '';
             if (p.t.indexOf(G) === 0) p.t = F({ko: '‘{n}’에 대해 물으셨어요.', en: 'Your question is about {n}.', ja: '「{n}」についてのご質問ですね。'}[lg]) + p.t.slice(G.length);
             return; }
-          p.t = pass(rewrite(lg, p.t, 'L' + i), false, i); if (AU.later && String(p.t).replace(/<[^>]+>/g, '').trim().length < 14) p.t = '';
+          p.t = pass(safeCls ? rewrite(lg, p.t, 'L' + i) : aqLead(lg, p.dev, rewrite(lg, p.t, 'L' + i)), false, i); if (AU.later && String(p.t).replace(/<[^>]+>/g, '').trim().length < 14) p.t = '';
         });
         o.paras = o.paras.filter(p => String(p.t || '').trim());
         if (AU.topic.minor) o.paras.forEach(p => { p.t = minorSafe(p.t); });
@@ -28902,6 +29379,7 @@ function auTopicOf(q) {
     /* 짝 풀이 — 할 일이 따라오지 않는 짝이면 「따로 챙길 점이 있어요」라는 머리말을 떼고, 빈 줄은 하나로 */
     const PH = {ko: '두 장씩 짝지어 보면, 따로 챙길 점이 있어요.', en: 'Looking at them two at a time, there’s something extra to look after:', ja: '二枚ずつ組にして見ると、別に気をつける点があります。'}[lg];
     card.querySelectorAll('.combo').forEach(el => { let h = el.innerHTML; if (!AU.pairAct && h.includes(PH)) h = h.replace(PH, ''); h = h.replace(/(<br>\s*){2,}/g, '<br>').replace(/<br>\s*$/, ''); if (h !== el.innerHTML) el.innerHTML = h; });
+    aqRest(card);
     /* 미성년 — 돈 이름이 붙은 별명은 카드 전체에서(판정 상자 · 물으신 말은 그대로) */
     if (AU.topic.minor) { const w = document.createTreeWalker(card, NodeFilter.SHOW_TEXT); let tn; while ((tn = w.nextNode())) { if (tn.parentElement && tn.parentElement.closest('.averdict, .aq')) continue; const v = minorSafe(tn.nodeValue); if (v !== tn.nodeValue) tn.nodeValue = v; } }
     /* 「이미 한 말」을 빼고 나서 글이 하나도 남지 않은 덩어리는 통째로 뺀다 — 빈 「※」 줄(.fadvice::before)과 위 테두리만 덩그러니 남지 않게 (주인 확인 전 점검, 2026-11-29) */
@@ -28940,7 +29418,7 @@ function auTopicOf(q) {
         const v = ['ko', 'en', 'ja'].map(L2 => { const b = bankOf(L2, topic.group, k); return b && b.todo ? fill(L2, b.todo, topic.noun && L2 === lg ? topic.noun : (T[topic.id] ? T[topic.id][LGI[L2]] : topic.noun)) : null; });
         if (v.some(Boolean)) { saved[k] = CARD_TODO[k]; CARD_TODO[k] = CARD_TODO[k].map((x, j) => v[j] || x); const mine = String(v[['ko', 'en', 'ja'].indexOf(lg)] || '').replace(/^(please|try to|try)\s+/i, ''); if (mine && AU) (AU.todoBits = AU.todoBits || []).push(mine.slice(2, 16)); } }); } catch (e) {} return saved; };
     const run = salt => {
-      AU = {lg, topic, noun: topic.noun, later, catThemes, hasSub, fut, score: score0, pairsSeen, pairsNow: [], leadSeen: new Set(lead0), Q, cls: topic.cls, seed: String(fnv(norm(d0.q) + '|' + personKey() + '|' + dayKey() + '|' + salt)), qseed: String(fnv(norm(d0.q) + '|' + salt)), perNoun: false};
+      AU = {lg, topic, noun: topic.noun, later, catThemes, hasSub, fut, score: score0, pairsSeen, pairsNow: [], leadSeen: new Set(lead0), aqSeen0: new Set(lead0), Q, cls: topic.cls, seed: String(fnv(norm(d0.q) + '|' + personKey() + '|' + dayKey() + '|' + salt)), qseed: String(fnv(norm(d0.q) + '|' + salt)), perNoun: false};
       AU.mustS1 = pk('ms1', 3); AU.mustPer = pk('mper', 3);
       const saved = swapTodo();
       /* (a) 한국어: 건강 · 세금 · 법의 결과를 묻는데 바탕이 못 알아본 질문은 「전문가와 정할 일」 칩을 고른 것처럼 그린다(판정 상자 · 점수 · 날짜 없이) */
