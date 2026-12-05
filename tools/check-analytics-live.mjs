@@ -12,7 +12,9 @@ const bases = process.argv.slice(2).length ? process.argv.slice(2) : ['https://s
 const pages = bases.flatMap(b => ['', 'en/', 'ja/'].map(p => b.replace(/\/?$/, '/') + p));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 // 집계를 실제로 보내는 요청(막을 것) — GA4 수집, 구글 보조 수집, Vercel 방문 기록
-const HIT = [/google-analytics\.com\/.*collect/i, /analytics\.google\.com\/.*collect/i, /doubleclick\.net/i, /google\.com\/ccm\//i, /\/_vercel\/insights\/(?!script\.js)/i, /\/va\/(?!script)/i];
+// 2026-12-05: 첫 수집 주소가 막히면 Google 태그는 예비 주소 www.google.com/g/collect 로 같은 기록을 다시 보낸다. 이 주소와 잠재고객 기록(ads/ga-audiences),
+// 태그 진단 기록(googletagmanager.com/a)도 막는다 — 그 전에는 예비 주소가 통과해 시험 방문이 통계에 섞일 수 있었다.
+const HIT = [/google-analytics\.com\/.*collect/i, /analytics\.google\.com\/.*collect/i, /google\.[a-z.]+\/g\/collect/i, /google\.[a-z.]+\/ads\/ga-audiences/i, /googletagmanager\.com\/a\?/i, /doubleclick\.net/i, /google\.com\/ccm\//i, /\/_vercel\/insights\/(?!script\.js)/i, /\/va\/(?!script)/i];
 
 const dir = mkdtempSync(join(tmpdir(), 'san-ga-'));
 const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`, '--no-first-run', 'about:blank'], { stdio: 'ignore' });
