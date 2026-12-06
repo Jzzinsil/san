@@ -1,16 +1,46 @@
 #!/bin/bash
-# SAN pre-commit — 방문 집계 코드(GA4 · Vercel Web Analytics)가 빠진 커밋을 막는다. CLAUDE.md 1번 참고.
-# 커밋하려는(스테이지된) 앱 파일마다 아래 다섯 가지가 모두 있어야 한다. 없는 파일(아직 만들지 않은 en/ja)은 건너뛴다.
+# SAN pre-commit — 방문 집계 코드(GA4 · Vercel Web Analytics)가 빠지거나 꺼진 커밋을 막는다. CLAUDE.md 1번 참고.
+# 세 입구 파일(index.html · en/index.html · ja/index.html)마다, 커밋하려는(스테이지된) 내용에서 다음을 본다.
+#   1. 파일이 커밋에 들어 있다(입구 파일을 빼는 커밋은 막는다).
+#   2. 방문 집계 블록(`window.dataLayer = …` 줄부터 그 <script>가 끝나는 곳까지)이 한 번만 있고, 아래에 적어 둔 블록과 한 글자도 다르지 않다.
+#      줄을 지우거나, 주석으로 막거나, 운영 주소 조건을 바꾸거나, 맨 앞에 return 을 넣으면 여기서 걸린다.
+#   3. 그 블록이 </head> 앞에 있다.
+#   4. GA를 끄는 표시(ga-disable-…)가 파일 어디에도 없다.
+#   5. 블록 바로 윗줄이 `<script>` 그대로이고(종류를 바꾸거나 위에 다른 줄을 끼우면 걸린다), 블록이 HTML 주석 안에 있지 않다.
+# 블록을 바꿔야 할 이유가 있으면 먼저 주인에게 묻고, 허락을 받은 뒤 이 파일의 블록도 함께 바꾼다. 훅을 끄거나(--no-verify) 우회하지 않는다.
+# (2026-12-06: 예전 훅은 글자 다섯 가지가 파일 어딘가에 있는지만 봐서, 줄을 지워도 설명 주석 때문에 통과했다 — 검수 PRIV F-2)
+IFS= read -r -d '' expected <<'SAN_ANALYTICS_BLOCK'
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+(function () { try { var h = location.hostname; if (location.protocol !== 'https:') return;
+  if (h === 'sanissan.vercel.app' || h === 'jzzinsil.github.io') { var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-L7QPQ5GGL7'; document.head.appendChild(s); }
+  if (/\.vercel\.app$/.test(h)) { var v = document.createElement('script'); v.defer = true; v.src = '/_vercel/insights/script.js'; document.head.appendChild(v); }
+} catch (e) {} })();
+gtag('js', new Date());
+/* 페이지 주소는 정리해서 넘긴다(lang · 정해 둔 utm_source만, # 없이) — 꼬리표는 읽은 뒤 주소창에서 지우므로 GA가 늦게 떠도 처음 값을 읽게 */
+gtag('config', 'G-L7QPQ5GGL7', {page_location: window.sanPageLoc ? window.sanPageLoc() : location.href.split(/[?#]/)[0]});
+SAN_ANALYTICS_BLOCK
+expected="${expected%$'\n'}"   # 맨 끝 줄바꿈 하나를 뗀다(맥의 bash 3.2는 $( ) 안의 heredoc을 읽지 못한다)
 fail=0
 for f in index.html en/index.html ja/index.html; do
-  git cat-file -e ":$f" 2>/dev/null || continue
+  if ! git cat-file -e ":$f" 2>/dev/null; then echo "✋ $f: 입구 파일이 커밋에서 빠졌습니다"; fail=1; continue; fi
   body="$(git show ":$f")"
+  n="$(grep -c '^window\.dataLayer = window\.dataLayer || \[\];$' <<<"$body")"
+  if [ "$n" != 1 ]; then echo "✋ $f: 방문 집계 블록이 ${n}번 있습니다(한 번이어야 합니다)"; fail=1; continue; fi
+  block="$(awk '/^window\.dataLayer = window\.dataLayer \|\| \[\];$/ {on=1} on && /^<\/script>/ {exit} on {print}' <<<"$body")"
+  if [ "$block" != "$expected" ]; then echo "✋ $f: 방문 집계 블록이 바뀌었거나 빠졌습니다"; fail=1; fi
+  a="$(grep -n '^window\.dataLayer = window\.dataLayer || \[\];$' <<<"$body" | head -1 | cut -d: -f1)"; h="$(grep -n '^</head>' <<<"$body" | head -1 | cut -d: -f1)"
+  if [ -z "$h" ] || [ "$a" -ge "$h" ]; then echo "✋ $f: 방문 집계 블록이 </head> 앞에 있지 않습니다"; fail=1; fi
+  if [ "$(sed -n "$((a-1))p" <<<"$body")" != "<script>" ]; then echo "✋ $f: 방문 집계 블록 바로 윗줄이 <script> 가 아닙니다(블록이 실행되지 않습니다)"; fail=1; fi
+  o="$(head -n "$((a-1))" <<<"$body" | grep -o '<!--' | wc -l | tr -d ' ')"; c="$(head -n "$((a-1))" <<<"$body" | grep -o -- '-->' | wc -l | tr -d ' ')"
+  if [ "$o" != "$c" ]; then echo "✋ $f: 방문 집계 블록이 HTML 주석(<!-- … -->) 안에 있습니다"; fail=1; fi
+  if grep -q 'ga-disable' <<<"$body"; then echo "✋ $f: GA를 끄는 표시(ga-disable)가 있습니다"; fail=1; fi
   for need in "googletagmanager.com/gtag/js?id=G-L7QPQ5GGL7" "gtag('config', 'G-L7QPQ5GGL7'" "/_vercel/insights/script.js" "sanissan.vercel.app" "jzzinsil.github.io"; do
     if ! grep -qF -- "$need" <<<"$body"; then echo "✋ $f: 방문 집계 코드가 빠졌습니다 → $need"; fail=1; fi
   done
 done
 if [ "$fail" != 0 ]; then
-  echo "커밋을 멈췄습니다. 방문 집계 코드(GA4 · Vercel Web Analytics)는 지우면 안 됩니다 — CLAUDE.md 1번을 읽어 주세요."
+  echo "커밋을 멈췄습니다. 방문 집계 코드(GA4 · Vercel Web Analytics)는 지우거나 끄거나 조건을 바꾸면 안 됩니다 — CLAUDE.md 1번을 읽어 주세요."
   exit 1
 fi
 exit 0
