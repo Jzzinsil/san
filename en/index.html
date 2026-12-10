@@ -40,6 +40,8 @@ window.drDoor = (function () {
   /* 맨 위 폴더의 파일(아이콘 · manifest) — 입구 파일이면 맨 위 경로를 붙이고, 한 파일이면 지금처럼 이름만 */
   o.asset = function (name) { return o.file ? o.root + name : name; };
   /* 「SAN은 어떻게 계산하나요」 페이지 — 화면 언어의 것 */
+  /* 「SAN을 만든 이유」 페이지 — 화면 언어의 것 (2026-12-10) */
+  o.why = function (lang) { return o.file ? o.root + sub(lang) + 'why/' + (o.on ? '' : 'index.html') : 'https://jzzinsil.github.io/san/' + sub(lang) + 'why/'; };
   o.how = function (lang) { return o.file ? o.root + sub(lang) + 'how/' + (o.on ? '' : 'index.html') : 'https://jzzinsil.github.io/san/' + sub(lang) + 'how/'; };
   try { if (o.file) { var ic = document.querySelector('link[rel="apple-touch-icon"]'); if (ic) ic.href = o.asset('apple-touch-icon.png'); } } catch (e) {}
   return o;
@@ -2116,8 +2118,9 @@ gtag('config', 'G-L7QPQ5GGL7', {page_location: window.sanPageLoc ? window.sanPag
         <span data-en="Your personal details are never sent to a server. They are saved in this browser only if you turn on “Remember”, and you can delete them any time." data-ja="ご入力の個人情報がサーバーに送られることは一切ありません。「記憶する」をオンにされた場合だけこのブラウザに保存され、いつでも消していただけます。" data-ko="입력하신 개인 정보는 서버로 보내지 않습니다. 「기억하기」를 켜신 경우에만 이 브라우저에 저장되며, 언제든 지우실 수 있습니다.">Your personal details are never sent to a server. They are saved in this browser only if you turn on “Remember”, and you can delete them any time.</span><br>
         <span data-en="This reading is for fun. What you choose always matters more than what the sky says." data-ja="このリーディングは楽しみのためのものです。空の流れよりも、あなたご自身の選択のほうが、いつも大きな力を持っています。" data-ko="이 리딩은 재미로 보시는 것입니다. 하늘의 흐름보다 스스로 내리시는 선택이 언제나 더 큰 힘을 가집니다.">This reading is for fun. What you choose always matters more than what the sky says.</span><br>
         <span data-en="We use Google Analytics to count visits and which tabs and cards are used (no names, birth data or question words are sent)." data-ja="訪問者の数と、どのタブやカードが使われているかを数えるために、Google Analyticsを使っています(お名前・生年月日・ご質問の文章は送りません)。" data-ko="방문 수와 어느 탭 · 카드가 쓰이는지를 세기 위해 Google Analytics를 사용합니다(이름 · 생년월일 · 질문 글은 보내지 않습니다).">We use Google Analytics to count visits and which tabs and cards are used (no names, birth data or question words are sent).</span><br>
-        <span style="letter-spacing:.2em">SAN v3.44.0</span><br>
+        <span style="letter-spacing:.2em">SAN v3.44.1</span><br>
         <span id="drHowRow"><a id="drHow" href="https://jzzinsil.github.io/san/en/how/" target="_blank" rel="noopener" style="display:inline-block;padding:9px 6px;font-size:calc(14px * var(--stB, 1));color:var(--dim);text-decoration:underline" data-en="How SAN calculates" data-ja="SANの計算のしかた" data-ko="SAN은 어떻게 계산하나요">How SAN calculates</a><br></span>
+        <span id="drWhyRow"><a id="drWhy" href="https://jzzinsil.github.io/san/en/why/" target="_blank" rel="noopener" style="display:inline-block;padding:9px 6px;font-size:calc(14px * var(--stB, 1));color:var(--dim);text-decoration:underline" data-en="Why I made SAN" data-ja="SANをつくった理由" data-ko="SAN을 만든 이유">Why I made SAN</a><br></span>
         <a href="#privacy" id="pvFoot" style="display:inline-block;padding:9px 6px;font-size:calc(14px * var(--stB, 1));font-weight:700;color:var(--muted);text-decoration:underline" data-en="Privacy" data-ja="プライバシーと外部送信" data-ko="개인정보 처리방침">Privacy</a><br>
         contact · <a href="mailto:jinsilee1617@gmail.com" style="color:var(--dim);text-decoration:underline">jinsilee1617@gmail.com</a>
       </p>
@@ -21021,7 +21024,8 @@ function applyLang() {
     if (el.dataset.koAria === undefined) el.dataset.koAria = el.getAttribute('aria-label') || '';
     el.setAttribute('aria-label', LANG === 'ja' ? (el.dataset.jaAria !== undefined ? el.dataset.jaAria : el.dataset.enAria) : LANG === 'en' ? el.dataset.enAria : el.dataset.koAria);
   });
-  try { const a = document.getElementById('drHow'); if (a && window.drDoor && drDoor.file) a.href = drDoor.how(LANG); } catch (e) {}   /* DOOR: 설명 페이지 링크도 화면 언어의 것으로 */
+  try { const a = document.getElementById('drHow'); if (a && window.drDoor && drDoor.file) a.href = drDoor.how(LANG); } catch (e) {}
+  try { const w = document.getElementById('drWhy'); if (w && window.drDoor && drDoor.file && drDoor.why) w.href = drDoor.why(LANG); } catch (e) {}   /* DOOR: 설명 페이지 링크도 화면 언어의 것으로 */
   document.querySelectorAll('#langSwitch button').forEach(b => {
     const on = b.dataset.lang === LANG;
     b.classList.toggle('on', on);
