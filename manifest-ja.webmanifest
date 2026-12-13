@@ -5,7 +5,7 @@
   "description": "韓国サジュ(四柱推命)・占星術・数秘術の三つで、生まれつきの性格と今日の運勢を、やさしい言葉でお伝えします。",
   "lang": "ja",
   "dir": "ltr",
-  "start_url": "./?lang=ja&utm_source=homescreen#today",
+  "start_url": "./ja/?utm_source=homescreen#today",
   "scope": "./",
   "display": "standalone",
   "background_color": "#eae3d6",
