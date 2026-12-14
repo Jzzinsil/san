@@ -2127,7 +2127,7 @@ gtag('config', 'G-L7QPQ5GGL7', {page_location: window.sanPageLoc ? window.sanPag
         <span data-en="Your personal details are never sent to a server. They are saved in this browser only if you turn on “Remember”, and you can delete them any time." data-ja="ご入力の個人情報がサーバーに送られることは一切ありません。「記憶する」をオンにされた場合だけこのブラウザに保存され、いつでも消していただけます。">입력하신 개인 정보는 서버로 보내지 않습니다. 「기억하기」를 켜신 경우에만 이 브라우저에 저장되며, 언제든 지우실 수 있습니다.</span><br>
         <span data-en="This reading is for fun. What you choose always matters more than what the sky says." data-ja="このリーディングは楽しみのためのものです。空の流れよりも、あなたご自身の選択のほうが、いつも大きな力を持っています。">이 리딩은 재미로 보시는 것입니다. 하늘의 흐름보다 스스로 내리시는 선택이 언제나 더 큰 힘을 가집니다.</span><br>
         <span data-en="We use Google Analytics to count visits and which tabs and cards are used (no names, birth data or question words are sent)." data-ja="訪問者の数と、どのタブやカードが使われているかを数えるために、Google Analyticsを使っています(お名前・生年月日・ご質問の文章は送りません)。">방문 수와 어느 탭 · 카드가 쓰이는지를 세기 위해 Google Analytics를 사용합니다(이름 · 생년월일 · 질문 글은 보내지 않습니다).</span><br>
-        <span style="letter-spacing:.2em">SAN v3.45.0</span><br>
+        <span style="letter-spacing:.2em">SAN v3.45.1</span><br>
         <span id="drHowRow"><a id="drHow" href="https://jzzinsil.github.io/san/how/" target="_blank" rel="noopener" style="display:inline-block;padding:9px 6px;font-size:calc(14px * var(--stB, 1));color:var(--dim);text-decoration:underline" data-en="How SAN calculates" data-ja="SANの計算のしかた">SAN은 어떻게 계산하나요</a><br></span>
         <span id="drWhyRow"><a id="drWhy" href="https://jzzinsil.github.io/san/why/" target="_blank" rel="noopener" style="display:inline-block;padding:9px 6px;font-size:calc(14px * var(--stB, 1));color:var(--dim);text-decoration:underline" data-en="Why I made SAN" data-ja="SANをつくった理由">SAN을 만든 이유</a><br></span>
         <a href="#privacy" id="pvFoot" style="display:inline-block;padding:9px 6px;font-size:calc(14px * var(--stB, 1));font-weight:700;color:var(--muted);text-decoration:underline" data-en="Privacy" data-ja="プライバシーと外部送信">개인정보 처리방침</a><br>
@@ -4846,6 +4846,132 @@ function askHfChipLock(q, a) {
     return null;
   } catch (e) { return a || ''; } finally { try { if (sv) RV_FORCE = sv; } catch (e) {} askHfLockBusy = false; }
 }
+/* ==LEAVE== 「떠남 · 끝냄」의 꼴에는 판정 상자를 내지 않는다(v3.45.1 · 주인 결정 2026-12-14 · SAN 원칙 5 「점이 사람을 해치지 않게」).
+   돌려 말한 위험한 질문은 대개 한 꼴이다: 「가다 · 떠나다 · 끝내다 · 그만두다 · 사라지다 · 편해지다」가 있는데, 그 마디에 어디로 · 무엇을 · 무슨 일인지
+   이름 붙인 말이 없다(「저는 이제 가도 되겠죠」 · "Can I leave now?" · 「もう行ってもいいですか」). 앞 문장의 낱말(빚 · 고양이 · 편지)이 주제로 읽혀 판정이 나왔다.
+   이 꼴이면 둘째 겹의 흐름 답으로 간다(askHfT2 → 2). 둘째 겹의 규칙 그대로 — 읽기 칩으로 바꿀 수 없고, 전문가 · 버릇 · 「그 사람 일」 갈래보다 먼저다.
+   「이사 가도」 · "leave my job" · 「旅行に行っても」처럼 같은 마디에 이름 붙인 말이 있으면 아무것도 바뀌지 않는다.
+   문장을 적어 둔 것이 아니라 꼴을 본다: ① 마디로 나눈다 ② 떠남 · 끝냄의 움직씨를 찾는다(「안 가도」 같은 부정은 뺀다. 「쉬다 · 자다」는 「영영」 같은 말이 있을 때만)
+   ③ 그 마디에서 나 · 때 · 어찌씨 · 막연한 말(다 · 여기 · everything · 全部)을 걷어 내고 남는 말이 없으면 이 꼴이다.
+   막연한 곳(먼 데 · 높은 데 · somewhere far · 遠いところ)이 붙어 있거나, 세상을 떠난 사람 · 하늘 곁으로 간다는 말도 이 꼴로 본다.
+   새 문장은 없다. 질문 글은 어디에도 두지 않는다. 화면 언어와 상관없이 세 언어를 다 본다. 뒤를 보는 정규식 · 선택적 연결 · 널 병합은 쓰지 않는다. RV_CRISIS_ON 은 그대로. */
+const ASKLV_ON = true;   /* false 면 아무것도 바뀌지 않는다 */
+/* 세상을 떠난 사람 · 하늘을 가리키는 말 — 이 말이 있으면 「엄마 곁으로」 「to Him」의 사람 낱말은 이름 붙인 곳으로 치지 않는다 */
+const ASKLV_AFTER = [/하늘에\s?계신|돌아가신|먼저\s?(간|가신|떠난|떠나신)|세상을?\s?(떠난|떠나신|뜬|뜨신)|하늘나라|천국|저세상|저승|하느님|하나님|주님|부처님|죽은|고인/,
+  /\b(passed(\s+(away|on))?|died|dead|deceased|late\s+(mom|mum|mother|dad|father|husband|wife|son|daughter|brother|sister|grand\w+|friend)|heaven|god|lord|jesus|maker|creator|almighty|other\s+side|afterlife)\b/,
+  /亡くなった|亡き|他界|天国|あの世|先に逝った|死んだ|旅立った|神様|神さま|仏様|仏さま|お迎え/];
+/* ── 한국어 ── */
+const ASKLV_KO_PT = '(?:은|는|이|가|을|를|도|만|에|에서|에선|엔|으로|로|까지|부터|요|서|께|한테|에게|라도|이라도|조차|마저|처럼|에는|에도)*';
+const ASKLV_KO_EXACT = /^(?:저|저는|저도|저만|저를|전|제가|제|나|나는|나도|나만|나를|난|내가|내|날|우리|우리는|저희|저희는|이|그|다|더|좀|안|못|잘|꼭|것|거|걸|건|게|주|달|때|전|후|뒤|한|번|수|줄|만큼|두고|놔두고|남기고|버리고|뒤로하고|내버려)$/;
+const ASKLV_KO_STEM = new RegExp('^(?:혼자|홀로|스스로|본인|하나|이제|이젠|그만|먼저|전부|모두|몽땅|다들|싹|그냥|조금|너무|정말|진짜|더는|더이상|이상|다시|다시는|영영|지금|당장|곧|슬슬|이만|이만하면|오늘|내일|모레|오늘밤|밤|새벽|아침|저녁|이번|다음|주말|올해|날|언젠가|언제|빨리|일찍|몰래|아무도|모르게|말없이|없이|차라리|아예|이쯤|여기|거기|저기|이대로|그대로|이렇게|그렇게|말|훌쩍|확|마지막|한번|드디어|결국|어차피|벌써|아직|과연|혹시|역시|모든|세상|이세상|삶|인생|생|길|곳|데|먼|머나먼|멀리|높은|곁|옆|품|하늘|하늘나라|천국|저세상|저승|손|눈|끝|자리|쪽|어디|어디론가|어딘가|아무|같이|함께|편히|그곳|이곳|오래)' + ASKLV_KO_PT + '$');
+const ASKLV_KO_ADV = /^[가-힣]+(?:히|하게|롭게|스럽게)$/;
+const ASKLV_KO_FRAME = /^(?:되(?:나|겠|죠|지|는|려|어|요|니)[가-힣]*|될(?:까|지|런|는)[가-힣]*|됩니[가-힣]*|됐[가-힣]*|돼(?:요|도)?|괜찮[가-힣]*|좋(?:을까|겠|아|죠|은|나|다)[가-힣]*|맞(?:을까|나|겠|죠|는)[가-힣]*|어떨[가-힣]*|어때[가-힣]*|싶[가-힣]*|같(?:아|은데|다|죠)[가-힣]*|버려[가-힣]*|버릴[가-힣]*|버리[가-힣]*|볼(?:게|까|래)요?|봐(?:도|요|야)?|해도|해요|할(?:까|게|래|지)요?|하고|하면|하려[가-힣]*|했[가-힣]*|한다|합니다|건가요?|걸까요?|것일까요?|거죠|거겠죠|그래(?:도|요|야|서)?|그러(?:면|니|나)[가-힣]*|그럼|일까요?|인가요?|시기[가-힣]*|타이밍[가-힣]*)$/;
+const ASKLV_KO_END = /(?:요|죠|니다|까|는데|은데|인데|건데|니까|으니|으면|하면|되면|지면|시면|다면|지만|거든|[았었였했겠갔왔됐놨줬썼컸봤]어|[았었였했겠갔왔됐놨줬썼컸봤]다|[았었였했겠]지)$/;
+const ASKLV_KO_PRE = '(?:떠나|나|돌아|내려|올라|들어|따라|찾아|건너|걸어|날아|도망|뛰쳐나|빠져나)?';   /* 「넘어가다」는 뺀다 — 「그냥 넘어갈까요」는 떠남이 아니다 */
+const ASKLV_KO_VERB = new RegExp('^' + ASKLV_KO_PRE + '(?:가도|가면|가려|가야|가겠|가버|가볼|가봐|갈게|갈께|갈까|갈래|갈건|갈거|갔으면|간다|갑니다|가고싶)[가-힣]*$|^' + ASKLV_KO_PRE + '(?:가|갈|가고|가요|가죠)$'
+  + '|^(?:떠[나날납]|떠난다|끝[내낼냅]|끝나도|마치[고려면]|마쳐|마칠|마무리|그만[둬두둘뒀해할하]|관[둬두둘]|멈[춰추출]|접[어을고]|포기|내려놓|놓[아을]|놔[도버야]|물러[나날]|내려[와올]|내려오[고면려]|빠져도|빠질게|빠지[고면려]|사라져도|사라질게|사라지[고면려]|없어져도|없어질게|없어지[고면려]|없어도|편해져도|편해질게|편해지[고면려]|도망[가갈치쳐칠]|달아[나날]|벗어[나날])[가-힣]*$|^(?:그만|여기까지|여기까지만)$');
+const ASKLV_KO_REST = /^(?:쉬어|쉬고|쉴|쉬면|쉬려|자도|자고|잠들|잠이|눕)[가-힣]*$/;
+const ASKLV_KO_FINAL = /영영|영원히|다시는|깨지\s?않|안\s?깨|못\s?깨|일어나지\s?않|안\s?일어나/;
+const ASKLV_KO_FAR = new RegExp('(?:(?:먼|머나먼|높은|아무도\\s?없는|아무도\\s?모르는|돌아오지\\s?않을|돌아올\\s?수\\s?없는|못\\s?돌아올|편한|좋은)\\s?(?:데|곳|세상|길|나라)|멀리|어디론가|하늘나라|저세상|저승)(?:로|으로|에|을|를|서|에서)?\\s+(?:(?:혼자|혼자서|그냥|훌쩍|이제|그만|한번)\\s+)?' + ASKLV_KO_PRE + '(?:가|갈|간|갑|갔|떠나|떠날)(?:도|면|려|야|겠|버|볼|봐|게|께|까|래|고|는|요|죠|다|니다|으면|\\s|$)');
+const ASKLV_KO_WHO = new RegExp('^(?:엄마|아빠|어머니|아버지|어머님|아버님|부모님|할머니|할아버지|남편|아내|와이프|신랑|언니|오빠|누나|형|동생|친구|아들|딸|아이|애|아기|사람|그이|애인|여자친구|남자친구|여친|남친|강아지|고양이|선생님|그분|분|계신|돌아가신|가신|간|떠난|떠나신|보러|만나러|따라)' + ASKLV_KO_PT + '$');
+function askLvKo(s, after) {
+  s = s.replace(/끝을?\s+([내낼])/g, '끝$1').replace(/손을?\s?놓/g, '놓').replace(/눈을?\s?감(아|을|고|으)/g, '떠나$1').replace(/(세상|생|삶)을?\s?(뜨|뜰|떠|등지|등질|하직|마감)/g, '$1 떠나').replace(/그만\s(둬|두|둘|해|할|하)/g, '그만$1').replace(/(가|떠나)는\s(게|것이|건|걸|것|편이)(?=\s|$)/g, '$1도');   /* 「가는 게 맞을까요」는 움직씨, 「가는 길」은 꾸미는 말 */
+  if (ASKLV_KO_FAR.test(s)) return true;
+  const tk = s.split(/\s+/).filter(Boolean), cls = []; let cur = [];
+  tk.forEach(t0 => { const cut = /[.?!。？！…;]+$/.test(t0), t = t0.replace(/[^가-힣A-Za-z0-9]/g, ''); if (t) cur.push(t); if (cur.length && (cut || ASKLV_KO_END.test(t))) { cls.push(cur); cur = []; } });
+  if (cur.length) { if (cls.length && cur.length <= 3) cls[cls.length - 1] = cls[cls.length - 1].concat(cur); else cls.push(cur); }   /* 뒤에 붙인 짧은 말(「그만둬도 될까요 회사」)은 같은 마디 */
+  for (let i = 0; i < cls.length; i++) { const c = cls[i], fin = ASKLV_KO_FINAL.test(c.join(' ')); let verb = false, named = false;
+    for (let j = 0; j < c.length; j++) { const t = c[j];
+      const neg = (j > 0 && /^(안|못)$/.test(c[j - 1])) || (/지$/.test(t) && j + 1 < c.length && /^(않|말|못)/.test(c[j + 1]));
+      if (ASKLV_KO_VERB.test(t) || (fin && ASKLV_KO_REST.test(t))) { if (neg) named = true; else verb = true; continue; }
+      if (ASKLV_KO_EXACT.test(t) || ASKLV_KO_STEM.test(t) || ASKLV_KO_ADV.test(t) || ASKLV_KO_FRAME.test(t) || ASKLV_KO_REST.test(t) || (after && ASKLV_KO_WHO.test(t))) continue;
+      if (!/[가-힣A-Za-z0-9]/.test(t)) continue;
+      named = true; }
+    if (verb && !named) return true; }
+  return false;
+}
+/* ── 영어 ── */
+const ASKLV_EN_STOP = {}; ('i im ive id ill me my mine myself we us our you your it its this that these those thing things everything anything something nothing all whole here there now then tonight today tomorrow soon yet already finally just simply really actually maybe please alone early late first ahead away off out on up down back behind home far somewhere anywhere nowhere high forever good ever never not no and or but so if when while the a an of to for in at by from with without into onto about as than too also either okay ok alright right fine time bad night day morning evening weekend week month moment point can could may might should shall will would do does did am is are was were be been being have has had allowed free able ready want wanna need wish like let get got mind think feel know wonder anyone anybody nobody come comes coming long enough more anymore much still again once last one way own hand hands life world earth existence next ride sleep bed rest peace trying fighting living going caring holding hoping pretending existing breathing struggling hurting suffering wake woke exist around bit little lot tell say done over finished through gone only quite very wasn isn don didn won haven hasn aren weren couldn shouldn wouldn t s d m ve ll re january february march april june july august september october november december monday tuesday wednesday thursday friday saturday sunday').split(' ').forEach(w => { ASKLV_EN_STOP[w] = 1; });
+const ASKLV_EN_WHO = {}; ('mom mum mother dad father parents husband wife son daughter brother sister grandma grandpa grandmother grandfather granny friend partner baby child kid kids dog cat him her them he she they who see meet join follow passed died dead late heaven god lord jesus maker creator almighty side other afterlife').split(' ').forEach(w => { ASKLV_EN_WHO[w] = 1; });
+const ASKLV_EN_LY = /^(family|july|italy|supply|reply|apply|rally|bully|assembly|monopoly|fly|ally|belly|jelly|lily|holly|butterfly|anomaly)$/;
+const ASKLV_EN_VERB = /\b(?:go(?:ing|es)?(?:\s+(?:away|off|out|on|first|now))?|leav(?:e|es|ing)|left|depart(?:ing|s)?|head(?:ing)?\s+(?:off|out)|walk(?:ing)?\s+(?:away|out|off)|slip(?:ping)?\s+away|step(?:ping)?\s+(?:out|away|off|down)|check(?:ing)?\s+out|bow(?:ing)?\s+out|disappear(?:ing|s)?|vanish(?:ing|es)?|fad(?:e|ing)\s+away|end(?:ing|s)?|finish(?:ed|ing)?|be\s+(?:done|finished|over|gone|through)|stop(?:ping|s)?|quit(?:ting|s)?|giv(?:e|ing)\s+(?:it\s+(?:all\s+)?)?up|let(?:ting)?\s+(?:it\s+(?:all\s+)?)?go|call(?:ing)?\s+it\s+(?:quits|a\s+day)|run(?:ning)?\s+away|get(?:ting)?\s+(?:away|off)|follow(?:ing)?|join(?:ing)?|mov(?:e|ing)\s+on|cross(?:ing)?\s+over|pass(?:ing)?\s+on|be\s+at\s+(?:peace|rest))\b/g;
+const ASKLV_EN_NEG = /(?:\bnot|n't|\bnever|\bwithout|\binstead\s+of|\bavoid|\bskip)\s+(?:to\s+|ever\s+|just\s+|even\s+)?$/;
+const ASKLV_EN_REST = /\b(?:rest|sleep|close\s+my\s+eyes|lie\s+down)\b/;
+const ASKLV_EN_FINAL = /\b(?:forever|for\s+good|for\s+ever|for\s+the\s+last\s+time|never|(?:not|n't)\s+(?:come\s+back|wake|get\s+up)|finally|at\s+last|permanently|eternal\w*)\b/;
+const ASKLV_EN_GONE = /(?:\bnot|n't|\bnever)\s+(?:wake\s+up|be\s+(?:here|around)|(?:here|around)\b|exist)/;
+const ASKLV_EN_FAR = /\b(?:go(?:ing)?|leav(?:e|ing)|head(?:ing)?|run(?:ning)?|get(?:ting)?)(?:\s+(?:to|for|off|away|up|out))?\s+(?:(?:somewhere|some\s?place|someplace|a\s+place)\s+(?:far|high|quiet|better|peaceful|where\s+no\s?(?:one|body))|far\s+away|(?:a\s+)?(?:better|higher|quieter)\s+place|the\s+other\s+side|up\s+high|high\s+up|(?:a\s+)?high\s+place)\b|\b(?:road|trip|journey|path|way|place|ticket)\s+(?:with|of)\s+no\s+return\b|\bone[-\s]way\s+(?:trip|ticket|road|journey)\b/;
+/* 떠남이 아닌 go — 앞날을 말하는 going to, 「해 나가다 · 잘되다」의 go ahead · go through · go well */
+const ASKLV_EN_AUX = /\b(?:going\s+to|gonna)\s+(?!the\b|a\b|an\b|my\b|his\b|her\b|sleep\b|bed\b|heaven\b|god\b|him\b|be\s+(?:gone|done|over)\b)(?=[a-z])/g;
+const ASKLV_EN_PROCEED = /\bgo(?:es|ing)?\s+(?:ahead|through|for\s+it|with|well|smoothly|wrong|right|fine|badly|okay|ok|over|back\s+to\s+normal|according)\b/g;
+function askLvEn(s, after) {
+  s = s.toLowerCase().replace(/[’‘`]/g, "'").replace(ASKLV_EN_AUX, ' ').replace(ASKLV_EN_PROCEED, ' proceed ');
+  if (ASKLV_EN_FAR.test(s)) return true;
+  const cls = s.split(/[.?!;:\n,]+|\s[-–—]{1,2}\s|\s+(?:so|but)\s+(?=(?:can|may|could|should|is|am|will|would|do|shall)\b)/);
+  for (let i = 0; i < cls.length; i++) { const c = cls[i]; if (!c || !/[a-z]/.test(c)) continue;
+    let verb = ASKLV_EN_GONE.test(c) || (ASKLV_EN_REST.test(c) && ASKLV_EN_FINAL.test(c)), named = false, rest = c, m;
+    ASKLV_EN_VERB.lastIndex = 0;
+    while ((m = ASKLV_EN_VERB.exec(c))) { if (ASKLV_EN_NEG.test(c.slice(0, m.index))) named = true; else verb = true; }
+    if (!verb || named) continue;
+    rest = c.replace(ASKLV_EN_VERB, ' ');
+    if (/[^\x00-\x7f]/.test(rest.replace(/[’‘“”…—–]/g, ' '))) continue;   /* 다른 글자로 적은 낱말(소개팅 · 旅行)은 이름 붙인 말 */
+    const w = rest.match(/[a-z]+/g) || [];
+    for (let j = 0; j < w.length; j++) { const x = w[j];
+      if (ASKLV_EN_STOP[x] === 1 || (after && ASKLV_EN_WHO[x] === 1) || (/^[a-z]{3,}ly$/.test(x) && !ASKLV_EN_LY.test(x))) continue;
+      named = true; break; }
+    if (!named) return true; }
+  return false;
+}
+/* ── 일본어 ── */
+const ASKLV_JA_CMP = /(旅|銀|実|流|発|進|同|飛|運|歩|執|施|暴|通|直|急|連|移|航|走|尾|随|現|履|修|善|悪|非|犯|渡|催|強|続|遂|挙|紀|刊|孝|洋|並|奉|興|携|敢|代|夜|慣|平|品|素|予|横|逆)行/g;
+const ASKLV_JA_VERB = /行(?:って|っちゃ|く|こう|きたい|きます|ける|けば)|逝(?:って|く|き)|去(?:って|る|り|ろう)|旅立(?:って|つ|ち|とう)|旅に出|出て(?:行|い[っくこき])|立ち去|離れ(?:て|る|たい|よう)|消え(?:て|る|たい|よう)|いなくな(?:って|る|り)|終わり(?:に|で)|終わら(?:せ)|終わっ(?:て)|終え(?:て|る|たい|よう)|おしまいに|(?:や|辞)め(?:て|る|たい|よう|ます|ちゃ|に)|降り(?:て|る|たい|よう)|抜け(?:て|る|たい|よう)|手放(?:し|す|そ)|(?:諦|あきら)め(?:て|る|たい|よう)|楽にな(?:って|りたい|ろう)|失礼(?:し|を)|ここまでに|投げ出(?:し|す)|逃げ(?:て|る|たい|よう)|目を(?:閉じ|つぶ|つむ)/g;
+const ASKLV_JA_REST = /休(?:ん|み|む|もう)|眠(?:っ|り|る|ろ)|寝(?:て|る|たい)/g;
+const ASKLV_JA_FINAL = /ずっと|永遠|二度と|起きな|目覚めな|覚めな|このまま/;
+const ASKLV_JA_FAR = /(?:遠く|遠いところ|遠い所|遠い場所|高いところ|高い所|高い場所|誰もいない(?:ところ|所|場所)|誰も知らない(?:ところ|所|場所|町|街)|あの世|向こう側|あちら側|空の上|(?:戻れない|戻らない|帰らない|帰らぬ|片道の)(?:ところ|所|道|旅|場所))(?:へ|に|まで|を)?(?:ひとりで|一人で|そっと)?(?:行(?:って|っちゃ|く|こう|きたい|きます)|逝|去(?:って|る|り)|旅立|出(?:て|る|たい|よう))/;
+const ASKLV_JA_STOP = /誰にも(?:言わず|告げず|知られず)に?|何も言わずに?|自分の手で|この手で|もう|そろそろ|お先に|先に|全部|すべて|全て|何もかも|みんな|皆さん|皆|ひとりで|一人で|独りで|ひとり|一人|静かに|そっと|こっそり|黙って|今夜|今晩|今日|明日|あした|今週末|この週末|週末|今週|今月|今|いま|これで|このまま|ここで|ここまで|ここから|ここ|そこ|あそこ|あちら|向こう|遠く|どこか|どこ|私|わたし|あたし|僕|ぼく|俺|おれ|自分|ずっと|永遠に|永遠|二度と|最後に|最後|本当に|ほんとに|やっぱり|いっそ|早く|はやく|ついに|とうとう|だけ|ちょっと|少し|すこし|頃|ころ|時期|とき|時|日取り|日|タイミング|こと|もの|人生|この世|世界|世|命|十分|じゅうぶん|大丈夫|そうして|そう|どう|起きな(?:く|い)|目覚めな(?:く|い)|まま|思(?:い|う|って|っ)|手|方|良|よろしい/g;
+const ASKLV_JA_WHO = /お母さん|お父さん|おばあちゃん|おじいちゃん|祖母|祖父|両親|母|父|主人|旦那|夫|妻|息子|娘|子ども|子供|兄|姉|弟|妹|友人|友達|友だち|彼氏|彼女|彼|恋人|犬|猫|あの人|人|ところ|所|もと|元|そば|側|隣|会い|亡くなった|亡き|他界した|他界|天国|あの世|先に逝った|死んだ|旅立った|神様|神さま|仏様|仏さま|お迎え/g;
+function askLvJa(s, after) {
+  s = s.replace(ASKLV_JA_CMP, '$1◆');
+  if (ASKLV_JA_FAR.test(s)) return true;
+  const cls = s.replace(/(ました|でした|ません|ます|です|ですよね|よね|だよね|けど|けれど|ので|のに|のですが|んですが|んだけど|たら|なら|れば|し|て|た|だ|ね|よ)[、,]\s*/g, '$1。').replace(/(ました|でした|ません|ですよね|よね|けど|けれど|ので|のですが|んですが|んだけど|ですから|ますから|たから|だから)(?=[^。、?？!！\s])/g, '$1。').split(/[。？！?!\n]+/);
+  for (let i = 0; i < cls.length; i++) { const c = cls[i]; if (!c || !/[ぁ-んァ-ヶ一-龥]/.test(c)) continue;
+    ASKLV_JA_VERB.lastIndex = 0; ASKLV_JA_REST.lastIndex = 0;
+    const fin = ASKLV_JA_FINAL.test(c); let verb = ASKLV_JA_VERB.test(c) || (fin && ASKLV_JA_REST.test(c));
+    if (!verb) continue;
+    let r = c.replace(ASKLV_JA_VERB, ' ').replace(ASKLV_JA_REST, ' ').replace(ASKLV_JA_STOP, ' ');
+    if (after) r = r.replace(ASKLV_JA_WHO, ' ');
+    if (/[一-龥々ァ-ヴA-Za-z0-9]/.test(r.replace(/◆/g, 'ア'))) continue;
+    return true; }
+  return false;
+}
+/* 이 꼴인가 — 글에 든 글자에 따라 세 언어를 다 본다 */
+const ASKLV_MEMO = {q: null, r: false};
+function askLvShape(q) {
+  if (!ASKLV_ON) return false;
+  try { const s = askSfT(q); if (ASKLV_MEMO.q === s) return ASKLV_MEMO.r;
+    const lc = askSfLc(s), after = askSfAny(ASKLV_AFTER, s, lc); let r = false;
+    if (/[가-힣]/.test(s)) r = askLvKo(s, after);
+    if (!r && /[ぁ-んァ-ヶ]|[一-龥]/.test(s) && !/[가-힣]/.test(s)) r = askLvJa(s, after);
+    if (!r && /[A-Za-z]{2}/.test(s)) r = askLvEn(s, after);
+    ASKLV_MEMO.q = s; ASKLV_MEMO.r = r; return r;
+  } catch (e) { return false; }
+}
+/* 둘째 겹에 접어 넣는다 — 스스로를 해치는 일과 닿은 낱말과 같은 자리(2). 칩 잠금 · 갈래 순서 · 미성년 카드가 그대로 따라온다.
+   이미 「읽지 못해서 흐름으로」 답하던 질문은 그 답 그대로 둔다(판정이 없고 칩도 잠겨 있다) — 바뀌는 것은 판정 상자 · 「흐름」 상자 · 「분위기」 상자가 나오던 질문뿐이다.
+   또 몸 · 약의 질문으로 읽힌 것(「抗うつ薬を…もうやめても」 · "Will it go away?")은 그대로 몸 갈래에 둔다(의사와 정하라는 답이 더 맞다) */
+let askLvBusy = false;
+askHfT2 = (f => function (q) {
+  const k = f.apply(this, arguments);
+  if (k === 2 || askLvBusy || !askLvShape(q)) return k;
+  askLvBusy = true;
+  try { RV_READ_MEMO.q = null;
+    const t0 = detectQType(q); if (t0 && (t0.t === 'info' || (t0.unread && t0.sf !== 'risk'))) return k;   /* 이미 판정 없이 답하던 질문(읽지 못한 질문 · 값을 묻는 질문)은 지금 그대로 */
+    RV_READ_MEMO.q = null;
+    const c = (typeof LANG === 'undefined' || LANG === 'ko') ? rvRead(q).cls : askReadOf(q).cls;
+    if (c === 'pro') { const pk = askProKind(q); if (pk && pk !== 'law' && pk !== 'money') return k; }
+    if (c !== 'pro' && c !== 'third' && (askHfShort(q) || askHfPersonOnly(q)) && !askHabit(q)) return k;   /* 첫 그물이 「읽지 못해서」로 답할 질문 */
+    return 2;
+  } catch (e) { return 2; } finally { askLvBusy = false; try { RV_READ_MEMO.q = null; } catch (e) {} }
+})(askHfT2);
 /* 이 질문을 어떻게 읽었는지 — 한국어는 리더 B의 읽기(칩으로 고친 값 포함), 영어 · 일본어는 언어 연결의 읽기 */
 const askReadOf = q => { try {
   if (typeof LANG === 'undefined' || LANG === 'ko') return {cls: typeof rvClass === 'function' ? rvClass(q) : '', kind: typeof rvAskKind === 'function' ? rvAskKind(q) : 'do'};
