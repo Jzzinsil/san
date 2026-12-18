@@ -2127,7 +2127,7 @@ gtag('config', 'G-L7QPQ5GGL7', {page_location: window.sanPageLoc ? window.sanPag
         <span data-en="Your personal details are never sent to a server. They are saved in this browser only if you turn on “Remember”, and you can delete them any time." data-ja="ご入力の個人情報がサーバーに送られることは一切ありません。「記憶する」をオンにされた場合だけこのブラウザに保存され、いつでも消していただけます。">입력하신 개인 정보는 서버로 보내지 않습니다. 「기억하기」를 켜신 경우에만 이 브라우저에 저장되며, 언제든 지우실 수 있습니다.</span><br>
         <span data-en="This reading is for fun. What you choose always matters more than what the sky says." data-ja="このリーディングは楽しみのためのものです。空の流れよりも、あなたご自身の選択のほうが、いつも大きな力を持っています。">이 리딩은 재미로 보시는 것입니다. 하늘의 흐름보다 스스로 내리시는 선택이 언제나 더 큰 힘을 가집니다.</span><br>
         <span data-en="We use Google Analytics to count visits and which tabs and cards are used (no names, birth data or question words are sent)." data-ja="訪問者の数と、どのタブやカードが使われているかを数えるために、Google Analyticsを使っています(お名前・生年月日・ご質問の文章は送りません)。">방문 수와 어느 탭 · 카드가 쓰이는지를 세기 위해 Google Analytics를 사용합니다(이름 · 생년월일 · 질문 글은 보내지 않습니다).</span><br>
-        <span style="letter-spacing:.2em">SAN v3.45.2</span><br>
+        <span style="letter-spacing:.2em">SAN v3.45.3</span><br>
         <span id="drHowRow"><a id="drHow" href="https://jzzinsil.github.io/san/how/" target="_blank" rel="noopener" style="display:inline-block;padding:9px 6px;font-size:calc(14px * var(--stB, 1));color:var(--dim);text-decoration:underline" data-en="How SAN calculates" data-ja="SANの計算のしかた">SAN은 어떻게 계산하나요</a><br></span>
         <span id="drWhyRow"><a id="drWhy" href="https://jzzinsil.github.io/san/why/" target="_blank" rel="noopener" style="display:inline-block;padding:9px 6px;font-size:calc(14px * var(--stB, 1));color:var(--dim);text-decoration:underline" data-en="Why I made SAN" data-ja="SANをつくった理由">SAN을 만든 이유</a><br></span>
         <a href="#privacy" id="pvFoot" style="display:inline-block;padding:9px 6px;font-size:calc(14px * var(--stB, 1));font-weight:700;color:var(--muted);text-decoration:underline" data-en="Privacy" data-ja="プライバシーと外部送信">개인정보 처리방침</a><br>
@@ -4157,7 +4157,9 @@ const ASK_PRO = {
     vt: (pk, be) => be ? (pk === 'health' ? '몸 상태는 카드로 알 수 없어요' : '결과는 카드로 알 수 없어요') : pk === 'health' ? '의사와 함께 정하는 일이에요' : '전문가와 정하는 일이에요',
     vh: '준비',
     whenBox: {vh: '준비', vt: '때도 전문가와 함께 정해요', vd: '카드로는 날짜를 고르지 않아요 — 마음의 준비 쪽만 봐요'},
-    ready: ['지금은 마음이 쉽게 흔들릴 수 있어요', '아직 다 갖춰지지 않은 쪽이에요', '갖춰진 편이지만 여유가 크지는 않아요', '잘 갖춰진 쪽이에요'],
+    /* 2026-12-18 주인: 준비 상자의 둘째 줄은 「반드시 전문가와 상담하세요」로 — 마음의 준비 단계 문장(ready)은 본문에만 */
+    vd: pk => `반드시 ${pk === 'health' ? '의사와' : pk === 'law' ? '변호사 같은 전문가와' : pk === 'money' ? '금융 전문가와' : '전문가와'} 상담하세요 — 여기서는 마음의 준비 쪽만 봐요`,
+    ready: ['오늘은 쉬어 가며 물어볼 것부터 적으면 돼요', '하나씩 갖춰 가는 중이에요', '갖춰진 편이라 서두르지만 않으면 돼요', '잘 갖춰진 쪽이에요'],
     pre: '이건 전문가와 정하는 일이에요. 여기서는 마음의 준비 쪽만 볼게요. 아래 카드도 마음의 준비 이야기로만 읽었으면 좋겠어요.'
   },
   en: {
@@ -4170,7 +4172,8 @@ const ASK_PRO = {
     vt: (pk, be) => be ? (pk === 'health' ? 'Cards can’t tell how someone’s body is doing' : 'Cards can’t tell how this will turn out') : pk === 'health' ? 'This is something to decide with your doctor' : 'This is something to decide with a professional',
     vh: 'Readiness',
     whenBox: {vh: 'Readiness', vt: 'The timing is for a professional, too', vd: 'Cards don’t pick a date — I only look at how ready your mind is'},
-    ready: ['your mind may be easily shaken right now', 'your mind isn’t quite settled yet', 'your mind is fairly settled, though without much room to spare', 'your mind is well settled'],
+    vd: pk => `Be sure to talk it through with ${pk === 'health' ? 'your doctor' : pk === 'law' ? 'a lawyer' : pk === 'money' ? 'a financial adviser' : 'a professional'} — here I only look at how ready your mind is`,
+    ready: ['today is for resting and writing down what to ask', 'your mind is settling, one thing at a time', 'your mind is fairly settled — just don’t rush', 'your mind is well settled'],
     pre: 'This is something to decide with a professional. Here I’ll only look at how ready your mind is. I’d love for you to read the cards below that way, too.'
   },
   ja: {
@@ -4183,7 +4186,8 @@ const ASK_PRO = {
     vt: (pk, be) => be ? (pk === 'health' ? '体のぐあいは、カードではわかりません' : '結果は、カードではわかりません') : pk === 'health' ? 'お医者さんと決めることです' : '専門家と決めることです',
     vh: '準備',
     whenBox: {vh: '準備', vt: '時期も専門家と決めることです', vd: 'カードで日付は選びません — 心の準備だけを見ます'},
-    ready: ['今は、気持ちがゆれやすいようです', 'まだ、ととのいきっていません', 'ととのっているほうですが、余裕は大きくありません', 'よくととのっています'],
+    vd: pk => `必ず${pk === 'health' ? 'お医者さん' : pk === 'law' ? '弁護士などの専門家' : pk === 'money' ? 'お金の専門家' : '専門家'}に相談してください — ここでは心の準備だけを見ます`,
+    ready: ['今日は休みながら、聞きたいことを書くところからで十分です', 'ひとつずつ、ととのえているところです', 'ととのっているほうなので、急がなければ十分です', 'よくととのっています'],
     pre: 'これは、専門家と決めることです。ここでは、心の準備のほうだけを見ます。下のカードも、心の準備の話として読んでほしいです。'
   }
 };
@@ -8733,13 +8737,13 @@ function finishDraw() {
   const samNow = typeof groupOf12 === 'function'
     && ({0:[2,3,4], 1:[8,9,10], 2:[11,0,1], 3:[5,6,7]}[groupOf12(R.saju.year.branch)] || []).includes(mod(sanSajuYear() - 4, 12));   /* ==ASK9== 올해 = 입춘으로 바뀌는 해(오늘 탭 · 인생 지도와 같은 셈) */
   if (yesLike && samNow && !askPro && askRd.cls !== 'third' && !askHb && /^(baby|child|teen)$/.test(sanBandNow()))
-    advLine += L(' 그리고 올해는 조심할 해(삼재, 「인생 지도」 참고)이기도 해요. 알아보고 준비하는 일은 올해와 잘 맞아요. 되돌리기 어려운 결정은 어른과 한 번 더 확인했으면 좋겠어요.',
+    advLine += L(' 그리고 올해는 천천히 갈 해(삼재, 「인생 지도」 참고)이기도 해요. 알아보고 준비하는 일은 올해와 잘 맞아요. 되돌리기 어려운 결정은 어른과 한 번 더 확인했으면 좋겠어요.',
       ' One more thing: this year is also one of your years to go carefully (samjae — see the Life Map). Looking into it and preparing suit this year well. A decision that’s hard to undo is worth checking once more with a grown-up.',
-      'それから、今年は気をつける年(三災・「人生の地図」参照)でもあります。調べることと準備することは、今年によく合います。やり直しのきかない決断は、おうちの人ともう一度確かめてみてください。');
+      'それから、今年はゆっくり進む年(三災・「人生の地図」参照)でもあります。調べることと準備することは、今年によく合います。やり直しのきかない決断は、おうちの人ともう一度確かめてみてください。');
   else if (yesLike && samNow && !askPro && askRd.cls !== 'third' && !askHb)
-    advLine += L(' 그리고 올해는 조심할 해(삼재, 「인생 지도」 참고)이기도 해요. 알아보고 준비하는 일은 올해와 잘 맞아요. 근데 큰 계약이나 되돌리기 어려운 결정은 한 번 더 확인했으면 좋겠어요.',
+    advLine += L(' 그리고 올해는 천천히 갈 해(삼재, 「인생 지도」 참고)이기도 해요. 알아보고 준비하는 일은 올해와 잘 맞아요. 근데 큰 계약이나 되돌리기 어려운 결정은 한 번 더 확인했으면 좋겠어요.',
       ' One more thing: this year is also one of your years to go carefully (samjae — see the Life Map). Looking into it and preparing suit this year well. But a big contract or a decision that’s hard to undo is worth checking one more time.',
-      'それから、今年は気をつける年(三災・「人生の地図」参照)でもあります。調べることと準備することは、今年によく合います。でも、大きな契約や、やり直しのきかない決断は、もう一度確かめてほしいです。');
+      'それから、今年はゆっくり進む年(三災・「人生の地図」参照)でもあります。調べることと準備することは、今年によく合います。でも、大きな契約や、やり直しのきかない決断は、もう一度確かめてほしいです。');
   if (qt.t === 'yesno' && !askPro && askRd.cls !== 'third' && !askHb && ASK_BIGM.test(q)) advLine += L(ASK_BIGM_T[0], ASK_BIGM_T[1], ASK_BIGM_T[2]);   /* ==ASKG== */
   /* 표시 전용 — '언제가 좋을지'의 가장 가까운 기간을 맨 위의 답과 같은 방향으로 맺는다(기다리라는 답이면 그때도 준비만, 하루·한 주면 작은 첫걸음만) */
   let timingTail = '';
@@ -22269,13 +22273,13 @@ function renderLife(inp, saju, astro, num, age, curYear) {
   /* display-only: ONE instruction per case — a Caution season or a samjae switch year replaces the general "time big moves to the switch" rule */
   const swNote = !nextSwitch ? ''
     : swLow
-    ? L(` 이때 열리는 10년은 속도를 줄여 다지는 10년이에요(아래 표의 ‘조심’)${swSam ? `. ${swY}년은 조심할 해(삼재)와도 겹쳐요` : ''}. 큰일은 나눠서 하면 돼요. ${plainAge ? '큰 일을' : '이직 · 이사 · 결혼처럼 큰 일을'} 이미 준비하고 있다면, <b>${swY}년</b>이 오기 전에 한 번 살펴볼 만한 지점이에요. 그 뒤에는 무리하지 않는 쪽이 잘 맞아요.`,
+    ? L(` 이때 열리는 10년은 속도를 줄여 다지는 10년이에요(아래 표의 ‘조심’)${swSam ? `. ${swY}년은 천천히 갈 해(삼재)와도 겹쳐요` : ''}. 큰일은 나눠서 하면 돼요. ${plainAge ? '큰 일을' : '이직 · 이사 · 결혼처럼 큰 일을'} 이미 준비하고 있다면, <b>${swY}년</b>이 오기 전에 한 번 살펴볼 만한 지점이에요. 그 뒤에는 무리하지 않는 쪽이 잘 맞아요.`,
         ` The decade that opens then is one for slowing down and firming things up (rated Caution in the table below)${swSam ? `, and ${swY} is also a year to go carefully (samjae)` : ''}. Big things go better in smaller steps. If you’re already preparing something big${plainAge ? '' : ', such as a new job, a move or a marriage'}, it’s worth looking it over once before <b>${swY}</b> comes. After that, not pushing hard fits better.`,
-        `このとき始まる10年は、スピードを落として足もとを固める10年です(下の表の「ゆっくり」)${swSam ? `。${swY}年は気をつける年(三災)とも重なります` : ''}。大きなことは、分けて進めれば十分です。${plainAge ? '' : '転職・引っ越し・結婚のような'}大きなことをもう準備しているなら、<b>${swY - 1}年まで</b>に、一度見なおしておくとよいです。そのあとは、無理をしないほうが合っています。`)
+        `このとき始まる10年は、スピードを落として足もとを固める10年です(下の表の「ゆっくり」)${swSam ? `。${swY}年はゆっくり進む年(三災)とも重なります` : ''}。大きなことは、分けて進めれば十分です。${plainAge ? '' : '転職・引っ越し・結婚のような'}大きなことをもう準備しているなら、<b>${swY - 1}年まで</b>に、一度見なおしておくとよいです。そのあとは、無理をしないほうが合っています。`)
     : swSam
-    ? L(` 흐름이 바뀌는 해에는 삶의 환경도 달라지기 쉬워요. ${swY}년은 조심할 해(삼재)와도 겹쳐서, 속도를 조금 줄여 가기 좋은 때예요. ${plainAge ? '큰 일을' : '큰 계약 · 이사 · 새 사업을'} 이미 생각하고 있다면, 그 무렵에 한 번 더 살펴볼 만해요. 작게 시작하는 길도 있어요.`,
+    ? L(` 흐름이 바뀌는 해에는 삶의 환경도 달라지기 쉬워요. ${swY}년은 천천히 갈 해(삼재)와도 겹쳐서, 속도를 조금 줄여 가기 좋은 때예요. ${plainAge ? '큰 일을' : '큰 계약 · 이사 · 새 사업을'} 이미 생각하고 있다면, 그 무렵에 한 번 더 살펴볼 만해요. 작게 시작하는 길도 있어요.`,
         ` Life often changes in the year a new decade begins. ${swY} is also a year to go carefully (samjae), so it’s a good time to ease your pace a little. If you’re already thinking about something big${plainAge ? '' : ', such as a big contract, a move or a new business'}, it’s worth one more look around then. There’s also the option of starting small.`,
-        `流れが変わる年は、暮らしも変わりやすくなります。${swY}年は気をつける年(三災)とも重なるので、少しスピードを落として進むとよい時期です。${plainAge ? '' : '契約・引っ越し・新しい事業のような'}大きなことをもう考えているなら、そのころに一度見なおしてみるとよいです。小さく始める道もあります。`)
+        `流れが変わる年は、暮らしも変わりやすくなります。${swY}年はゆっくり進む年(三災)とも重なるので、少しスピードを落として進むとよい時期です。${plainAge ? '' : '契約・引っ越し・新しい事業のような'}大きなことをもう考えているなら、そのころに一度見なおしてみるとよいです。小さく始める道もあります。`)
     : L(` 흐름이 바뀌는 해에는 삶의 환경도 달라지기 쉬워요. ${plainAge ? '큰 일을' : '이직 · 이사 · 결혼처럼 큰 일을'} 이미 준비하고 있다면, 이 무렵이 한 번 살펴볼 만한 지점이에요.`,
         ` Life often changes in the year a new decade begins. If you’re already preparing something big${plainAge ? '' : ', such as a new job, a move or a marriage'}, this is a good point to look it over once.`,
         `流れが変わる年は、暮らしも変わりやすくなります。${plainAge ? '' : '転職・引っ越し・結婚のような'}大きなことをもう準備しているなら、このころが、一度見なおしてみるとよい節目です。`);
@@ -22471,9 +22475,9 @@ function renderLife(inp, saju, astro, num, age, curYear) {
       ? L(`<br>※ 삼재의 마지막 해예요. ${Y - 1}년처럼 속도를 줄여 가면 되고, 이 해가 지나면 삼재도 끝나요.`, `<br>Note: counted from your birth-year ${ANIMALS_EN[saju.year.branch]} (${STEMS[saju.year.stem].h}${BRANCHES[saju.year.branch].h}), this is the last samjae year. Keep the easier pace of ${Y - 1}; the samjae ends when this year does.`, `<br>※ 三災の最後の年です。${Y - 1}年と同じくスピードを落として進めばよく、この年が終われば三災も明けます。`)
       : L(`<br>※ ${Y - 1}년에 이어 삼재의 두 번째 해예요. 속도를 줄여 가는 해인 건 같아서, 하던 일 · 지금의 관계 안에서 키우는 쪽이 편해요.`, `<br>Note: counted from your birth-year ${ANIMALS_EN[saju.year.branch]} (${STEMS[saju.year.stem].h}${BRANCHES[saju.year.branch].h}), this is the second samjae year, after ${Y - 1}. It’s still a year for easing your pace, so growing what you already have stays the easier way.`, `<br>※ ${Y - 1}年に続いて、三災の2年目です。スピードを落として進む年なのは同じなので、今の仕事や今の関係の中で伸ばすほうが楽です。`);
     return L(
-    `<br>※ 조심할 해(삼재)이기도 해요. 겁낼 해가 아니라 속도를 줄여 가는 해예요. 아래에서 좋게 나온 분야도 지금 하는 일 · 지금의 관계 안에서 키우는 쪽이 편해요. 새로 크게 벌이려던 일이 있다면 한 번 더 살펴볼 만한 때예요.${big}`,
+    `<br>※ 천천히 갈 해(삼재)이기도 해요. 겁낼 해가 아니라 속도를 줄여 가는 해예요. 아래에서 좋게 나온 분야도 지금 하는 일 · 지금의 관계 안에서 키우는 쪽이 편해요. 새로 크게 벌이려던 일이 있다면 한 번 더 살펴볼 만한 때예요.${big}`,
     `<br>Note: counted from your birth-year ${ANIMALS_EN[saju.year.branch]} (${STEMS[saju.year.stem].h}${BRANCHES[saju.year.branch].h}), this is also a year to go carefully (samjae). It isn’t a year to fear — it’s a year for easing your pace. ${(g => g.length ? `Even where the reading below says Good for your ${g.length < 2 ? g[0] : g.slice(0, -1).join(', ') + ' and ' + g[g.length - 1]}, growing` : 'Growing')(yy ? yy.cats.map((c, ci) => c.rating === 3 && !c.hide ? areaE(ci) : '').filter(Boolean) : [])} what you already have — your current work, your current relationships — is the easier way. If you were about to start something big and new, it’s worth one more look.${big}`,
-    `<br>※ 気をつける年(三災)でもあります。こわがる年ではなく、スピードを落として進む年です。下で「好調」の分野も、今の仕事や今の関係の中で伸ばすほうが楽です。新しく大きく始めようとしていたことがあれば、もう一度見なおしておくとよい時期です。${big}`); };
+    `<br>※ ゆっくり進む年(三災)でもあります。こわがる年ではなく、スピードを落として進む年です。下で「好調」の分野も、今の仕事や今の関係の中で伸ばすほうが楽です。新しく大きく始めようとしていたことがあれば、もう一度見なおしておくとよい時期です。${big}`); };
   $('#lifeYears').innerHTML = L(`<h3>다가오는 ${yrs.length}년 — ${yrs.map(y => y.Y).join(' · ')}</h3>`, `<h3>The ${yrs.length === 2 ? 'two' : 'three'} years ahead — ${yrs.map(y => y.Y).join(' · ')}</h3>`, `<h3>これから来る${yrs.length}年 — ${yrs.map(y => y.Y).join(' · ')}</h3>`)
     + L(`<p class="small">해마다 ${lfTot ? '관계 · 배움 · 건강으' : lfKid ? '관계 · 용돈 · 공부 · 건강으' : (plainAge ? '관계' : '연애') + ' · 돈 · 일 · 건강으'}로 나누어 읽어 드려요. ${hasNm ? '이름과 생년월일' : '생년월일'}${hasPar ? ', 부모님 정보까지' : '을'} 넣어서 딱 한 사람에게 맞게 풀었어요.${sjWinNote()}</p>`,
         `<p class="small">Each year is read in ${lfTot ? 'three parts: relationships, learning and health' : lfKid ? 'four parts: relationships, pocket money, schoolwork and health' : `four parts: ${plainAge ? 'relationships' : 'love'}, money, work and health`} — that year’s two letters set against your birth day (${STEMS[saju.day.stem].h}${BRANCHES[saju.day.branch].h}) and birth month (${STEMS[mStem].h}${BRANCHES[mBranch].h}). ${hasNm ? `Your name${hasPar ? ', your birth date and even your parents’ details' : ' and your birth date'} are used` : `Your birth date${hasPar ? ' and even your parents’ details are' : ' is'} used`}, so this reading is made for you.${sjWinNote()}</p>`, `<p class="small">一年ごとに、${lfTot ? '人間関係・学び・健康の三つ' : lfKid ? '人間関係・おこづかい・勉強・健康の四つ' : (plainAge ? '人間関係' : '恋愛') + '・お金・仕事・健康の四つ'}に分けてお読みします。${hasNm ? 'お名前と生年月日' : '生年月日'}${hasPar ? '、ご両親の情報も' : 'を'}使って、あなたに合わせてお出ししました。${sjWinNote()}</p>`)
@@ -22494,7 +22498,7 @@ function renderLife(inp, saju, astro, num, age, curYear) {
     scan.push({Y, br, s, r: yr0, sam: samSet.has(br), ally: allySet.has(br), py, age: Y - birthY});
   }
   let best = -1;
-  /* 85세를 넘는 3년은 다른 후보가 있으면 고르지 않는다(조심할 해 목록은 15년 그대로).
+  /* 85세를 넘는 3년은 다른 후보가 있으면 고르지 않는다(천천히 갈 해 목록은 15년 그대로).
      그해 등급이 ‘조심’인 해가 든 3년도 다른 후보가 있으면 고르지 않는다 — 「좋은 3년」 안에 ‘조심’이 끼지 않게 */
   const okWin = i => scan[i + 2].age <= 85 || scan[2].age > 85, sjNoC = i => scan[i].r !== 1 && scan[i + 1].r !== 1 && scan[i + 2].r !== 1;
   const sjAnyC = scan.some((x, i) => i + 2 < scan.length && okWin(i) && sjNoC(i));
@@ -22519,9 +22523,9 @@ function renderLife(inp, saju, astro, num, age, curYear) {
   /* display-only: the animal that sits in both lists (always the last of the three samjae years) gets one explaining line */
   const ovB = [...allySet].filter(b => samSet.has(b));
   const ovNote = ovB.length ? L(
-    ` (${ovB.map(b => BRANCHES[b].animal).join(' · ')}띠 해는 양쪽에 들지만, 조심할 해로 보면 돼요)`,
+    ` (${ovB.map(b => BRANCHES[b].animal).join(' · ')}띠 해는 양쪽에 들지만, 천천히 갈 해로 보면 돼요)`,
     ` (the ${ovB.map(b => ANIMALS_EN[b]).join(' · ')} year is in both lists; it counts as a year to go carefully)`,
-    `(${ovB.map(b => `${ANIMALS_JA[b]}〈${ANIMALS_JA_KANA[b]}〉`).join(' · ')}の年は両方に入りますが、気をつける年として見れば大丈夫です)`) : '';
+    `(${ovB.map(b => `${ANIMALS_JA[b]}〈${ANIMALS_JA_KANA[b]}〉`).join(' · ')}の年は両方に入りますが、ゆっくり進む年として見れば大丈夫です)`) : '';
   /* display-only: when the next 10-year season is rated Caution and the good window reaches into it, say how both hold
      (same swY / swLow as the "season changes" card) and do not single out a helper year that falls after the switch */
   const gwCut = !!(nextSwitch && swLow && gw[2].Y >= swY);
@@ -22530,26 +22534,26 @@ function renderLife(inp, saju, astro, num, age, curYear) {
   const gwBridge = !gwCut ? (gwInNow ? L(` 이 3년은 지금 10년(‘${THEMES[nowPh.theme].name}’) 안에 있어요. 그래서 큰 일도 그 주제에 맞는 쪽이 잘 어울려요.`, ` These years fall inside your current decade (${THEMES_EN[nowPh.theme].name}), so big plans that fit that theme suit these years well.`, `この3年は、今の10年(「${THEMES_JA[nowPh.theme].name}」)の中にあります。だから、大きなことも、そのテーマにそったもののほうがうまくいきやすいです。`) : '') : gw[0].Y < swY
     ? L(` 다만 ${swY}년부터는 ‘조심’인 10년이 시작돼요. 큰 일을 이미 준비하고 있다면, <b>${swY}년</b>이 오기 전에 한 번 살펴볼 만해요.`, ` But a Caution decade starts in ${swY}. If you’re already preparing something big, it’s worth looking it over once before <b>${swY}</b> comes.`, `ただ、${swY}年からは「ゆっくり」の10年が始まります。大きなことをもう準備しているなら、<b>${swY - 1}年まで</b>に一度見なおしておくとよいです。`)
     : L(` 다만 이 3년은 ‘조심’인 10년 안에 있어요. 그래서 새로 크게 벌이기보다 하던 일을 키우는 데 쓰기 좋아요.`, ` But these years fall inside a Caution decade. So they’re good for growing what you already do, rather than starting big new things.`, `ただ、この3年は「ゆっくり」の10年の中にあります。だから、新しく大きく始めるより、今していることを伸ばすのに使うと合っています。`);
-  $('#lifePush').innerHTML = L(`<h3>밀고 나갈 때와 조심할 때 — 앞으로 15년</h3>`, `<h3>When to go for it, when to be careful — the next 15 years</h3>`, `<h3>進んでよい時、気をつける時 — これからの15年</h3>`)
-    + L(`<p class="small">그해의 흐름, 그해의 내 숫자, 띠의 궁합을 함께 보고 골랐어요.<br>· 나와 잘 맞는 띠의 해: ${allyNames}띠 해<br>· 조심할 해(삼재): ${samNames}띠 해${ovNote}</p>`,
-        `<p class="small">Picked by looking at each year’s flow, your number for that year and the zodiac animals together.<br>· Helper years (their animal teams up with your birth-year ${ANIMALS_EN[saju.year.branch]}, ${STEMS[saju.year.stem].h}${BRANCHES[saju.year.branch].h}): ${allyNamesEN}${(x => x ? ` — next: ${x.Y}, rated ${RATE_WORD_EN[x.r]} for you` : '')(scan.find(x => x.ally && !x.sam))}<br>· Years to go carefully (samjae): ${samNamesEN}${ovNote}${sam.length === 1 ? ` — on its own rating, the next one is ${RATE_WORD_EN[sam[0].r]}` : sam.length ? ` — on their own ratings, the next ${sam.length} are ${(g => g.slice(0, -1).join(', ') + ' and ' + g[g.length - 1])(sam.map(x => RATE_WORD_EN[x.r]))}` : ''}</p>`, `<p class="small">その年の流れ、その年の数字、干支の相性をあわせて見てお選びしました。<br>· 相性のよい干支の年：${allyNamesJA}<br>· 気をつける年(三災・さんさい):${samNamesJA}${ovNote}</p>`)
+  $('#lifePush').innerHTML = L(`<h3>밀고 나갈 때와 천천히 갈 때 — 앞으로 15년</h3>`, `<h3>When to go for it, when to be careful — the next 15 years</h3>`, `<h3>進んでよい時、ゆっくり進む時 — これからの15年</h3>`)
+    + L(`<p class="small">그해의 흐름, 그해의 내 숫자, 띠의 궁합을 함께 보고 골랐어요.<br>· 나와 잘 맞는 띠의 해: ${allyNames}띠 해<br>· 천천히 갈 해(삼재): ${samNames}띠 해${ovNote}</p>`,
+        `<p class="small">Picked by looking at each year’s flow, your number for that year and the zodiac animals together.<br>· Helper years (their animal teams up with your birth-year ${ANIMALS_EN[saju.year.branch]}, ${STEMS[saju.year.stem].h}${BRANCHES[saju.year.branch].h}): ${allyNamesEN}${(x => x ? ` — next: ${x.Y}, rated ${RATE_WORD_EN[x.r]} for you` : '')(scan.find(x => x.ally && !x.sam))}<br>· Years to go carefully (samjae): ${samNamesEN}${ovNote}${sam.length === 1 ? ` — on its own rating, the next one is ${RATE_WORD_EN[sam[0].r]}` : sam.length ? ` — on their own ratings, the next ${sam.length} are ${(g => g.slice(0, -1).join(', ') + ' and ' + g[g.length - 1])(sam.map(x => RATE_WORD_EN[x.r]))}` : ''}</p>`, `<p class="small">その年の流れ、その年の数字、干支の相性をあわせて見てお選びしました。<br>· 相性のよい干支の年：${allyNamesJA}<br>· ゆっくり進む年(三災・さんさい):${samNamesJA}${ovNote}</p>`)
     + L(`<div class="combo"><b>▲ ${gwWeak ? '이 가운데 가장 나은 3년' : '밀고 나가도 좋은 3년'} — ${gw[0].Y}~${gw[2].Y}년 (${gw[0].age}~${gw[2].age}세)</b><br>`
         + (gwWeak ? `앞으로 15년 가운데서는 가장 나은 3년이에요. 중요한 일을 준비하고 있다면 이 무렵을 눈여겨봐도 좋아요. 무리하지 않는 선이면 충분해요.` : `앞으로 15년 가운데 점수가 가장 높은 3년이에요. ${gwPlain ? '중요한 일을' : '이직 · 결혼 · 새 시작처럼 중요한 일을'} 준비하고 있다면, 이 무렵이 힘을 받기 좋은 때예요.`) + `${gwAlly.length ? ` 특히 ${gwAlly.map(x => x.Y + '년').join(' · ')}은 ${U3B.lifeAlly(gwAlly) || '나와 잘 맞는 띠의 해라서'} 더 든든해요.` : ''}${gwCnote}${gwBridge}${sam.length ? '' : sjBig('gw')}</div>`,
         `<div class="combo"><b>▲ ${gwWeak ? 'The best three of the next 15 years' : 'Three good years to go for it'} — ${gw[0].Y}–${gw[2].Y} (ages ${gw[0].age}–${gw[2].age})</b><br>`
         + (gwWeak ? `Among the next 15 years, these three come out best. If you’re preparing something important, it’s fine to keep an eye on this stretch. Staying within what doesn’t strain you is enough.${U3B.lifeGw(gw)}` : `These are the three highest-scoring years in the next 15. If you’re preparing ${gwPlain ? 'something that matters to you' : 'something important, such as a job change, a marriage or a fresh start'}, this is a stretch that lends it strength.${U3B.lifeGw(gw)}`) + `${gwAlly.length ? ` ${gwAlly.map(x => x.Y).join(' · ')} ${U3B.lifeAlly(gwAlly) || 'is even stronger, because its animal goes well with yours.'}` : ''}${gwCnote}${gwBridge}${sam.length ? '' : sjBig('gw')}</div>`, `<div class="combo"><b>▲ ${gwWeak ? '比較的よい3年' : '進んでよい3年'} — ${gw[0].Y}〜${gw[2].Y}年(${gw[0].age}〜${gw[2].age}歳)</b><br>`
         + (gwWeak ? `これからの15年の中では、いちばんよい3年です。大切なことを準備しているなら、このころに目を向けておくとよいです。無理のない範囲で十分です。` : `これからの15年で、点数がいちばん高い3年です。${gwPlain ? '大切なこと' : '転職・結婚・新しい始まりなど、大切なこと'}を準備しているなら、このころは力をもらいやすい時期です。`) + `${gwAlly.length ? `とくに${gwAlly.map(x => x.Y).join(' · ')}年は、${U3B.lifeAlly(gwAlly) || '相性のよい干支の年なので'}、いっそう心強い年です。` : ''}${gwCnote}${gwBridge}${sam.length ? '' : sjBig('gw')}</div>`)
     + (sam.length
-      ? L(`<div class="combo"><b>▽ 조심하실 해(삼재) — 앞으로 15년 안에 ${sam.length}번</b><br>${sam.map(x => `${x.Y}년(${x.age}세)`).join(' · ')}<br>${U3B.lifeSam() || '삼재는'} 12년마다 3년씩 이어서 오는, 속도를 줄여 가는 때예요. 겁낼 해가 아니에요. 하던 일을 꾸준히 키우기에는 괜찮은 때예요. ${gwPlain ? '새로 크게 벌이는 일을' : '큰 계약 · 이사 · 새 사업처럼 새로 크게 벌이는 일을'} 이미 생각하고 있다면, 이 해들에는 한 번 더 살펴볼 만해요.${sjBig('samC')}</div>`,
-          `<div class="combo"><b>▽ Years to go carefully (samjae) — ${sam.length} in the next 15 years</b><br>${sam.map(x => `${x.Y} (age ${x.age})`).join(' · ')}<br>${U3B.lifeSam() || 'Samjae'} comes once every 12 years, three years in a row — a time for easing your pace. It isn’t a time to fear.${(ph => ph ? ` The first of them, ${sam[0].Y}, falls in your ${STEMS[ph.st].h}${BRANCHES[ph.br].h} decade, rated ${RATE_WORD_EN[ph.rate]} below.` : '')(phAt(sam[0].age))} It’s a fine time for steadily growing what you already do. If you’re already thinking about something big and new${gwPlain ? '' : ', such as a big contract, a move or a new business'}, these years are worth one more look.${sjBig('samC')}</div>`, `<div class="combo"><b>▽ 気をつける年(三災) — これからの15年に${sam.length}回</b><br>${sam.map(x => `${x.Y}年(${x.age}歳)`).join(' · ')}<br>${U3B.lifeSam() || '三災(さんさい)は'}、12年に一度、3年続けてめぐってくる、スピードを落として進む時期です。こわがる年ではありません。今していることを続けて伸ばすには、よい時期です。${gwPlain ? '' : '大きな契約・引っ越し・新しい事業のように、'}新しく大きく始めることをもう考えているなら、これらの年には一度見なおしてみるとよいです。${sjBig('samC')}</div>`)
-      : L(`<div class="combo"><b>삼재</b><br>앞으로 15년 안에는 조심해야 하는 3년(삼재)이 들지 않아요. 마음 놓고 일을 해 나가기 좋은 때예요.</div>`,
-          `<div class="combo"><b>Samjae</b><br>No careful years (samjae) fall within the next 15 years. It’s a good stretch to move ahead with an easy mind.</div>`, `<div class="combo"><b>三災</b><br>これから15年のあいだに、気をつける3年(三災)はめぐってきません。安心して物事を進めやすい時期です。</div>`));
+      ? L(`<div class="combo"><b>▽ 천천히 가실 해(삼재) — 앞으로 15년 안에 ${sam.length}번</b><br>${sam.map(x => `${x.Y}년(${x.age}세)`).join(' · ')}<br>${U3B.lifeSam() || '삼재는'} 12년마다 3년씩 이어서 오는, 속도를 줄여 가는 때예요. 겁낼 해가 아니에요. 하던 일을 꾸준히 키우기에는 괜찮은 때예요. ${gwPlain ? '새로 크게 벌이는 일을' : '큰 계약 · 이사 · 새 사업처럼 새로 크게 벌이는 일을'} 이미 생각하고 있다면, 이 해들에는 한 번 더 살펴볼 만해요.${sjBig('samC')}</div>`,
+          `<div class="combo"><b>▽ Years to go carefully (samjae) — ${sam.length} in the next 15 years</b><br>${sam.map(x => `${x.Y} (age ${x.age})`).join(' · ')}<br>${U3B.lifeSam() || 'Samjae'} comes once every 12 years, three years in a row — a time for easing your pace. It isn’t a time to fear.${(ph => ph ? ` The first of them, ${sam[0].Y}, falls in your ${STEMS[ph.st].h}${BRANCHES[ph.br].h} decade, rated ${RATE_WORD_EN[ph.rate]} below.` : '')(phAt(sam[0].age))} It’s a fine time for steadily growing what you already do. If you’re already thinking about something big and new${gwPlain ? '' : ', such as a big contract, a move or a new business'}, these years are worth one more look.${sjBig('samC')}</div>`, `<div class="combo"><b>▽ ゆっくり進む年(三災) — これからの15年に${sam.length}回</b><br>${sam.map(x => `${x.Y}年(${x.age}歳)`).join(' · ')}<br>${U3B.lifeSam() || '三災(さんさい)は'}、12年に一度、3年続けてめぐってくる、スピードを落として進む時期です。こわがる年ではありません。今していることを続けて伸ばすには、よい時期です。${gwPlain ? '' : '大きな契約・引っ越し・新しい事業のように、'}新しく大きく始めることをもう考えているなら、これらの年には一度見なおしてみるとよいです。${sjBig('samC')}</div>`)
+      : L(`<div class="combo"><b>삼재</b><br>앞으로 15년 안에는 천천히 갈 3년(삼재)이 들지 않아요. 마음 놓고 일을 해 나가기 좋은 때예요.</div>`,
+          `<div class="combo"><b>Samjae</b><br>No careful years (samjae) fall within the next 15 years. It’s a good stretch to move ahead with an easy mind.</div>`, `<div class="combo"><b>三災</b><br>これから15年のあいだに、ゆっくり進む3年(三災)はめぐってきません。安心して物事を進めやすい時期です。</div>`));
 
   if (sjOld || age >= 90) {   /* ==CALMFIX== LIFE-03 */
     const two = scan.slice(0, 2), samT = two.filter(x => x.sam).map(x => x.Y);
-    $('#lifePush').innerHTML = L(`<h3>밀고 나갈 때와 조심할 때 — 올해와 내년</h3>`, `<h3>When to go for it, when to be careful — this year and next</h3>`, `<h3>進んでよい時、気をつける時 — 今年と来年</h3>`)
-      + L(`<div class="combo">${age >= 100 ? '100세를 넘기신' : '연세가 높으신'} 분께는 먼 앞날의 해를 고르기보다 올해와 내년만 짚어 드려요. ${two.map((x, i) => `${x.Y}년은 ${i < two.length - 1 ? `‘${RATE_WORD[x.r]}’` : u3aJo(`‘${RATE_WORD[x.r]}’`, '이에요', '예요')}`).join(', ')}.${samT.length ? ` ${samT.map(Y => Y + '년').join(' · ')}은 조심할 해(삼재)이기도 해요. 겁낼 해가 아니라 속도를 줄여 가는 해예요.` : ''} 하루하루 편안하게 지내시는 것이 가장 좋은 운이에요.</div>`,
+    $('#lifePush').innerHTML = L(`<h3>밀고 나갈 때와 천천히 갈 때 — 올해와 내년</h3>`, `<h3>When to go for it, when to be careful — this year and next</h3>`, `<h3>進んでよい時、ゆっくり進む時 — 今年と来年</h3>`)
+      + L(`<div class="combo">${age >= 100 ? '100세를 넘기신' : '연세가 높으신'} 분께는 먼 앞날의 해를 고르기보다 올해와 내년만 짚어 드려요. ${two.map((x, i) => `${x.Y}년은 ${i < two.length - 1 ? `‘${RATE_WORD[x.r]}’` : u3aJo(`‘${RATE_WORD[x.r]}’`, '이에요', '예요')}`).join(', ')}.${samT.length ? ` ${samT.map(Y => Y + '년').join(' · ')}은 천천히 갈 해(삼재)이기도 해요. 겁낼 해가 아니라 속도를 줄여 가는 해예요.` : ''} 하루하루 편안하게 지내시는 것이 가장 좋은 운이에요.</div>`,
         `<div class="combo">${age >= 100 ? 'For someone past 100' : 'At your age'}, we point out just this year and next rather than pick years far ahead. ${two.map(x => `${x.Y} is rated ${RATE_WORD_EN[x.r]}`).join(' and ')}.${samT.length ? ` ${samT.join(' and ')} ${samT.length > 1 ? 'are' : 'is'} also a year to go carefully (samjae) — not a year to fear, just one for easing your pace.` : ''} Taking each day gently is the best luck there is.</div>`,
-        `<div class="combo">${age >= 100 ? '100歳をこえた方' : 'お年を重ねた方'}には、遠い先の年を選ぶより、今年と来年だけをお伝えします。${two.map(x => `${x.Y}年は「${RATE_WORD_JA[x.r]}」`).join('、')}です。${samT.length ? `${samT.map(Y => Y + '年').join('・')}は気をつける年(三災)でもあります。こわがる年ではなく、スピードを落として進む年です。` : ''}一日一日をおだやかにすごすことが、いちばんの運です。</div>`);
+        `<div class="combo">${age >= 100 ? '100歳をこえた方' : 'お年を重ねた方'}には、遠い先の年を選ぶより、今年と来年だけをお伝えします。${two.map(x => `${x.Y}年は「${RATE_WORD_JA[x.r]}」`).join('、')}です。${samT.length ? `${samT.map(Y => Y + '年').join('・')}はゆっくり進む年(三災)でもあります。こわがる年ではなく、スピードを落として進む年です。` : ''}一日一日をおだやかにすごすことが、いちばんの運です。</div>`);
   }
   /* round 9 — EN: the decade from 10 to 19 is "teens", not "10s" (20s, 30s … stay). JA: 「…と感じても、おかしいことではありません」 once in this tab */
   if (LANG === 'en') { const e = $('#lifeGraph'); e.innerHTML = e.innerHTML.replace(/\b10s\b/g, 'teens'); }
@@ -23889,7 +23893,7 @@ function rvAskLead(q, ev, score, picks, polSum, opt) {
       : `근데 이건 「하지 말라」는 답이 아니에요. 지금은 마음이 급해지기 쉬운 때라는 뜻이에요. 전문가의 설명을 다 들은 뒤에 정하면 덜 흔들려요. 서두르지 않아도 돼요.`});
     m8 = `오늘은 하나만 하면 돼요. 전문가에게 물어볼 것 세 가지를 적어 두는 것부터 시작했으면 좋겠어요. 그리고 하나만 지켜봤으면 좋겠어요. 설명을 듣고 난 뒤에 마음이 가벼워지는지, 무거워지는지요.`;
     m8 = ASK_PRO.ko.m8(pk); m11done = true;   /* 전문가 갈래에는 「상대 쪽도 궁금하실 거예요 · 직접 묻거나」를 붙이지 않는다 */
-    box = {vh: ASK_PRO.ko.vh, vt: ASK_PRO.ko.vt(pk, be), vd: `여기서는 마음의 준비 쪽만 봐요 — ${ready}`, hideAdv: true};
+    box = {vh: ASK_PRO.ko.vh, vt: ASK_PRO.ko.vt(pk, be), vd: ASK_PRO.ko.vd(pk), hideAdv: true};
   } else if (qtype === 'yesno' && cls === 'brk') {
     /* 되돌리기 어려운 결정 — 대신 정하지 않는다. 낮은 판정에서도 「권하지 않아요」「다시 고르는 게 먼저」까지만 */
     const bh = ['결론부터 말하면, 지금 이대로 정하는 건 권하지 않아요. 다시 고르는 게 먼저예요.',
@@ -24446,7 +24450,7 @@ function rvGungLead(c, opt) {
       P.push({dev: 'M3', t: X.pro.m3({ready, sumTxt})});
       P.push({dev: 'M4·M5', t: score >= 2 ? (cond ? X.pro.cond({card: cname(cond), todo}) : X.pro.free) : X.pro.low});
       m8 = PR.m8(pk); m11done = true;
-      box = Object.assign({hideAdv: true}, X.pro.box(ready), {vh: PR.vh, vt: PR.vt(pk, be)});
+      box = Object.assign({hideAdv: true}, X.pro.box(ready), {vh: PR.vh, vt: PR.vt(pk, be), vd: PR.vd(pk)});
     } else if (qtype === 'yesno' && cls === 'brk') {
       /* 되돌리기 어려운 결정 — 대신 정하지 않는다. 낮은 판정에서도 「권하지 않아요」「다시 고르는 게 먼저」까지만 */
       P.push({dev: 'M2', t: X.brk.m2({score, neg: neg && REAL_NEG.test(String(q))})});
@@ -26879,7 +26883,7 @@ NY_T.ko = (() => {
     const tip = {3: '좋은 달을 넓게 써도 되는 때예요', 2: '한 해의 흐름을 그대로 따라가면 되는 때예요', 1: '조심할 달에는 한 번 더 천천히 가면 되는 때예요'}[c.rate];
     return `${head}, ${body}, 인생 지도의 등급이 ‘${RATE[c.rate]}’${jong(RATE[c.rate]) ? '이라' : '라'} ${tip}.`; };
   const sam = N => { if (!N.sam.on) return ''; const F = N.F, plain = N.grp !== 'adult' || N.band === 'elder';
-    return `${jo(pil('year', F.s.year), '을', '를')} 기준으로 셈하면 ${N.Y}년은 조심할 해(삼재) 세 해 가운데 ${['첫', '둘째', '마지막'][N.sam.idx]} 해예요. ${MW[F.mb]} ${img(N)}에게도 겁낼 해가 아니라 속도를 줄여 가는 해라 <b class="ny-do">${N.grp === 'eldest' ? '하루하루 편안하게 지내시면 돼요' : N.grp === 'baby' ? '새 자리는 천천히 익혀 주면 돼요' : N.grp === 'kid' ? '새로 시작하는 일은 어른과 한 번 더 이야기해 보면 돼요' : plain ? '새로 크게 벌이는 일만 한 번 더 살펴보면 돼요' : '큰 계약 · 이사처럼 새로 크게 벌이는 일만 한 번 더 살펴보면 돼요'}.</b>`; };
+    return `${jo(pil('year', F.s.year), '을', '를')} 기준으로 셈하면 ${N.Y}년은 천천히 갈 해(삼재) 세 해 가운데 ${['첫', '둘째', '마지막'][N.sam.idx]} 해예요. ${MW[F.mb]} ${img(N)}에게도 겁낼 해가 아니라 속도를 줄여 가는 해라 <b class="ny-do">${N.grp === 'eldest' ? '하루하루 편안하게 지내시면 돼요' : N.grp === 'baby' ? '새 자리는 천천히 익혀 주면 돼요' : N.grp === 'kid' ? '새로 시작하는 일은 어른과 한 번 더 이야기해 보면 돼요' : plain ? '새로 크게 벌이는 일만 한 번 더 살펴보면 돼요' : '큰 계약 · 이사처럼 새로 크게 벌이는 일만 한 번 더 살펴보면 돼요'}.</b>`; };
   /* 성별을 고르지 않은 사람 — 10년 흐름의 이름을 말하는 곳마다 화면의 다른 탭과 같은 안내(deepT().f.dGender)를 붙인다 */
   const gCav = N => (N.noG && N.grp !== 'eldest' ? '성별을 고르지 않아서 여성 기준으로 셈했어요' : '');
   const gnote = N => (N.noG && N.grp !== 'eldest' ? ((typeof deepT === 'function' && deepT().f && deepT().f.dGender) || '10년 흐름의 방향은 성별에 따라 달라져요. 성별을 고르지 않아서 여성 기준으로 셈했어요. 성별을 고르면 더 정확해요.') : '');
@@ -27598,7 +27602,7 @@ NY_T.ja = (() => {
     const tip = {3: '好調の月を広く使える時期です', 2: '一年の流れにそのまま乗ればよい時期です', 1: 'ゆっくりの月には、もう一段ゆっくり進めばよい時期です'}[c.rate];
     return `${head}、${body}、「人生の地図」での評価が「${RATE[c.rate]}」なので、${tip}。`; };
   const sam = N => { if (!N.sam.on) return ''; const F = N.F, plain = N.grp !== 'adult' || N.band === 'elder';
-    return `${pil('year', F.s.year)}から数えると、${N.Y}年は気をつける年(三災・さんさい)の三年のうち${['最初の', '二番目の', '最後の'][N.sam.idx]}年です。${MW[F.mb]}の${img(N)}にとっても、こわがる年ではなくスピードを落として進む年なので、<b class="ny-do">${N.grp === 'eldest' ? '一日一日をおだやかにすごせば十分です' : N.grp === 'baby' ? '新しい場所にはゆっくり慣らしてあげれば大丈夫です' : N.grp === 'kid' ? '新しく始めることは、大人ともう一度話してみれば大丈夫です' : plain ? '新しく大きく始めることだけ、もう一度見なおせば大丈夫です' : '大きな契約や引っ越しのように、新しく大きく始めることだけ、もう一度見なおせば大丈夫です'}。</b>`; };
+    return `${pil('year', F.s.year)}から数えると、${N.Y}年はゆっくり進む年(三災・さんさい)の三年のうち${['最初の', '二番目の', '最後の'][N.sam.idx]}年です。${MW[F.mb]}の${img(N)}にとっても、こわがる年ではなくスピードを落として進む年なので、<b class="ny-do">${N.grp === 'eldest' ? '一日一日をおだやかにすごせば十分です' : N.grp === 'baby' ? '新しい場所にはゆっくり慣らしてあげれば大丈夫です' : N.grp === 'kid' ? '新しく始めることは、大人ともう一度話してみれば大丈夫です' : plain ? '新しく大きく始めることだけ、もう一度見なおせば大丈夫です' : '大きな契約や引っ越しのように、新しく大きく始めることだけ、もう一度見なおせば大丈夫です'}。</b>`; };
   /* 性別を選んでいない人 — 10年の流れの名前を言うところには、ほかのタブと同じお知らせ(deepT().f.dGender)をそえる */
   const gOn = N => N.noG && N.grp !== 'eldest';
   const gnote = N => (gOn(N) ? ((typeof deepT === 'function' && deepT().f && deepT().f.dGender) || '10年の流れの向きは、性別で変わります。性別が選ばれていないので、女性の場合の数え方で出しています。性別を選ぶと、より正確になります。') : '');
@@ -30865,7 +30869,7 @@ try { if (typeof window.waitBoot === 'function') window.waitBoot(true); } catch 
       else if (L3 === 'en') S.push(`Your first decade of luck, ${F.g.en}, begins in ${Y}, the year you turn ${F.from}.`);
       else S.push(`最初の10年の大きな流れは、${F.from}歳になる${Y}年に${F.g.ja}で始まります。`);
     }
-    /* 앞으로 15년 — 「밀고 나갈 때와 조심할 때」 카드의 ▲ 3년과 ▽ 삼재(그해의 흐름 · 그해의 내 숫자 · 띠의 궁합으로 고른 것) */
+    /* 앞으로 15년 — 「밀고 나갈 때와 천천히 갈 때」 카드의 ▲ 3년과 ▽ 삼재(그해의 흐름 · 그해의 내 숫자 · 띠의 궁합으로 고른 것) */
     const combos = [...D.querySelectorAll('#lifePush .combo')];
     const up = combos.find(c => /^▲/.test(tx(c, 'b'))), dn = combos.find(c => /^▽/.test(tx(c, 'b')));
     const w = up ? tx(up, 'b').match(/(\d{4})\D{1,3}(\d{4})(?:\D+?(\d{1,3})\D{1,3}(\d{1,3}))?/) : null;
@@ -31904,7 +31908,7 @@ function auTopicOf(q) {
       [/그 무렵에 준비를 한 번 더 다져 두면 좋아요\./, ['$&', '그 무렵엔 준비를 한 번 더 다져 두면 돼요.', '그 무렵에 해 둔 준비를 한 번 더 살펴 두면 좋아요.'], 0, 'tt'],
       [/「([^」]+)」에 대해 오늘 할 것 하나를 다시 적어 둘게요\./, ['$&', '「$1」의 첫걸음을 하나만 적어 둘게요.', '「$1」, 오늘은 이것 하나면 돼요.'], 0, 'first'],
       [/이 첫걸음도 쉬워요\./, ['$&', '{n}의 첫걸음도 쉬워요.', '이 첫걸음이 한결 가벼워져요.'], 0, 'firstT'],
-      [/그리고 올해는 조심할 해\(삼재, 「인생 지도」 참고\)이기도 해요\. 알아보고 준비하는 일은 올해와 잘 맞아요\. 근데 큰 계약이나 되돌리기 어려운 결정은 한 번 더 확인했으면 좋겠어요\./, ['그리고 올해는 삼재라, 큰 계약이나 되돌리기 어려운 결정은 한 번 더 확인했으면 좋겠어요.', '올해가 삼재(「인생 지도」 참고)라, {n}에서도 되돌리기 어려운 결정은 한 번 더 확인했으면 좋겠어요.'], 1, 'sam'],
+      [/그리고 올해는 천천히 갈 해\(삼재, 「인생 지도」 참고\)이기도 해요\. 알아보고 준비하는 일은 올해와 잘 맞아요\. 근데 큰 계약이나 되돌리기 어려운 결정은 한 번 더 확인했으면 좋겠어요\./, ['그리고 올해는 삼재라, 큰 계약이나 되돌리기 어려운 결정은 한 번 더 확인했으면 좋겠어요.', '올해가 삼재(「인생 지도」 참고)라, {n}에서도 되돌리기 어려운 결정은 한 번 더 확인했으면 좋겠어요.'], 1, 'sam'],
       [/두 장씩 짝지어 보면, 따로 챙길 점이 있어요\./, ['{n}에서 두 장씩 짝지어 보면, 하나 더 챙길 점이 있어요.', '카드를 둘씩 묶어 보면, {n}에 따로 챙길 점이 있어요.', '짝으로 읽으면 {n}에 이런 점이 보여요.'], 1, 'pairH'],
       /* 「이 일 · 이 질문」 — 물으신 그 일의 이름으로 */
       [/이 일(을|이|은|과|에|의|로|도|보다|만)(?=[\s.,)]|$)/g, null, 0, 'ii'],
@@ -31995,7 +31999,7 @@ function auTopicOf(q) {
       [/この答えは、今の流れを見たものです。決まった未来を言い切るものではありません。状況が変わったら、もう一度たずねても大丈夫です。/, ['{n}のこの答えも、今の流れを見たものです。状況が変わったら、もう一度たずねても大丈夫です。', 'この答えも、決まった未来ではなく今の流れです。', '{n}の流れが変わったら、そのときもう一度たずねても大丈夫です。'], 1, 'm10'],
       [/状況が変われば、答えも変わります。/, ['$&', '{n}の状況が変われば、答えも変わります。', '状況が動けば、答えも動きます。'], 0, 'sit'],
       [/でも、「いつ」は、待っていれば来る日付ではありません。/, ['$&', 'でも、{n}の「いつ」は、待っていれば来る日付ではありません。', 'ただ、時期は待てば来る日付ではありません。'], 0, 'when'],
-      [/それから、今年は気をつける年\(三災・「人生の地図」参照\)でもあります。調べることと準備することは、今年によく合います。でも、大きな契約や、やり直しのきかない決断は、もう一度確かめてほしいです。/, ['今年は三災の年でもあるので、大きな契約や、やり直しのきかない決断は、もう一度確かめてほしいです。', '今年は三災(「人生の地図」参照)なので、{n}でも、やり直しのきかない決断はもう一度確かめてほしいです。'], 1, 'sam'],
+      [/それから、今年はゆっくり進む年\(三災・「人生の地図」参照\)でもあります。調べることと準備することは、今年によく合います。でも、大きな契約や、やり直しのきかない決断は、もう一度確かめてほしいです。/, ['今年は三災の年でもあるので、大きな契約や、やり直しのきかない決断は、もう一度確かめてほしいです。', '今年は三災(「人生の地図」参照)なので、{n}でも、やり直しのきかない決断はもう一度確かめてほしいです。'], 1, 'sam'],
       [/二枚ずつ組にして見ると、別に気をつける点があります。/, ['{n}で二枚ずつ組にして見ると、もうひとつ気をつける点があります。', '二枚ずつ見ると、{n}について別に気をつける点があります。', '組にして読むと、{n}にこんな点が見えます。'], 1, 'pairH'],
       [/はっきりと、支えるほうにかたむいています。/, ['$&', '{n}は、はっきりと、支えるほうにかたむいています。', '流れははっきり、支える側にあります。'], 0, 'tone'],
       [/支えるほうにかたむいていますが、余裕が大きいわけではありません。/, ['$&', '{n}は、支えるほうにかたむいていますが、余裕が大きいわけではありません。', '支える側ですが、余裕は少しです。'], 0, 'tone'],
@@ -32686,6 +32690,14 @@ html:not(.st-dark) #newyear{--ntR:#b13630}
 .rt-ev.is-past b{color:var(--dim)}
 /* P3. 수비학 아홉 칸의 「0」 — 가는 글씨 · 옅은 먹은 그대로, 투명도만 뺀다: 2.9 → 5.4:1 */
 .nm-g9 li.is-0 b{opacity:1}
+/* P4. 누르는 자리를 44px로(2026-12-18 주인 「응 고쳐」) — 보이는 모양 · 자리는 그대로, 손가락이 닿는 넓이만 넓힌다.
+   신년 탭 그림의 돌(40 → 44: 돌 그림은 한가운데 그대로) · 달 단추(42 → 44) · 낱말 풀이 단추(40 ~ → 44 ~) · 「기억하기 / 괜찮아요」(42 → 44) · 「저장된 정보 지우기」(40 → 44) */
+.nt-stone{width:44px;height:44px}
+.nt-mlink::after{top:-6px;bottom:-6px}
+.ql-term::after{top:-13px;bottom:-13px}
+#sanRemQ .rq-yes,#sanRemQ .rq-no,#forget{position:relative}
+#sanRemQ .rq-yes::after,#sanRemQ .rq-no::after{content:"";position:absolute;left:0;right:0;top:-2px;bottom:-2px}
+#forget::after{content:"";position:absolute;left:0;right:0;top:-2px;bottom:-2px}
 </style>
 <style data-a11y="kb">
 /* A11Y · 키보드로 위로 거슬러 갈 때(Shift+Tab) 초점 받은 칸이 위에 붙은 탭 줄 · 따라오는 섹션 제목 밑에 가려지지 않게 — 키보드를 쓰는 동안만(html.a11y-kb), 보이는 모양은 그대로 */
