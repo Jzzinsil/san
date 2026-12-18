@@ -1667,8 +1667,9 @@ body.san-inapp #langSwitch{top:calc(var(--sanStripH,0px) + 14px)}
 <script>
 /* ==GA2== 모든 기록에 SAN 버전을 붙인다(배포 전후를 견줄 수 있게) — 아래 꼬리말의 「SAN v…」와 같은 숫자여야 한다. 주인 · 작업자의 기기(#me-on)는 「내부」 표시.
    방문 집계 블록(아래 <script>)은 한 글자도 건드리지 않으려고 따로 둔다 — 값은 같은 줄(dataLayer)에 먼저 넣어 두면 GA가 뜬 뒤 차례대로 읽는다 */
-window.SAN_VER = '3.45.8';
-(function () { var q = window.dataLayer = window.dataLayer || []; function g() { q.push(arguments); } g('set', {san_ver: window.SAN_VER});
+window.SAN_VER = '3.45.9';
+/* v3.45.9: GA는 set 으로 넣은 새 이름의 값을 보내지 않는다(실제 요청으로 확인) — 버전은 사용자 속성(첫 page_view 에도 실린다)과 sanTrack 의 기록마다 넣는다 */
+(function () { var q = window.dataLayer = window.dataLayer || []; function g() { q.push(arguments); } g('set', 'user_properties', {san_ver: window.SAN_VER});
   try { if (localStorage.getItem('san_me') === '1') g('set', {traffic_type: 'internal'}); } catch (e) {} })();
 </script>
 <!-- GA4: 방문 수와 이름 없는 사용 기록(어느 탭 · 카드를 열었는지, 질문의 갈래 등)만 센다. 이름 · 생년월일 · 시간 · 장소 · 상대 정보 · 질문 글은 보내지 않는다.
@@ -2138,7 +2139,7 @@ gtag('config', 'G-L7QPQ5GGL7', {page_location: window.sanPageLoc ? window.sanPag
         <span data-en="Your personal details are never sent to a server. They are saved in this browser only if you turn on “Remember”, and you can delete them any time." data-ja="ご入力の個人情報がサーバーに送られることは一切ありません。「記憶する」をオンにされた場合だけこのブラウザに保存され、いつでも消していただけます。">입력하신 개인 정보는 서버로 보내지 않습니다. 「기억하기」를 켜신 경우에만 이 브라우저에 저장되며, 언제든 지우실 수 있습니다.</span><br>
         <span data-en="This reading is for fun. What you choose always matters more than what the sky says." data-ja="このリーディングは楽しみのためのものです。空の流れよりも、あなたご自身の選択のほうが、いつも大きな力を持っています。">이 리딩은 재미로 보시는 것입니다. 하늘의 흐름보다 스스로 내리시는 선택이 언제나 더 큰 힘을 가집니다.</span><br>
         <span data-en="We use Google Analytics to count visits and which tabs and cards are used (no names, birth data or question words are sent)." data-ja="訪問者の数と、どのタブやカードが使われているかを数えるために、Google Analyticsを使っています(お名前・生年月日・ご質問の文章は送りません)。">방문 수와 어느 탭 · 카드가 쓰이는지를 세기 위해 Google Analytics를 사용합니다(이름 · 생년월일 · 질문 글은 보내지 않습니다).</span><br>
-        <span style="letter-spacing:.2em">SAN v3.45.8</span><br>
+        <span style="letter-spacing:.2em">SAN v3.45.9</span><br>
         <span id="drHowRow"><a id="drHow" href="https://jzzinsil.github.io/san/how/" target="_blank" rel="noopener" style="display:inline-block;padding:9px 6px;font-size:calc(14px * var(--stB, 1));color:var(--dim);text-decoration:underline" data-en="How SAN calculates" data-ja="SANの計算のしかた">SAN은 어떻게 계산하나요</a><br></span>
         <span id="drWhyRow"><a id="drWhy" href="https://jzzinsil.github.io/san/why/" target="_blank" rel="noopener" style="display:inline-block;padding:9px 6px;font-size:calc(14px * var(--stB, 1));color:var(--dim);text-decoration:underline" data-en="Why I made SAN" data-ja="SANをつくった理由">SAN을 만든 이유</a><br></span>
         <a href="#privacy" id="pvFoot" style="display:inline-block;padding:9px 6px;font-size:calc(14px * var(--stB, 1));font-weight:700;color:var(--muted);text-decoration:underline" data-en="Privacy" data-ja="プライバシーと外部送信">개인정보 처리방침</a><br>
@@ -6640,7 +6641,7 @@ const $ = s => document.querySelector(s);
 const elCls = i => 'el-' + ELEMENTS[i].cls;
 const scrollMode = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 /* 숫자 세기 — 어떤 탭 · 어떤 종류의 질문이 많은지만 센다. 질문 문장 · 이름 · 생년월일 · 뽑은 카드는 보내지 않는다 */
-const sanTrack = (name, params) => { try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {} };
+const sanTrack = (name, params) => { try { if (typeof gtag === 'function') gtag('event', name, Object.assign({san_ver: window.SAN_VER || ''}, params || {})); } catch (e) {} };   /* ==GA2== 기록마다 SAN 버전 */
 const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* 나라/도시 셀렉트 — 큰 도시를 위로, 나머지는 가나다순 그대로 */
