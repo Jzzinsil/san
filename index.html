@@ -2129,7 +2129,7 @@ gtag('config', 'G-L7QPQ5GGL7', {page_location: window.sanPageLoc ? window.sanPag
         <span data-en="Your personal details are never sent to a server. They are saved in this browser only if you turn on “Remember”, and you can delete them any time." data-ja="ご入力の個人情報がサーバーに送られることは一切ありません。「記憶する」をオンにされた場合だけこのブラウザに保存され、いつでも消していただけます。">입력하신 개인 정보는 서버로 보내지 않습니다. 「기억하기」를 켜신 경우에만 이 브라우저에 저장되며, 언제든 지우실 수 있습니다.</span><br>
         <span data-en="This reading is for fun. What you choose always matters more than what the sky says." data-ja="このリーディングは楽しみのためのものです。空の流れよりも、あなたご自身の選択のほうが、いつも大きな力を持っています。">이 리딩은 재미로 보시는 것입니다. 하늘의 흐름보다 스스로 내리시는 선택이 언제나 더 큰 힘을 가집니다.</span><br>
         <span data-en="We use Google Analytics to count visits and which tabs and cards are used (no names, birth data or question words are sent)." data-ja="訪問者の数と、どのタブやカードが使われているかを数えるために、Google Analyticsを使っています(お名前・生年月日・ご質問の文章は送りません)。">방문 수와 어느 탭 · 카드가 쓰이는지를 세기 위해 Google Analytics를 사용합니다(이름 · 생년월일 · 질문 글은 보내지 않습니다).</span><br>
-        <span style="letter-spacing:.2em">SAN v3.45.6</span><br>
+        <span style="letter-spacing:.2em">SAN v3.45.7</span><br>
         <span id="drHowRow"><a id="drHow" href="https://jzzinsil.github.io/san/how/" target="_blank" rel="noopener" style="display:inline-block;padding:9px 6px;font-size:calc(14px * var(--stB, 1));color:var(--dim);text-decoration:underline" data-en="How SAN calculates" data-ja="SANの計算のしかた">SAN은 어떻게 계산하나요</a><br></span>
         <span id="drWhyRow"><a id="drWhy" href="https://jzzinsil.github.io/san/why/" target="_blank" rel="noopener" style="display:inline-block;padding:9px 6px;font-size:calc(14px * var(--stB, 1));color:var(--dim);text-decoration:underline" data-en="Why I made SAN" data-ja="SANをつくった理由">SAN을 만든 이유</a><br></span>
         <a href="#privacy" id="pvFoot" style="display:inline-block;padding:9px 6px;font-size:calc(14px * var(--stB, 1));font-weight:700;color:var(--muted);text-decoration:underline" data-en="Privacy" data-ja="プライバシーと外部送信">개인정보 처리방침</a><br>
@@ -26945,7 +26945,7 @@ NY_T.ko = (() => {
     const s2 = `${C}에서는 ${jo(sE, '이', '가')} 가장 세서 ‘${ROLE[N.F.grpOf(F.strong)]}’${jong(ROLE[N.F.grpOf(F.strong)]) ? '이' : '가'} 먼저 보이고, ${jo(wE, '은', '는')} ${F.cnt[F.weak] ? '가장 옅어서' : `${N.n8 === 8 ? '여덟' : '여섯'} 글자에 없어서`} 일부러 챙길 때 살아나요.`;
     const s3 = `생일 숫자 ${F.lp}의 길을 걷고, 해 별자리는 ${sign(F.sun)}${F.moonSure ? `, 달 별자리는 ${sign(F.moon)}` : ''}${jong(sign(F.moonSure ? F.moon : F.sun)) ? '이에요' : '예요'}.`;
     return [s1, s2, s3]; };
-  const UI = {pills: N => [`${N.Y} 총운`, '월별 운세', '타고난 나'], pillsL: '보는 방법', chartT: '한 해의 길', chartS: '음력 정월부터 섣달까지 · ◎ 좋음 · ○ 무난 · △ 조심',
+  const UI = {pills: N => [`${N.Y} 총운`, '월별 운세', '타고난 나'], pillsL: '보는 방법', chartT: '한 해의 길', chartS: '양력 시작일과 그 아래 음력 달 · ◎ 좋음 · ○ 무난 · △ 조심',
     start: N => `${dS(N.MO[0].sd)} 출발`, topicsL: '갈래', topic0: '총운', months: '음력 달', prev: '이전 달', next: '다음 달', kwT: N => `${N.Y}년의 열쇳말 셋`,
     meT: N => '타고난 나', meLink: '사주 탭에서 더 보기 ›', fest: k => FEST[k], festD: (k, d) => `${FEST[k]} ${dS(d)}`,
     d0: mo => dS(mo.sd), tick: mo => (mo.leap ? `윤${mo.lm}월` : LMN[mo.lm] || `${mo.lm}월`), bigN: mo => String(mo.lm), bigS: mo => (mo.leap ? '윤달' : LMN[mo.lm] || '월'),
@@ -27307,7 +27307,7 @@ NY_T.en = (() => {
     return [`${baby ? 'The little one is like' : 'You’re'} ${me0(N)}.`,
       `In ${chart(N)}, ${sE} is the strongest, so ${RL[N.F.grpOf(F.strong)]} shows first, while ${wE} ${F.cnt[F.weak] ? 'is the thinnest' : `isn’t among ${L8(N)}`} and comes alive when tended on purpose.`,
       `${baby ? 'The little one walks' : 'You walk'} the road of Life Path ${F.lp}, with the Sun in ${sign(F.sun)}${F.moonSure ? ` and the Moon in ${sign(F.moon)}` : ''}.`]; };
-  const UI = {pills: N => ['Overview', 'Monthly', baby ? 'By nature' : 'Your nature'], pillsL: 'Views', chartT: 'The year’s path', chartS: 'Lunar months 1 to 12 · ◎ Good · ○ Fair · △ Caution',
+  const UI = {pills: N => ['Overview', 'Monthly', baby ? 'By nature' : 'Your nature'], pillsL: 'Views', chartT: 'The year’s path', chartS: 'Start dates, lunar months below · ◎ Good · ○ Fair · △ Caution',
     start: N => `Starts ${dS(N.MO[0].sd)}`, topicsL: 'Areas', topic0: 'Overall', months: 'Lunar months', prev: 'Previous month', next: 'Next month', kwT: N => `Three key words for ${N.Y}`,
     meT: N => (N.grp === 'baby' ? 'The little one’s nature' : 'Your nature'), meLink: 'More in the Saju tab ›', fest: k => FEST[k], festD: (k, d) => `${FEST[k]} ${dS(d)}`,
     d0: mo => `${mo.sd.m}/${mo.sd.d}`, tick: mo => (mo.leap ? `L${mo.lm}` : String(mo.lm)), bigN: mo => String(mo.lm), bigS: mo => (mo.leap ? 'leap' : 'month'),
@@ -27667,7 +27667,7 @@ NY_T.ja = (() => {
       `${C}では${sE}の気がいちばん強いので「${ROLE[N.F.grpOf(F.strong)]}」が先に出て、${wE}の気は${F.cnt[F.weak] ? 'いちばん弱いので' : `${N.n8 === 8 ? '八つ' : '六つ'}の文字にないので`}、意識して補うと生きてきます。`,
       `誕生日の数字は${F.lp}、太陽星座は${sign(F.sun)}${F.moonSure ? `、月星座は${sign(F.moon)}` : ''}です。`]; };
   const mFullJ = mo => (mo.leap ? `旧暦閏${mo.lm}月` : mo.lm === 1 ? '旧暦1月(正月)' : `旧暦${mo.lm}月`);
-  const UI = {pills: N => [`${N.Y}年 総運`, '月ごとの運勢', '生まれつき'], pillsL: '表示', chartT: '一年の道のり', chartS: '旧暦の正月から12月まで · ◎ 好調 · ○ まずまず · △ ゆっくり',
+  const UI = {pills: N => [`${N.Y}年 総運`, '月ごとの運勢', '生まれつき'], pillsL: '表示', chartT: '一年の道のり', chartS: '始まる日と、その下に旧暦の月 · ◎ 好調 · ○ まずまず · △ ゆっくり',
     start: N => `${dS(N.MO[0].sd)}に出発`, topicsL: '分野', topic0: '総運', months: '旧暦の月', prev: '前の月', next: '次の月', kwT: N => `${N.Y}年のキーワード三つ`,
     meT: N => '生まれつきの自分', meLink: '四柱推命のタブでくわしく ›', fest: k => FEST[k], festD: (k, d) => `${FEST[k]} ${dS(d)}`,
     d0: mo => dS(mo.sd), tick: mo => (mo.leap ? `閏${mo.lm}月` : mo.lm === 1 ? '正月' : `${mo.lm}月`), bigN: mo => String(mo.lm), bigS: mo => (mo.leap ? '閏月' : mo.lm === 1 ? '正月' : '月'),
@@ -27706,7 +27706,7 @@ function ntPathHTML(N, P) {
   const lab = `<span class="nt-go0${side}" aria-hidden="true" style="left:${pct(mp.x)};top:${t0}px">${cur ? P.lab.now : P.UI.start(N)}</span>`;
   const stones = pos.map(p => { const mo = p.mo, b = mo.rank !== undefined, c = !!mo.care, t = p.row * (RH + GAP);
     return `<button type="button" class="nt-stone r${mo.rate}${b ? ' is-best' : ''}${c ? ' is-care' : ''}${mo.now ? ' is-now' : ''}${mo.past ? ' is-past' : ''}" data-nt-k="${mo.k}" aria-label="${P.UI.stone(N, mo)}" style="left:${pct(p.x)};top:${p.y}px"></button>`
-      + `<span class="nt-tk${mo.fest.length ? ' is-fest' : ''}${mo.now ? ' is-now' : ''}${String(P.UI.tick(mo)).length > 2 && !/\d/.test(P.UI.tick(mo)) ? ' is-long' : ''}" aria-hidden="true" style="left:${pct(p.x)};top:${t + 65}px"><b>${P.UI.tick(mo)}</b>${P.UI.d0(mo)}</span>`; }).join('');
+      + `<span class="nt-tk${mo.fest.length ? ' is-fest' : ''}${mo.now ? ' is-now' : ''}" aria-hidden="true" style="left:${pct(p.x)};top:${t + 65}px"><b>${P.UI.mcB(mo)}</b>${P.UI.mcL(mo)}</span>`; }).join('');
   return `<div class="nt-path" role="group" aria-label="${P.UI.chartT}" style="height:${H}px"><svg class="nt-road" viewBox="0 0 ${cols} ${H}" preserveAspectRatio="none" aria-hidden="true" focusable="false">${base}${wave}<path class="nt-rd2" d="M${f(mp.x)} ${t0 + LANE - 2} L${f(mp.x)} ${mp.y - 11}"/></svg>${lab}${stones}</div>`;
 }
 /* 길의 범례 — 첫 줄은 「음력 정월부터 섣달까지」, 다음 줄부터 그린 표시와 낱말(◎ 좋음 · ○ 무난 · △ 조심 · 겹테 좋은 달 · 채운 세모 조심할 달 · 붉은 점 명절). 낱말은 언어 묶음의 chartS 에서 */
