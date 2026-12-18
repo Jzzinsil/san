@@ -2127,7 +2127,7 @@ gtag('config', 'G-L7QPQ5GGL7', {page_location: window.sanPageLoc ? window.sanPag
         <span data-en="Your personal details are never sent to a server. They are saved in this browser only if you turn on “Remember”, and you can delete them any time." data-ja="ご入力の個人情報がサーバーに送られることは一切ありません。「記憶する」をオンにされた場合だけこのブラウザに保存され、いつでも消していただけます。" data-ko="입력하신 개인 정보는 서버로 보내지 않습니다. 「기억하기」를 켜신 경우에만 이 브라우저에 저장되며, 언제든 지우실 수 있습니다.">Your personal details are never sent to a server. They are saved in this browser only if you turn on “Remember”, and you can delete them any time.</span><br>
         <span data-en="This reading is for fun. What you choose always matters more than what the sky says." data-ja="このリーディングは楽しみのためのものです。空の流れよりも、あなたご自身の選択のほうが、いつも大きな力を持っています。" data-ko="이 리딩은 재미로 보시는 것입니다. 하늘의 흐름보다 스스로 내리시는 선택이 언제나 더 큰 힘을 가집니다.">This reading is for fun. What you choose always matters more than what the sky says.</span><br>
         <span data-en="We use Google Analytics to count visits and which tabs and cards are used (no names, birth data or question words are sent)." data-ja="訪問者の数と、どのタブやカードが使われているかを数えるために、Google Analyticsを使っています(お名前・生年月日・ご質問の文章は送りません)。" data-ko="방문 수와 어느 탭 · 카드가 쓰이는지를 세기 위해 Google Analytics를 사용합니다(이름 · 생년월일 · 질문 글은 보내지 않습니다).">We use Google Analytics to count visits and which tabs and cards are used (no names, birth data or question words are sent).</span><br>
-        <span style="letter-spacing:.2em">SAN v3.45.5</span><br>
+        <span style="letter-spacing:.2em">SAN v3.45.6</span><br>
         <span id="drHowRow"><a id="drHow" href="https://jzzinsil.github.io/san/en/how/" target="_blank" rel="noopener" style="display:inline-block;padding:9px 6px;font-size:calc(14px * var(--stB, 1));color:var(--dim);text-decoration:underline" data-en="How SAN calculates" data-ja="SANの計算のしかた" data-ko="SAN은 어떻게 계산하나요">How SAN calculates</a><br></span>
         <span id="drWhyRow"><a id="drWhy" href="https://jzzinsil.github.io/san/en/why/" target="_blank" rel="noopener" style="display:inline-block;padding:9px 6px;font-size:calc(14px * var(--stB, 1));color:var(--dim);text-decoration:underline" data-en="Why I made SAN" data-ja="SANをつくった理由" data-ko="SAN을 만든 이유">Why I made SAN</a><br></span>
         <a href="#privacy" id="pvFoot" style="display:inline-block;padding:9px 6px;font-size:calc(14px * var(--stB, 1));font-weight:700;color:var(--muted);text-decoration:underline" data-en="Privacy" data-ja="プライバシーと外部送信" data-ko="개인정보 처리방침">Privacy</a><br>
@@ -26371,9 +26371,9 @@ function nyRels(F, br) {
    ◎: 없던 기운이 윗글자로(fill) · 아랫글자로(bfill) 들어오거나 약하던 기운을 보태 준다(boost). △: 넘치는 기운이 윗글자로(over) · 아랫글자로(bover) 더해지거나, 위아래가 같은 기운인데 날의 글자와 겹치거나 부딪힌다(dbl) */
 function nyWhy(e, rate) { return rate === 3 ? (e.ks === 'fill' ? 'fill' : e.kb === 'fill' ? 'bfill' : 'boost') : rate === 1 ? (e.ks === 'over' ? 'over' : e.kb === 'over' ? 'bover' : 'dbl') : ''; }
 /* 한 사람의 「그해」 사실 묶음 */
-function nyFacts(R, inp, now) {
+function nyFacts(R, inp, now, Yf) {   // ==PRE== Yf: 해를 정해 줄 때(지난 음력 해의 남은 달)
   now = now || new Date();
-  const Y = nyYear(now), F = window.xrFacts(R, inp, new Date(Y, 11, 31, 12)), D = F && F.D;   // 그해 12월 31일 기준 — 그해에 되는 나이 · 그해에 지나는 10년
+  const Y = Yf || nyYear(now), F = window.xrFacts(R, inp, new Date(Y, 11, 31, 12)), D = F && F.D;   // 그해 12월 31일 기준 — 그해에 되는 나이 · 그해에 지나는 10년
   if (!D || !F.yrs || F.yrs.cur.Y !== Y) return null;
   const ds = F.ds, yst = nyMd(Y - 4, 10), ybr = nyMd(Y - 4, 12), yc = F.yrs.cur, yRel = nyRels(F, ybr);
   /* 나이 띠는 오늘의 만 나이로(다른 탭과 같다) — 지금 17세면 그해에 19세가 되어도 청소년판. N.age 는 「2027년(19세)」 같은 표시에만 쓰는 그해의 나이 */
@@ -27816,8 +27816,33 @@ function nyMount() {
   box.hidden = !html; box.innerHTML = html;
   if (tz) { tz.hidden = !tease; tz.innerHTML = tease; }
   window.__nyFacts = N;   // 시험 · 점검용(이 기기 안에만 있다)
+  if (html && N) ntPre(box, N, R, inp, now);   // ==PRE==
   if (html) { ntUI.k = (ntQ('.nt-mb[aria-selected="true"]', box) || {dataset: {}}).dataset.ntK !== undefined ? +ntQ('.nt-mb[aria-selected="true"]', box).dataset.ntK : -1; requestAnimationFrame(() => ntCenter(box, false)); }
   nyWatch();
+}
+/* ==PRE== (2026-12-18 주인: 「양력 2026년 12월도 넣어줘」) 설 전에 열면 달 줄이 2월에야 시작해서 지금 달이 없다 —
+   아직 끝나지 않은 지난 음력 해의 달(지금 지나는 달 … 섣달)을 달 줄 맨 앞에 넣는다. 그 달들의 글 · 등급은 그 달이 속한 해(Y − 1)의 풀이를 그대로 만든 것이다(nyFacts 에 해를 정해 준다).
+   달 번호는 그해 번호 − 100(음수)이라 새해의 달 번호와 겹치지 않는다. 총운 보기(한 해의 길 · 고른 달)는 새해 것만 그대로 둔다. 설이 지나면 아무것도 넣지 않는다 */
+function ntPre(box, N, R, inp, now) {
+  N.PRE = [];
+  try {
+    if (!N.MO.length || N.Jnow >= N.MO[0].J0) return;
+    const Np = nyFacts(R, inp, now, N.Y - 1); if (!Np) return;
+    const pm = Np.MO.filter(mo => mo.born && mo.J1 >= N.Jnow && mo.J1 < N.MO[0].J0); if (!pm.length) return;
+    const tmp = document.createElement('div'); tmp.innerHTML = nyHTML(Np);
+    const sc = ntQ('.nt-mscroll', box), ps = ntQ('.nt-mps', box), b0 = sc && ntQ('.nt-mb', sc), p0 = ps && ntQ('.nt-mp', ps); if (!b0 || !p0) return;
+    const yl = nyLg() === 'en' ? `${Np.Y} · ` : nyLg() === 'ja' ? `${Np.Y}年 ` : `${Np.Y}년 `;
+    pm.forEach(mo => { const k2 = mo.k - 100, b = ntQ('#ntM-' + mo.k, tmp), p = ntQ('#ntR-' + mo.k, tmp); if (!b || !p) return;
+      b.id = 'ntM-' + k2; b.dataset.ntK = k2; b.setAttribute('aria-controls', 'ntR-' + k2); b.setAttribute('aria-selected', 'false'); b.tabIndex = -1; b.classList.add('nt-pre');
+      p.id = 'ntR-' + k2; p.dataset.k = k2; p.setAttribute('aria-labelledby', 'ntM-' + k2); p.hidden = true; p.classList.add('nt-pre');
+      ntQA('.nt-bb, .nt-bc', p).forEach(x => x.remove());   // 「좋은 달 · 조심할 달」 표시는 새해의 달에만
+      ntQA('.nt-badges', p).forEach(x => { if (!x.children.length) x.remove(); });
+      ntQA('[data-nt-k]', p).forEach(x => x.removeAttribute('data-nt-k'));
+      const gz = ntQ('.ny-gz', p); if (gz) gz.textContent = yl + gz.textContent;
+      sc.insertBefore(b, b0); ps.insertBefore(p, p0); N.PRE.push({k: k2, mo}); });
+    const want = N.PRE.find(x => x.k === ntUI.k) || (ntUI.k === -1 ? N.PRE.find(x => x.mo.now) : null);
+    if (want) ntPick(box, 'k', want.k, 'init');
+  } catch (e) { console.warn('ny-pre', e); }
 }
 /* 보기 · 갈래 · 달 고르기 */
 function ntPick(box, kind, val, how) {
@@ -27834,7 +27859,7 @@ function ntPick(box, kind, val, how) {
     ntQA('.nt-mp', box).forEach(p => { p.hidden = +p.dataset.k !== val; });
     ntCenter(box, true);
     const b = ntQ(`.nt-mb[data-nt-k="${val}"]`, box), lv = ntQ('.nt-live', box), P = NY_T[nyLg()], N = window.__nyFacts;
-    if (lv && N && how !== 'init') { const mo = N.MO.find(m => m.k === val); if (mo) lv.textContent = P.UI.live(mo); }
+    if (lv && N && how !== 'init') { const mo = N.MO.find(m => m.k === val) || ((N.PRE || []).find(x => x.k === val) || {}).mo; if (mo) lv.textContent = P.UI.live(mo); }
     if (b && how === 'key') b.focus();
   }
 }
